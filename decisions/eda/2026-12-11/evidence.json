@@ -1,0 +1,386 @@
+{
+  "edition": "eda",
+  "decision": "publish-candidate",
+  "title": "AION, 설계에서 자주 쓰는 게이트 조합을 새 표준셀로 만듭니다",
+  "date": "2026-12-11",
+  "subject": "AION arXiv:2612.07261v1과 aion_framework 커밋 d45c59fab0a120698554469da45e5724aed10df4",
+  "summary": "AION은 논리 합성 결과에서 반복되는 기능과 게이트 조합을 찾아 새 표준셀을 만듭니다. AI가 그린 셀을 설계 도구로 검사한 뒤 배치와 배선에 씁니다. 저자가 비교한 130 nm 연산 회로에서는 셀이 차지하는 면적과 배선 길이가 줄었습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "conflicts": [
+    "편집국의 관련 이해상충 없음",
+    "저자가 연구 결과와 코드를 공개했으며 연구비 일부는 SwissChips 사업에서 지원받음"
+  ],
+  "schema_version": 1,
+  "publication_id": "2026-12-11",
+  "article_path": "var/runs/eda/2026-12-11-sequential/20261210T221402Z-2489874/staged-content/article.md",
+  "evidence_path": "var/runs/eda/2026-12-11-sequential/20261210T221402Z-2489874/evidence.json",
+  "central_claim": "AION은 합성 결과에서 자주 쓰이는 논리 기능과 게이트 조합을 찾고, AI가 작성한 배치 코드를 설계 도구로 검증해 새 표준셀을 칩 구현에 사용합니다.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "central": true,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.07261v1",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://github.com/esl-epfl/aion_framework/tree/d45c59fab0a120698554469da45e5724aed10df4",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/esl-epfl/aion_framework/d45c59fab0a120698554469da45e5724aed10df4/aion/steps/s6_layout_drawing.py",
+          "source_grade": "P2"
+        }
+      ]
+    }
+  ],
+  "selection_score": {
+    "design_flow_impact": 2,
+    "novelty": 2,
+    "condition_disclosure": 2,
+    "reproducibility": 1,
+    "practical_decision_usefulness": 2,
+    "total": 9,
+    "rationale": "설계별 셀 후보 발견부터 실제 배치·배선까지 연결된다. 비교 조건과 구현을 확인했다. 모델 접근과 일부 생성 산출물에 재실행 제약이 있다."
+  },
+  "selection": {
+    "total": 9,
+    "threshold": 7
+  },
+  "source_urls": [
+    "https://arxiv.org/html/2612.07261v1",
+    "https://github.com/esl-epfl/aion_framework/tree/d45c59fab0a120698554469da45e5724aed10df4",
+    "https://raw.githubusercontent.com/esl-epfl/aion_framework/d45c59fab0a120698554469da45e5724aed10df4/aion/steps/s6_layout_drawing.py",
+    "https://www.tinytapeout.com/chips/ttihp26b/tt_um_aion",
+    "https://github.com/filippoquadri/ttihp_aion/tree/b5784f326e694c28d6072e881b44395b340fcac5"
+  ],
+  "claim_source_ledger": [
+    {
+      "claim_id": "C1",
+      "claim": "AION은 합성 결과에서 자주 쓰이는 논리 기능과 게이트 조합을 찾고, AI가 작성한 배치 코드를 설계 도구로 검증해 새 표준셀을 칩 구현에 사용합니다.",
+      "source_url": "https://arxiv.org/html/2612.07261v1",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "arXiv:2612.07261v1",
+      "accessed_at": "2026-12-10",
+      "direct_or_derived": "direct",
+      "method": "논문 3~5절과 공개 코드를 대조했다.",
+      "limitations": [
+        "IHP SG13G2 연구 구현이다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "저자가 연구 결과와 코드를 공개했으며 연구비 일부는 SwissChips 사업에서 지원받음"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "AION은 합성 결과에서 자주 쓰이는 논리 기능과 게이트 조합을 찾고, AI가 작성한 배치 코드를 설계 도구로 검증해 새 표준셀을 칩 구현에 사용합니다.",
+      "source_url": "https://github.com/esl-epfl/aion_framework/tree/d45c59fab0a120698554469da45e5724aed10df4",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "d45c59fab0a120698554469da45e5724aed10df4",
+      "accessed_at": "2026-12-10",
+      "direct_or_derived": "direct",
+      "method": "README의 두 셀 발굴 경로와 입력 구성을 확인했다.",
+      "limitations": [
+        "편집국은 공개 코드를 정적으로 검토했다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "저자가 연구 결과와 코드를 공개했으며 연구비 일부는 SwissChips 사업에서 지원받음"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "AI가 쓰는 셀 생성 코드와 검증·채택 단계가 구분돼 있다.",
+      "source_url": "https://raw.githubusercontent.com/esl-epfl/aion_framework/d45c59fab0a120698554469da45e5724aed10df4/aion/steps/s6_layout_drawing.py",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "d45c59fab0a120698554469da45e5724aed10df4",
+      "accessed_at": "2026-12-10",
+      "direct_or_derived": "direct",
+      "method": "s6_layout_drawing.py에서 검증과 내보내기 경로를 확인했다.",
+      "limitations": [
+        "편집국은 실행하지 않았다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "저자가 연구 결과와 코드를 공개했으며 연구비 일부는 SwissChips 사업에서 지원받음"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "저자는 표준셀 면적 8.37%, 총배선 길이 11.50% 감소를 보고했다.",
+      "source_url": "https://arxiv.org/html/2612.07261v1",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "arXiv:2612.07261v1",
+      "accessed_at": "2026-12-10",
+      "direct_or_derived": "direct",
+      "method": "표 II에 실린 저자 보고값이다.",
+      "limitations": [
+        "같은 RTL·다이·40 ns 클록과 설정의 단일 시드 비교다.",
+        "설계 결과이며 독립 재실행과 실리콘 측정은 확인하지 못했다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "저자가 연구 결과와 코드를 공개했으며 연구비 일부는 SwissChips 사업에서 지원받음"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "등록 자료에는 비교에 쓰인 40 ns 클록과 동일 설계 설정이 명시됐다.",
+      "source_url": "https://www.tinytapeout.com/chips/ttihp26b/tt_um_aion",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "Tiny Tapeout IHP 26b tile 42",
+      "accessed_at": "2026-12-10",
+      "direct_or_derived": "direct",
+      "method": "등록 페이지에서 비교 조건을 확인했다.",
+      "limitations": [
+        "논문 저자가 제공한 설명이다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "저자가 연구 결과와 코드를 공개했으며 연구비 일부는 SwissChips 사업에서 지원받음"
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "Tiny Tapeout IHP 26b에 AION이 등록됐다.",
+      "source_url": "https://www.tinytapeout.com/chips/ttihp26b/tt_um_aion",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "Tiny Tapeout IHP 26b tile 42",
+      "accessed_at": "2026-12-10",
+      "direct_or_derived": "direct",
+      "method": "등록 목록과 제출 저장소 연결을 확인했다.",
+      "limitations": [
+        "제작 칩의 측정 근거와 구별한다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "저자가 연구 결과와 코드를 공개했으며 연구비 일부는 SwissChips 사업에서 지원받음"
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "AION 제출 저장소에서 설계와 빌드 구성을 열람할 수 있다.",
+      "source_url": "https://github.com/filippoquadri/ttihp_aion/tree/b5784f326e694c28d6072e881b44395b340fcac5",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "b5784f326e694c28d6072e881b44395b340fcac5",
+      "accessed_at": "2026-12-10",
+      "direct_or_derived": "direct",
+      "method": "GitHub 트리와 라이선스를 확인했다.",
+      "limitations": [
+        "논문 대조군을 독립 실행한 자료는 확인하지 못했다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "저자가 연구 결과와 코드를 공개했으며 연구비 일부는 SwissChips 사업에서 지원받음"
+      ]
+    }
+  ],
+  "reproducibility_assessment": {
+    "status": "R1",
+    "executed_by_newsroom": false,
+    "public_artifacts": [
+      {
+        "url": "https://github.com/esl-epfl/aion_framework/tree/d45c59fab0a120698554469da45e5724aed10df4",
+        "observed_commit": "d45c59fab0a120698554469da45e5724aed10df4",
+        "submodule_commit": "a700d4fc7fbed5c9fd9fd042e471cdb4c6bf6679"
+      },
+      {
+        "url": "https://github.com/filippoquadri/ttihp_aion/tree/b5784f326e694c28d6072e881b44395b340fcac5",
+        "observed_commit": "b5784f326e694c28d6072e881b44395b340fcac5",
+        "license": "Apache-2.0"
+      }
+    ],
+    "limitations": [
+      "IIC-OSIC-TOOLS 도구 환경과 상용 모델 접근이 필요하다.",
+      "실행 결과와 생성 셀 라이브러리는 프레임워크에 기본 추적되지 않는다.",
+      "편집국 실행과 독립 재현 및 제작 칩 측정은 확인하지 못했다."
+    ]
+  },
+  "discovery_review": {
+    "signals": [
+      {
+        "channel": "arXiv와 공개 설계 흐름·benchmark",
+        "urls": [
+          "https://arxiv.org/html/2612.07261v1",
+          "https://github.com/esl-epfl/aion_framework/tree/d45c59fab0a120698554469da45e5724aed10df4",
+          "https://www.tinytapeout.com/chips/ttihp26b/tt_um_aion",
+          "https://arxiv.org/abs/2612.01356",
+          "https://github.com/zwpride/VeriScope"
+        ],
+        "finding": "12월 4일 AION 논문에서 구현 코드와 제출 자료를 추적했다. VeriScope의 논문과 평가 저장소를 열었다."
+      },
+      {
+        "channel": "Cadence·Siemens·Zuken·Rapidus",
+        "urls": [
+          "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2026/cadence-introduces-maestro-a-domain-specialized-ai-model.html",
+          "https://news.siemens.com/en-us/siemens-hyperlynx-agentic-toolkit/",
+          "https://www.rapidus.inc/en/news_topics/news-info/20261208-1/"
+        ],
+        "finding": "공식 발표를 열어 제한 공개 일정을 확인했다. Zuken 독문 원문은 열리지 않아 Rapidus 발표에서 참여 범위를 확인했다."
+      },
+      {
+        "channel": "Synopsys·Ansys·Keysight·Dassault Systèmes CST",
+        "urls": [
+          "https://www.synopsys.com/support/licensing-installation-computeplatforms/ansys.html",
+          "https://www.synopsys.com/support/licensing-installation-computeplatforms/licensing.html",
+          "https://www.keysight.com/us/en/lib/resources/software-releases/ads-2027-update-1-product-release.html",
+          "https://www.keysight.com/ch/en/lib/software-detail/computer-software/pathwave-advanced-design-system-ads-software-2212036.html",
+          "https://www.3ds.com/products/simulia/cst-studio-suite"
+        ],
+        "finding": "라이선스 전환 안내와 ADS 업데이트 자료를 확인했다. CST 제품 개요에서 이번 판에 다룰 새 버전 근거를 확보하지 못했다."
+      },
+      {
+        "channel": "DesignCon·DAC·DVCon·IEEE/ACM·Accellera",
+        "urls": [
+          "https://www.designcon.com/",
+          "https://dac.com/63rd-dac",
+          "https://dl.acm.org/conference/dac",
+          "https://dvcon-proceedings.org/",
+          "https://dvcon.org/program/2026/2026-technical-sessions",
+          "https://www.accellera.org/downloads/standards/uvm"
+        ],
+        "finding": "공식 프로그램, 논문집 검색 경로와 IEEE 1800.2 참조 구현을 살폈다. ACM 학회 페이지는 열리지 않았다."
+      }
+    ],
+    "selected": {
+      "subject": "AION arXiv:2612.07261v1과 aion_framework 커밋 d45c59fab0a120698554469da45e5724aed10df4",
+      "selection_score": {
+        "design_flow_impact": 2,
+        "novelty": 2,
+        "condition_disclosure": 2,
+        "reproducibility": 1,
+        "practical_decision_usefulness": 2,
+        "total": 9,
+        "rationale": "설계별 셀 후보 발견부터 실제 배치·배선까지 연결된다. 비교 조건과 구현을 확인했다. 모델 접근과 일부 생성 산출물에 재실행 제약이 있다."
+      },
+      "reason": "최근 기사 제목과 주제에서 동일 발표를 찾지 못했다. EZ130 8T 기사는 배포된 라이브러리의 사용을 다뤘고 AION은 대상 회로에서 후보를 뽑아 라이브러리를 확장한 뒤 그 설계에 다시 쓰는 방법을 다룬다."
+    },
+    "alternatives": [
+      {
+        "subject": "VeriScope",
+        "source_urls": [
+          "https://arxiv.org/abs/2612.01356",
+          "https://github.com/zwpride/VeriScope"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 2,
+          "condition_disclosure": 2,
+          "reproducibility": 1,
+          "practical_decision_usefulness": 1,
+          "total": 8
+        },
+        "evidence_ceiling": "E2",
+        "selected": false,
+        "reason": "공개 평가 자료가 있다. 실제 합성과 배치·배선이 달라지는 곳을 직접 짚을 수 있는 AION을 우선했다."
+      },
+      {
+        "subject": "SCL 2026.12 Ansys 반도체 라이선스 전환",
+        "source_urls": [
+          "https://www.synopsys.com/support/licensing-installation-computeplatforms/ansys.html",
+          "https://www.synopsys.com/support/licensing-installation-computeplatforms/licensing.html"
+        ],
+        "selection_score": {
+          "design_flow_impact": 1,
+          "novelty": 2,
+          "condition_disclosure": 2,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 2,
+          "total": 7
+        },
+        "evidence_ceiling": "E1",
+        "selected": false,
+        "reason": "전환 날짜와 운영 조건은 공개됐다. 서버 운영 변경이며 실행 자료를 확인하지 못했다."
+      },
+      {
+        "subject": "Rapidus CORE와 Zuken 참여",
+        "source_urls": [
+          "https://www.rapidus.inc/en/news_topics/news-info/20261208-1/"
+        ],
+        "selection_score": {
+          "design_flow_impact": 1,
+          "novelty": 2,
+          "condition_disclosure": 0,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 4
+        },
+        "evidence_ceiling": "E1",
+        "selected": false,
+        "reason": "가입은 확인했으나 도구 버전, 교환 형식, 상호운용 실험은 원문에 없다."
+      },
+      {
+        "subject": "Keysight ADS 2027 Update 1.0",
+        "source_urls": [
+          "https://www.keysight.com/us/en/lib/resources/software-releases/ads-2027-update-1-product-release.html",
+          "https://www.keysight.com/ch/en/lib/software-detail/computer-software/pathwave-advanced-design-system-ads-software-2212036.html"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 2,
+          "total": 6
+        },
+        "evidence_ceiling": "E1",
+        "selected": false,
+        "reason": "11월 19일 배포와 새 검증 인터페이스를 확인했다. 연결된 상세 릴리스 노트에 접근하지 못했고 실행 예제를 확보하지 못했다."
+      },
+      {
+        "subject": "Siemens HyperLynx Agentic Toolkit",
+        "source_urls": [
+          "https://news.siemens.com/en-us/siemens-hyperlynx-agentic-toolkit/"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 5
+        },
+        "evidence_ceiling": "E1",
+        "selected": false,
+        "reason": "시뮬레이션 연결과 제한 공개 계획은 확인했다. 실행 자료와 비교 조건을 확보하지 못했다."
+      },
+      {
+        "subject": "Cadence Maestro",
+        "source_urls": [
+          "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2026/cadence-introduces-maestro-a-domain-specialized-ai-model.html"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 0,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 4
+        },
+        "evidence_ceiling": "E1",
+        "selected": false,
+        "reason": "제한 공개 계획과 구성을 확인했다. 평가 입력과 비교 설정은 공개 발표에서 확인하지 못했다."
+      }
+    ]
+  },
+  "release_gate": {
+    "policy_id": "eda-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true
+  }
+}
