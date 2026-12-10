@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "publication_id": "2026-12-11",
+  "edition": "ai",
+  "date": "2026-12-11",
+  "decision": "publish-candidate",
+  "subject": "MiniMax M4의 MFlashKV SSD 입출력 엔진과 논문 arXiv:2612.09588v1",
+  "central_claim": "MFlashKV는 M4가 두 층 앞에서 고른 KV 캐시 블록을 계산 도중 SSD에서 읽어 와, 출력 생성 중 전체 이력을 GPU 메모리에 둘 필요를 줄입니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "conflicts": [
+    "편집국 이해상충 없음",
+    "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+  ],
+  "style_contract": "ai-technical-blog-v2",
+  "korean_writing_style_contract": "korean-writing-baseline-v1",
+  "selection": {
+    "importance": 2,
+    "novelty": 2,
+    "verifiability": 2,
+    "engineering_usefulness": 2,
+    "korean_relevance": 1,
+    "total": 9,
+    "threshold": 7,
+    "reason": "12월 10일 Gemini 전사 모델 및 Magnitude 릴리스, Meta 모델과 직접 비교했습니다. HBM 용량을 늘리는 대신 모델이 읽을 블록을 먼저 골라 I/O를 계산과 겹치는 설계를 공개 논문과 코드에서 대조할 수 있습니다. 한국의 자체 서빙 팀에도 적용 판단에 도움이 되지만 한국어 평가나 국내 배포 발표는 아닙니다."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "MFlashKV는 M4가 두 층 앞에서 고른 KV 캐시 블록을 계산 도중 SSD에서 읽어 와, 출력 생성 중 전체 이력을 GPU 메모리에 둘 필요를 줄입니다.",
+      "central": true,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://www.minimax.io/blog/mflashkv-open",
+          "source_url": "https://www.minimax.io/blog/mflashkv-open",
+          "source_grade": "P0",
+          "source_type": "P0",
+          "version": "2026-12-07 공개 발표",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "공개 구현은 입출력 부분입니다. 논문의 전체 모델과 서빙 실험은 독립 재현하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09588v1",
+          "source_url": "https://arxiv.org/html/2612.09588v1",
+          "source_grade": "P1",
+          "source_type": "P1",
+          "version": "arXiv:2612.09588v1",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "공개 구현은 입출력 부분입니다. 논문의 전체 모델과 서빙 실험은 독립 재현하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV",
+          "source_url": "https://github.com/MiniMax-AI/MFlashKV",
+          "source_grade": "P2",
+          "source_type": "P2",
+          "version": "MFlashKV main 열람본",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "공개 구현은 입출력 부분입니다. 논문의 전체 모델과 서빙 실험은 독립 재현하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/blob/main/examples/cuda/read.cc",
+          "source_url": "https://github.com/MiniMax-AI/MFlashKV/blob/main/examples/cuda/read.cc",
+          "source_grade": "P2",
+          "source_type": "P2",
+          "version": "MFlashKV main examples/cuda/read.cc 열람본",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "공개 구현은 입출력 부분입니다. 논문의 전체 모델과 서빙 실험은 독립 재현하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        }
+      ],
+      "limitations": [
+        "공개 구현은 입출력 부분입니다. 논문의 전체 모델과 서빙 실험은 독립 재현하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국 이해상충 없음",
+        "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "M4는 학습한 선택기로 두 층 앞에서 최종 블록을 고르고 HBM에서 찾지 못한 블록을 4 KiB 단위로 가져옵니다. 늦은 읽기는 해당 층의 실행을 지연시킵니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.09588v1",
+          "source_url": "https://arxiv.org/html/2612.09588v1",
+          "source_grade": "P1",
+          "source_type": "P1",
+          "version": "arXiv:2612.09588v1",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "논문 §3–5의 M4 설계입니다. 다른 모델에서 같은 동작이나 성능을 보장하지 않습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV",
+          "source_url": "https://github.com/MiniMax-AI/MFlashKV",
+          "source_grade": "P2",
+          "source_type": "P2",
+          "version": "MFlashKV main 열람본",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "논문 §3–5의 M4 설계입니다. 다른 모델에서 같은 동작이나 성능을 보장하지 않습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        }
+      ],
+      "limitations": [
+        "논문 §3–5의 M4 설계입니다. 다른 모델에서 같은 동작이나 성능을 보장하지 않습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국 이해상충 없음",
+        "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "MiniMax는 768세션에서 SSD와 HBM 전용 구성의 처리량을 각각 38.5K, 38.8K 토큰/초로, 1152세션에서는 각각 47.6K, 2.1K 토큰/초로 보고했습니다. 1152세션의 SSD 구성 출력 토큰당 시간 중앙값은 17.1ms였습니다.",
+      "central": false,
+      "evidence_level": "E1",
+      "evidence_grade": "E1",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.09588v1",
+          "source_url": "https://arxiv.org/html/2612.09588v1",
+          "source_grade": "P1",
+          "source_type": "P1",
+          "version": "arXiv:2612.09588v1",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "논문 §8 및 그림 13의 저자 보고입니다. 동일한 M4와 HBM 배정으로 DeepSWE 기록을 재생했고 토큰 채택 확률 0.8을 모의했습니다. 공개 코드로 이 수치의 전체 실험을 재현하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        }
+      ],
+      "limitations": [
+        "논문 §8 및 그림 13의 저자 보고입니다. 동일한 M4와 HBM 배정으로 DeepSWE 기록을 재생했고 토큰 채택 확률 0.8을 모의했습니다. 공개 코드로 이 수치의 전체 실험을 재현하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국 이해상충 없음",
+        "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "공개 범위에는 MIT 라이선스의 SSD 입출력 코드와 예제가 포함됩니다. M4 가중치는 공식 저장소에서 공개 예정으로 표시됩니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://www.minimax.io/blog/mflashkv-open",
+          "source_url": "https://www.minimax.io/blog/mflashkv-open",
+          "source_grade": "P0",
+          "source_type": "P0",
+          "version": "2026-12-07 공개 발표",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "가중치와 전체 서빙 실험은 검증 단계에서 확보하지 못했습니다. README 및 코드 main 링크는 변경될 수 있으며 고정 SHA는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        },
+        {
+          "url": "https://arxiv.org/html/2612.09588v1",
+          "source_url": "https://arxiv.org/html/2612.09588v1",
+          "source_grade": "P1",
+          "source_type": "P1",
+          "version": "arXiv:2612.09588v1",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "가중치와 전체 서빙 실험은 검증 단계에서 확보하지 못했습니다. README 및 코드 main 링크는 변경될 수 있으며 고정 SHA는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV",
+          "source_url": "https://github.com/MiniMax-AI/MFlashKV",
+          "source_grade": "P2",
+          "source_type": "P2",
+          "version": "MFlashKV main 열람본",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "가중치와 전체 서빙 실험은 검증 단계에서 확보하지 못했습니다. README 및 코드 main 링크는 변경될 수 있으며 고정 SHA는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV/blob/main/examples/cuda/read.cc",
+          "source_url": "https://github.com/MiniMax-AI/MFlashKV/blob/main/examples/cuda/read.cc",
+          "source_grade": "P2",
+          "source_type": "P2",
+          "version": "MFlashKV main examples/cuda/read.cc 열람본",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "가중치와 전체 서빙 실험은 검증 단계에서 확보하지 못했습니다. README 및 코드 main 링크는 변경될 수 있으며 고정 SHA는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/README.md?plain=1",
+          "source_url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/README.md?plain=1",
+          "source_grade": "P1",
+          "source_type": "P1",
+          "version": "MiniMax M4 main README 열람본",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "가중치와 전체 서빙 실험은 검증 단계에서 확보하지 못했습니다. README 및 코드 main 링크는 변경될 수 있으며 고정 SHA는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        }
+      ],
+      "limitations": [
+        "가중치와 전체 서빙 실험은 검증 단계에서 확보하지 못했습니다. README 및 코드 main 링크는 변경될 수 있으며 고정 SHA는 확인하지 못했습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국 이해상충 없음",
+        "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "claim": "서빙 팀은 자기 부하에서 처리량, 느린 요청의 지연, 읽기 대기와 장시간 SSD 쓰기 영향을 따로 살펴야 병목을 판단할 수 있습니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.09588v1",
+          "source_url": "https://arxiv.org/html/2612.09588v1",
+          "source_grade": "P1",
+          "source_type": "P1",
+          "version": "arXiv:2612.09588v1",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "derived",
+          "method": "논문 §4.2의 계산·읽기 시간 조건, §8의 측정 방식과 저장소의 SSD 직접 쓰기 경로에서 도출했습니다.",
+          "limitations": [
+            "운영 측정 항목을 도출한 것이며 마모나 비용 절감의 실측 결과는 제시하지 않습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        },
+        {
+          "url": "https://github.com/MiniMax-AI/MFlashKV",
+          "source_url": "https://github.com/MiniMax-AI/MFlashKV",
+          "source_grade": "P2",
+          "source_type": "P2",
+          "version": "MFlashKV main 열람본",
+          "accessed_at": "2026-12-10",
+          "direct_or_derived": "derived",
+          "method": "논문 §4.2의 계산·읽기 시간 조건, §8의 측정 방식과 저장소의 SSD 직접 쓰기 경로에서 도출했습니다.",
+          "limitations": [
+            "운영 측정 항목을 도출한 것이며 마모나 비용 절감의 실측 결과는 제시하지 않습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+          ]
+        }
+      ],
+      "limitations": [
+        "운영 측정 항목을 도출한 것이며 마모나 비용 절감의 실측 결과는 제시하지 않습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국 이해상충 없음",
+        "MiniMax는 기술 개발사이자 논문 평가 주체입니다."
+      ]
+    }
+  ],
+  "reproducibility_detail": {
+    "scope": "M4 장문 서빙의 전체 실험",
+    "status": "R1",
+    "executed": false,
+    "available": [
+      "논문의 구성과 부하 조건",
+      "공개 SSD 입출력 엔진 및 예제"
+    ],
+    "missing": [
+      "공개 M4 가중치",
+      "전체 서빙 재생 환경과 실행 기록"
+    ],
+    "access": "공개 웹 열람, 별도 계정·장비·크레딧 무상 제공 없음"
+  },
+  "release_gate": {
+    "policy_id": "ai-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true,
+    "conditions": [
+      "시사판 공개 URL 검증 뒤 서울 날짜당 정규판 최대 한 편",
+      "선정 7점 이상, 중심 주장 E2 이상, 서로 다른 원문 URL 두 개 이상",
+      "한국어 문체와 AI 문체 v2, 기사 frontmatter 및 필수 절, claim 원장, 이해상충, publication ID, route 중복, artifact hash, 전체 site test와 production build 통과",
+      "fast-forward commit 및 push, GitHub Pages 성공, 공개 URL HTTP 상태와 제목 및 발행 ID 확인",
+      "실패 시 다음 단계 중단, force push 및 history rewrite 금지"
+    ],
+    "downstream_status": "순차 발행기 검증 대기"
+  },
+  "discovery_review": {
+    "signals": [
+      {
+        "scope": "미국 연구소와 API",
+        "urls": [
+          "https://openai.com/news/",
+          "https://www.anthropic.com/news",
+          "https://aistudio.google.com/docs/changelog",
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "https://research.meta.ai/blog/muse-ember-1-1"
+        ],
+        "finding": "OpenAI 연구·안전 공지와 Anthropic 연구자 글·공동 성명은 신규 배포와 구분했습니다. Google의 당일 음성 모델과 Meta의 경량 모델을 비교했습니다."
+      },
+      {
+        "scope": "중국·유럽 모델 발표와 저장소",
+        "urls": [
+          "https://qwen.ai/blog",
+          "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "https://huggingface.co/deepseek-ai/models",
+          "https://github.com/deepseek-ai",
+          "https://docs.mistral.ai/resources/release-notes",
+          "https://www.minimax.io/blog/mflashkv-open"
+        ],
+        "finding": "Qwen의 현재 블로그는 본문을 확보하지 못해 모델 카드로 확인했습니다. DeepSeek 차기 버전 전망은 레지스트리·저장소에서 정식 배포를 확인하지 못했습니다. Mistral은 Vibe Slides와 Workflows SDK v4를 최근 기록에서 확인했습니다. MiniMax는 중국어 IR 목록과 영문 원문을 대조했습니다."
+      },
+      {
+        "scope": "개발 도구와 하드웨어 실행 경로",
+        "urls": [
+          "https://github.com/NVIDIA/TensorRT-Edge-LLM/releases/tag/v0.12.1",
+          "https://github.com/magnitudedev/magnitude/releases",
+          "https://github.com/vllm-project/vllm/releases",
+          "https://github.com/vllm-project/vllm-torchtpu/blob/main/docs/roadmap.md"
+        ],
+        "finding": "TensorRT Edge-LLM의 Qwen 지원, Magnitude 당일 릴리스, vLLM 릴리스 및 TorchTPU 로드맵을 조사했습니다. 로드맵은 실제 출시로 계산하지 않았습니다."
+      },
+      {
+        "scope": "연구·외부 발견 신호",
+        "urls": [
+          "https://arxiv.org/abs/2612.08593",
+          "https://arxiv.org/abs/2612.09588",
+          "https://time.com/article/2026/12/10/person-of-the-year-2026-dario-amodei/"
+        ],
+        "finding": "실시간 에이전트 평가 논문과 MiniMax 시스템 논문을 열었습니다. TIME 인터뷰와 검색·커뮤니티 반응은 발견에만 사용했습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "topic": "MiniMax MFlashKV",
+        "announced_at": "2026-12-07",
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1
+        },
+        "total": 9,
+        "source_urls": [
+          "https://www.minimax.io/blog/mflashkv-open",
+          "https://arxiv.org/html/2612.09588v1",
+          "https://github.com/MiniMax-AI/MFlashKV"
+        ],
+        "selected": true,
+        "reason": "12월 10일 Gemini 전사 모델 및 Magnitude 릴리스, Meta 모델과 직접 비교했습니다. HBM 용량을 늘리는 대신 모델이 읽을 블록을 먼저 골라 I/O를 계산과 겹치는 설계를 공개 논문과 코드에서 대조할 수 있습니다. 한국의 자체 서빙 팀에도 적용 판단에 도움이 되지만 한국어 평가나 국내 배포 발표는 아닙니다."
+      },
+      {
+        "topic": "Gemini Transcribe 1 및 Transcribe Live 1",
+        "announced_at": "2026-12-10",
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2
+        },
+        "total": 8,
+        "source_urls": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "https://aistudio.google.com/docs/changelog",
+          "https://aistudio.google.com/docs/live-api/live-transcribe"
+        ],
+        "selected": false,
+        "reason": "당일 모델 발표입니다. 스트리밍과 긴 녹음 전사에 실무 가치가 크지만 기존 전사 모델과 달라진 내부 방식 및 한국어 성능의 비교 조건은 이번에 확인하지 못했습니다."
+      },
+      {
+        "topic": "Magnitude CLI 0.3.25",
+        "announced_at": "2026-12-10",
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1
+        },
+        "total": 7,
+        "source_urls": [
+          "https://github.com/magnitudedev/magnitude/releases"
+        ],
+        "selected": false,
+        "reason": "같은 날 도구 릴리스입니다. 메모리 회수 및 Vulkan 호환성 수정이 실질적이지만 SSD에 모델 전문가 가중치를 배치하는 기본 방식 자체가 이번 버전의 새 기능은 아닙니다."
+      },
+      {
+        "topic": "Muse Ember 1.1",
+        "announced_at": "2026-12-08",
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1
+        },
+        "total": 7,
+        "source_urls": [
+          "https://research.meta.ai/blog/muse-ember-1-1",
+          "https://research.meta.ai/static/muse-ember-1-1-evaluation-methodology",
+          "https://dev.meta.ai/resources/blog/build-with-muse-ember-1-1?project_id=1775916636764246"
+        ],
+        "selected": false,
+        "reason": "Meta 개발자 글 표기는 12월 7일입니다. API 도입과 평가 방법은 비교할 수 있지만 희소 어텐션 변경의 구현과 동등 조건 평가 재현 범위를 선정 주제만큼 확인하지 못했습니다."
+      },
+      {
+        "topic": "Gemini Enterprise 에이전트 및 minis",
+        "announced_at": "2026-12-09",
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1
+        },
+        "total": 7,
+        "source_urls": [
+          "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/"
+        ],
+        "selected": false,
+        "reason": "조직 업무 배치와 모델 선택권이 바뀝니다. minis는 프리뷰이며 OpenAI 모델 도입은 발표 당시 다음 주 예정입니다. 기사 중심을 뒷받침할 공개 런타임 구현은 확보하지 못했습니다."
+      },
+      {
+        "topic": "TensorRT Edge-LLM v0.12.1",
+        "announced_at": "2026-12-05",
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1
+        },
+        "total": 7,
+        "source_urls": [
+          "https://github.com/NVIDIA/TensorRT-Edge-LLM/releases/tag/v0.12.1",
+          "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        ],
+        "selected": false,
+        "reason": "엣지용 Qwen4 지원과 DFlash2/DDTree 적용은 유용합니다. 지원 환경과 호환성 변화에 범위가 좁아 장문 서빙 구조를 확인할 수 있는 주제를 선택했습니다."
+      },
+      {
+        "topic": "Qwen4-35B-A3B",
+        "announced_at": "2026-12-04",
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1
+        },
+        "total": 8,
+        "source_urls": [
+          "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+          "https://github.com/NVIDIA/TensorRT-Edge-LLM/releases/tag/v0.12.1"
+        ],
+        "selected": false,
+        "reason": "공개 모델 카드와 별도 실행 엔진 지원을 확인했습니다. 더 앞선 모델 공개이며 이번 후보들의 새 시스템 변화 비교에서 후순위로 두었습니다."
+      },
+      {
+        "topic": "LiveWorldBench",
+        "announced_at": "2026-12-05",
+        "scores": {
+          "importance": 1,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1
+        },
+        "total": 6,
+        "source_urls": [
+          "https://arxiv.org/abs/2612.08593"
+        ],
+        "selected": false,
+        "reason": "에이전트가 생각하는 동안 환경이 움직이는 평가 설계가 새롭습니다. 연결 저장소를 열지 못해 실행 근거를 확보하지 못했습니다."
+      },
+      {
+        "topic": "Mistral Workflows SDK v4와 Vibe Slides",
+        "announced_at": "2026-12-03",
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1
+        },
+        "total": 5,
+        "source_urls": [
+          "https://docs.mistral.ai/resources/release-notes"
+        ],
+        "selected": false,
+        "reason": "공식 변경 기록에서 실질 발표를 확인했으나 최근 비교에서 실행 방식에 대한 검증 가치와 적용 범위가 더 좁았습니다."
+      }
+    ]
+  }
+}

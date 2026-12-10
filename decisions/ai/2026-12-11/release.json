@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "edition": "ai",
+  "publication_id": "2026-12-11",
+  "publication_kind": "regular",
+  "decision": "publish-candidate",
+  "release_status": "approved-for-publication",
+  "article_path": "content/ai/2026-12-11/article.md",
+  "evidence_path": "decisions/ai/2026-12-11/evidence.json",
+  "artifact_hashes": {
+    "article_sha256": "c40e8b9bd816dfb65667be6c051e4465ca7f8cb9d14ba21d26e7d6103c8d8736",
+    "evidence_sha256": "fc7ff1ac96f928a1dc67d70fb7e9a3a7c03817ee3bafe6945b937682f16da7d6"
+  },
+  "routes": [
+    "/ai/",
+    "/ai/2026-12-11/"
+  ],
+  "authorization": {
+    "mode": "automatic",
+    "policy_id": "ai-auto-publish-v1",
+    "authorized_at": "2026-12-11T07:12:23+09:00",
+    "executor": "news-room-sequential-publisher",
+    "checks": [
+      "ai-editorial-config",
+      "article-frontmatter-schema",
+      "selection-threshold",
+      "central-evidence-e2",
+      "korean-writing-baseline-v1",
+      "ai-technical-blog-v2",
+      "claim-source-ledger",
+      "publication-id-and-route-unique",
+      "artifact-hashes",
+      "site-tests-and-build"
+    ]
+  }
+}
