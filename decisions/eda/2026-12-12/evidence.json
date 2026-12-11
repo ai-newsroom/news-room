@@ -1,0 +1,310 @@
+{
+  "edition": "eda",
+  "decision": "publish-candidate",
+  "title": "Verible, 비트 범위만 적은 열거형도 코드 정렬 단계에서 읽습니다",
+  "date": "2026-12-12",
+  "subject": "Verible v0.0-4318-g18044dc8, PR #2624, 커밋 18044dc8bb8f2cdfdabc10f288a39b3ffd11bd01",
+  "summary": "Verible은 열거형 값의 자료형을 생략하고 비트 범위만 적은 SystemVerilog 선언을 읽어 코드 정렬에 넘깁니다. 공개 테스트는 이름을 붙인 타입과 변수에 직접 붙인 선언을 다룹니다. 시뮬레이션과 합성의 호환성은 도구별로 확인해야 합니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R2",
+  "conflicts": [
+    "편집국의 관련 이해상충 없음",
+    "변경 작성자와 프로젝트 관리자가 구현과 테스트를 공개함"
+  ],
+  "schema_version": 1,
+  "publication_id": "2026-12-12",
+  "central_claim": "Verible은 열거형 선언에서 자료형 없이 비트 범위만 적은 경우도 구문 트리로 만들어 코드 정렬에 넘깁니다.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "central": true,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://github.com/chipsalliance/verible/releases/tag/v0.0-4318-g18044dc8",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://github.com/chipsalliance/verible/pull/2624/files",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://verible.readthedocs.io/en/latest/formatter.html",
+          "source_grade": "P1"
+        }
+      ]
+    }
+  ],
+  "selection_score": {
+    "design_flow_impact": 1,
+    "novelty": 1,
+    "condition_disclosure": 2,
+    "reproducibility": 2,
+    "practical_decision_usefulness": 2,
+    "total": 8,
+    "rationale": "변경은 한 종류의 열거형에 국한됩니다. 구문 규칙과 두 정렬 회귀 테스트에서 적용 범위를 확인할 수 있고, 정렬 단계의 우회 설정을 줄일지 판단하는 데 직접 쓰입니다."
+  },
+  "selection": {
+    "total": 8,
+    "threshold": 7
+  },
+  "source_urls": [
+    "https://github.com/chipsalliance/verible/releases/tag/v0.0-4318-g18044dc8",
+    "https://github.com/chipsalliance/verible/pull/2624/files",
+    "https://verible.readthedocs.io/en/latest/formatter.html",
+    "https://github.com/chipsalliance/verible/pull/2624"
+  ],
+  "claim_source_ledger": [
+    {
+      "claim_id": "C1",
+      "claim": "Verible은 열거형 선언에서 자료형 없이 비트 범위만 적은 경우도 구문 트리로 만들어 코드 정렬에 넘깁니다.",
+      "source_url": "https://github.com/chipsalliance/verible/releases/tag/v0.0-4318-g18044dc8",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "v0.0-4318-g18044dc8",
+      "accessed_at": "2026-12-11",
+      "direct_or_derived": "direct",
+      "method": "공개 원문에서 릴리스·구현·테스트 또는 작성자 설명을 대조했습니다.",
+      "limitations": [
+        "릴리스에서 변경이 포함된 버전을 확인했습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "변경 작성자와 프로젝트 관리자가 구현과 테스트를 공개함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "Verible은 열거형 선언에서 자료형 없이 비트 범위만 적은 경우도 구문 트리로 만들어 코드 정렬에 넘깁니다.",
+      "source_url": "https://github.com/chipsalliance/verible/pull/2624/files",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "v0.0-4318-g18044dc8",
+      "accessed_at": "2026-12-11",
+      "direct_or_derived": "direct",
+      "method": "공개 원문에서 릴리스·구현·테스트 또는 작성자 설명을 대조했습니다.",
+      "limitations": [
+        "구문 규칙과 두 형태의 정렬 테스트를 확인했습니다. 편집국에서 실행하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "변경 작성자와 프로젝트 관리자가 구현과 테스트를 공개함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "새 구문 규칙은 비트 범위를 자료형 이름이 비어 있는 노드에 담고 열거형 값 목록과 연결합니다.",
+      "source_url": "https://github.com/chipsalliance/verible/pull/2624/files",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "v0.0-4318-g18044dc8",
+      "accessed_at": "2026-12-11",
+      "direct_or_derived": "direct",
+      "method": "공개 원문에서 릴리스·구현·테스트 또는 작성자 설명을 대조했습니다.",
+      "limitations": [
+        "구문 트리 구성에 관한 설명입니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "변경 작성자와 프로젝트 관리자가 구현과 테스트를 공개함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "Verible의 정렬기는 구문 트리를 읽어 토큰을 줄과 들여쓰기 단위로 나눕니다.",
+      "source_url": "https://verible.readthedocs.io/en/latest/formatter.html",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "latest 개발 문서",
+      "accessed_at": "2026-12-11",
+      "direct_or_derived": "direct",
+      "method": "공개 원문에서 릴리스·구현·테스트 또는 작성자 설명을 대조했습니다.",
+      "limitations": [
+        "정렬기 개발 문서와 변경된 테스트를 대조했습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "변경 작성자와 프로젝트 관리자가 구현과 테스트를 공개함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "Verible의 정렬기는 구문 트리를 읽어 토큰을 줄과 들여쓰기 단위로 나눕니다.",
+      "source_url": "https://github.com/chipsalliance/verible/pull/2624/files",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "v0.0-4318-g18044dc8",
+      "accessed_at": "2026-12-11",
+      "direct_or_derived": "direct",
+      "method": "공개 원문에서 릴리스·구현·테스트 또는 작성자 설명을 대조했습니다.",
+      "limitations": [
+        "공개 정렬 테스트에 입력과 기대 출력이 있습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "변경 작성자와 프로젝트 관리자가 구현과 테스트를 공개함"
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "변경 작성자는 비트 범위만 적은 표기가 IEEE 문법의 범위 밖이며 일부 시뮬레이터에서 허용된다고 설명했습니다.",
+      "source_url": "https://github.com/chipsalliance/verible/pull/2624",
+      "source_type": "P1",
+      "evidence_grade": "E1",
+      "version": "v0.0-4318-g18044dc8",
+      "accessed_at": "2026-12-11",
+      "direct_or_derived": "direct",
+      "method": "공개 원문에서 릴리스·구현·테스트 또는 작성자 설명을 대조했습니다.",
+      "limitations": [
+        "도구별 지원과 실행 결과는 독립 확인하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "변경 작성자와 프로젝트 관리자가 구현과 테스트를 공개함"
+      ]
+    }
+  ],
+  "reproducibility_assessment": {
+    "status": "R2",
+    "executed_by_newsroom": false,
+    "public_artifacts": [
+      {
+        "url": "https://github.com/chipsalliance/verible/releases/tag/v0.0-4318-g18044dc8",
+        "observed_commit": "18044dc8bb8f2cdfdabc10f288a39b3ffd11bd01"
+      },
+      {
+        "url": "https://github.com/chipsalliance/verible/pull/2624/files",
+        "contents": "구문 규칙, 파서 테스트, 정렬 전후 문자열"
+      }
+    ],
+    "limitations": [
+      "R2는 공개된 파서와 정렬 테스트 범위입니다.",
+      "시뮬레이션·합성의 지원 매트릭스와 동일 동작은 확인하지 않았습니다."
+    ]
+  },
+  "discovery_review": {
+    "signals": [
+      {
+        "path": "중복 확인",
+        "observation": "최근 기사 제목과 subject를 대조했습니다. 12월 11일 AION은 표준셀 생성 연구이며 같은 발표를 다룬 기사는 없었습니다.",
+        "source_urls": []
+      },
+      {
+        "path": "공개 도구·벤치마크",
+        "observation": "Verible 태그에서 실제 구문 변경과 테스트를 열었습니다. Yosys 개발 변경 기록과 OpenLayout 논문·벤치마크 저장소도 검토했습니다.",
+        "source_urls": [
+          "https://github.com/chipsalliance/verible/releases/tag/v0.0-4318-g18044dc8",
+          "https://github.com/chipsalliance/verible/pull/2624/files",
+          "https://github.com/YosysHQ/yosys/blob/main/CHANGELOG",
+          "https://arxiv.org/abs/2611.18517",
+          "https://github.com/fenggev56/OpenLayout"
+        ]
+      },
+      {
+        "path": "Cadence·Siemens EDA",
+        "observation": "Cadence Maestro의 10월 모델 발표와 Siemens EDA 공개 블로그를 탐색했습니다. 이번 태그와 같은 시점의 버전 고정 기술 원문 묶음은 확보하지 못했습니다.",
+        "source_urls": [
+          "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2026/cadence-introduces-maestro-a-domain-specialized-ai-model.html",
+          "https://blogs.sw.siemens.com/eda/"
+        ]
+      },
+      {
+        "path": "Synopsys·Ansys",
+        "observation": "Sentaurus II 조기 접근 발표, TCAD 제품 문서, Ansys 블로그를 대조했습니다.",
+        "source_urls": [
+          "https://investor.synopsys.com/news/news-details/2026/Synopsys-Announces-Next-Generation-TCAD-Platform-to-Advance-Semiconductor-RD-and-Manufacturing/default.aspx",
+          "https://www.synopsys.com/manufacturing/tcad.html",
+          "https://www.ansys.com/blog/"
+        ]
+      },
+      {
+        "path": "Zuken·Dassault Systèmes CST·Keysight",
+        "observation": "CR-8000 2026 기능 안내, CST 2027 라이선스 목록, ADS 2026 Update 1.0 릴리스 페이지를 열었습니다. 최신 공개를 입증할 버전별 기술 근거와 날짜의 조합을 확인하지 못했습니다.",
+        "source_urls": [
+          "https://www.zuken.com/us/product/cr-8000/whats-new-in-cr-8000-release-2026/",
+          "https://www.3ds.com/terms/thirdpartyterms/licensed-programs",
+          "https://www.keysight.com/ch/de/lib/resources/software-releases/ads-2026-update-1-product-release.html"
+        ]
+      },
+      {
+        "path": "DesignCon·DAC·DVCon·IEEE·ACM·arXiv",
+        "observation": "DesignCon 트랙, DAC 행사, DVCon 논문 아카이브와 IEEE 표준 상태를 열었습니다. ACM DAC 주소는 검색 도구에서 열리지 않았습니다. arXiv는 발행 요청 시각 이후에 해당하는 목록 항목을 제외하고 OpenLayout 원문을 확인했습니다.",
+        "source_urls": [
+          "https://www.designcon.com/education/education-overview/",
+          "https://dac.com/2026/",
+          "https://dvcon-proceedings.org/",
+          "https://standards.ieee.org/ieee/1800/7743/",
+          "https://dl.acm.org/conference/dac",
+          "https://arxiv.org/list/cs.AR/recent"
+        ]
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "Synopsys Sentaurus II",
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 2,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 2,
+          "total": 7
+        },
+        "evidence_ceiling": "E1",
+        "selected": false,
+        "reason": "12월 10일 조기 접근 발표는 확인했습니다. 새 결합 흐름을 검사할 버전별 매뉴얼이나 입력 예제와 비교 조건을 확보하지 못했습니다.",
+        "source_urls": [
+          "https://investor.synopsys.com/news/news-details/2026/Synopsys-Announces-Next-Generation-TCAD-Platform-to-Advance-Semiconductor-RD-and-Manufacturing/default.aspx",
+          "https://www.synopsys.com/manufacturing/tcad.html"
+        ]
+      },
+      {
+        "subject": "OpenLayout 및 OpenLayout-Bench",
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 2,
+          "reproducibility": 1,
+          "practical_decision_usefulness": 2,
+          "total": 8
+        },
+        "evidence_ceiling": "E2",
+        "selected": false,
+        "reason": "11월 논문과 구현은 확인했습니다. 이번 실행 시점의 추가 변경을 확인하지 못했고 첨단 공정 상용 도구 조건의 전체 실행도 확인하지 못했습니다. 이번에는 변경 범위를 테스트에서 바로 비교할 수 있는 새 릴리스를 우선했습니다.",
+        "source_urls": [
+          "https://arxiv.org/abs/2611.18517",
+          "https://github.com/fenggev56/OpenLayout"
+        ]
+      },
+      {
+        "subject": "Accellera PSS 3.1 정식판",
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 2,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 6
+        },
+        "evidence_ceiling": "E1",
+        "selected": false,
+        "reason": "9월 16일 초안 기사 이후 11월 11일 이사회 승인이라는 후속 변화는 확인했습니다. 이번 조사에서 초안 기사에 더할 구현이나 도구 간 적합성 결과를 확인하지 못했습니다.",
+        "source_urls": [
+          "https://accellera.org/news/press-releases/434-accellera-approves-portable-stimulus-standard-3-1-for-release",
+          "https://www.accellera.org/images/downloads/standards/pss/Portable_Test_Stimulus_Standard_v3.1.pdf#page=34"
+        ]
+      }
+    ]
+  },
+  "release_gate": {
+    "policy_id": "eda-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true
+  },
+  "article_path": "var/runs/eda/2026-12-12-sequential/20261211T221509Z-2504764/staged-content/article.md",
+  "evidence_path": "var/runs/eda/2026-12-12-sequential/20261211T221509Z-2504764/evidence.json"
+}
