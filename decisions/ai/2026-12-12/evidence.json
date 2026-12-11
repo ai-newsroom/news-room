@@ -1,0 +1,472 @@
+{
+  "schema_version": 1,
+  "publication_id": "2026-12-12",
+  "edition": "ai",
+  "date": "2026-12-12",
+  "decision": "publish-candidate",
+  "subject": "카카오 Kanana-2-o-1.3b 공개 가중치와 멀티모달 입력 구현",
+  "central_claim": "Kanana-2-o-1.3b는 이미지와 음성을 각각 특징 벡터로 바꿔 텍스트와 함께 한 언어 모델에 넣으므로, 사진과 음성 질문을 한 요청으로 받아 글로 답할 수 있습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R2",
+  "reproducibility_notes": "공개 가중치, vLLM 0.34.0과 플러그인, 서버 스크립트, 입력 예제를 갖춘 추론 경로에 한정합니다. 편집국 실행과 독립 재현은 없으며 공급자 평가의 재현성을 뜻하지 않습니다.",
+  "conflicts": [
+    "편집국 이해상충 없음",
+    "카카오가 모델과 실행 코드를 개발하고 자체 평가를 공개했습니다."
+  ],
+  "style_contract": "ai-technical-blog-v2",
+  "korean_writing_style_contract": "korean-writing-baseline-v1",
+  "selection": {
+    "importance": 2,
+    "novelty": 2,
+    "verifiability": 2,
+    "engineering_usefulness": 2,
+    "korean_relevance": 2,
+    "total": 10,
+    "threshold": 7,
+    "reason": "같은 날 나온 GPT-6.3 Astra 및 Codex 패치와 최근 vLLM·Zyphra 발표를 비교했습니다. 한국어 음성·이미지 기능의 통합 방식과 실행 파일을 확인할 수 있고, 팀이 기존 처리 흐름과 바로 비교할 수 있습니다."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "Kanana-2-o-1.3b는 이미지와 음성을 각각 특징 벡터로 바꿔 텍스트와 함께 한 언어 모델에 넣으므로, 사진과 음성 질문을 한 요청으로 받아 글로 답할 수 있습니다.",
+      "central": true,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+          "source_url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+          "source_grade": "P1",
+          "source_type": "P1",
+          "version": "2026-12-11 공개 모델 카드",
+          "accessed_at": "2026-12-11",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 모델을 실행하지 않았으며 실제 입력에서의 정확도와 기기별 지연시간을 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "카카오가 모델과 실행 코드를 개발하고 자체 평가를 공개했습니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/blob/main/modeling.py",
+          "source_url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/blob/main/modeling.py",
+          "source_grade": "P2",
+          "source_type": "P2",
+          "version": "main 5112669",
+          "accessed_at": "2026-12-11",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 모델을 실행하지 않았으며 실제 입력에서의 정확도와 기기별 지연시간을 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "카카오가 모델과 실행 코드를 개발하고 자체 평가를 공개했습니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "카카오는 12월 11일 한국어와 영어용 모델 가중치를 공개했습니다. 카카오가 밝힌 전체 매개변수 수는 약 15억 3천만 개입니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+          "source_url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+          "source_grade": "P1",
+          "source_type": "P1",
+          "version": "2026-12-11 공개 모델 카드",
+          "accessed_at": "2026-12-11",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 모델을 실행하지 않았으며 실제 입력에서의 정확도와 기기별 지연시간을 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "카카오가 모델과 실행 코드를 개발하고 자체 평가를 공개했습니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/tree/main",
+          "source_url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/tree/main",
+          "source_grade": "P2",
+          "source_type": "P2",
+          "version": "main 5112669",
+          "accessed_at": "2026-12-11",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 모델을 실행하지 않았으며 실제 입력에서의 정확도와 기기별 지연시간을 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "카카오가 모델과 실행 코드를 개발하고 자체 평가를 공개했습니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "카카오는 vLLM 0.34.0에서 검사한 배포 절차를 안내하며, 공개 저장소에 서버 실행 파일과 플러그인을 제공합니다. 모델 카드의 예제는 이미지와 음성을 한 채팅 요청에 담습니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+          "source_url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+          "source_grade": "P1",
+          "source_type": "P1",
+          "version": "2026-12-11 공개 모델 카드",
+          "accessed_at": "2026-12-11",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 모델을 실행하지 않았으며 실제 입력에서의 정확도와 기기별 지연시간을 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "카카오가 모델과 실행 코드를 개발하고 자체 평가를 공개했습니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/tree/main",
+          "source_url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/tree/main",
+          "source_grade": "P2",
+          "source_type": "P2",
+          "version": "main 5112669",
+          "accessed_at": "2026-12-11",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 모델을 실행하지 않았으며 실제 입력에서의 정확도와 기기별 지연시간을 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "카카오가 모델과 실행 코드를 개발하고 자체 평가를 공개했습니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "기본 가중치와 별도의 W4A16 양자화 가중치가 공개됐습니다. 모델 카드는 가중치에 Kanana Open License가 적용되며 양자화판의 안전성을 따로 평가하지 않았다고 밝힙니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+          "source_url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+          "source_grade": "P1",
+          "source_type": "P1",
+          "version": "2026-12-11 공개 모델 카드",
+          "accessed_at": "2026-12-11",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 모델을 실행하지 않았으며 실제 입력에서의 정확도와 기기별 지연시간을 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "카카오가 모델과 실행 코드를 개발하고 자체 평가를 공개했습니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/tree/main",
+          "source_url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/tree/main",
+          "source_grade": "P2",
+          "source_type": "P2",
+          "version": "main 5112669",
+          "accessed_at": "2026-12-11",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 모델을 실행하지 않았으며 실제 입력에서의 정확도와 기기별 지연시간을 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "카카오가 모델과 실행 코드를 개발하고 자체 평가를 공개했습니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/tree/w4a16",
+          "source_url": "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/tree/w4a16",
+          "source_grade": "P2",
+          "source_type": "P2",
+          "version": "w4a16 183742962bc66e7900ecb3250541bda00767eecb",
+          "accessed_at": "2026-12-11",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 모델을 실행하지 않았으며 실제 입력에서의 정확도와 기기별 지연시간을 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "카카오가 모델과 실행 코드를 개발하고 자체 평가를 공개했습니다."
+          ]
+        }
+      ]
+    }
+  ],
+  "discovery_review": {
+    "signals": [
+      {
+        "path": "공식 모델과 위험 평가",
+        "source_urls": [
+          "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "https://deploymentsafety.openai.com/gpt-6-3-astra",
+          "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "https://www.anthropic.com/news/risk-report-updates"
+        ],
+        "finding": "OpenAI 당일 API 출시, Google 전사 모델과 Anthropic 내부 위험 평가 갱신을 비교했습니다."
+      },
+      {
+        "path": "한국 및 등록 밖 모델",
+        "source_urls": [
+          "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+          "https://tech.kakao.com/posts/853",
+          "https://zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion"
+        ],
+        "finding": "카카오와 Zyphra의 모델 카드·아티팩트를 확인했습니다. 카카오 기술 블로그는 이 열람 방식에서 제목과 저자만 보여 사실 근거에서 제외했습니다."
+      },
+      {
+        "path": "중국 및 유럽 공식 경로",
+        "source_urls": [
+          "https://qwenlm.github.io/blog/",
+          "https://qwen.ai/blog",
+          "https://huggingface.co/Qwen/models",
+          "https://huggingface.co/deepseek-ai/models",
+          "https://github.com/deepseek-ai",
+          "https://docs.mistral.ai/resources/release-notes"
+        ],
+        "finding": "Qwen의 이전 블로그는 새 블로그로 안내하며 새 페이지 본문은 추출되지 않았습니다. Qwen 레지스트리의 기존 35B 모델 갱신과 DeepSeek·Mistral의 공식 목록을 확인했습니다. 이번 비교에 넣을 12월 11일 신규 모델 릴리스는 해당 경로에서 확인하지 못했습니다."
+      },
+      {
+        "path": "AI 개발도구와 서빙",
+        "source_urls": [
+          "https://github.com/openai/codex/releases",
+          "https://github.com/vllm-project/vllm/releases",
+          "https://github.com/anthropics/claude-code/releases"
+        ],
+        "finding": "Codex 당일 패치와 vLLM 정식 릴리스, Claude Code 릴리스 경로를 살폈습니다."
+      },
+      {
+        "path": "하드웨어 및 연구",
+        "source_urls": [
+          "https://www.supermicro.com/products/brief/Product-Brief-X14-HGX-B200-KV-Shrink.pdf#page=5",
+          "https://arxiv.org/abs/2612.16310",
+          "https://www.anthropic.com/news/risk-report-updates"
+        ],
+        "finding": "GPU·CPU를 결합한 KV 캐시 운영 사례, 확산 언어 모델 프리프린트와 연구실의 공개 위험 평가 신호를 확인했습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "candidate": "Kanana-2-o-1.3b",
+        "published_at": "2026-12-11",
+        "source_urls": [
+          "https://huggingface.co/kakaocorp/kanana-2-o-1.3b",
+          "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/blob/main/modeling.py",
+          "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/tree/main",
+          "https://huggingface.co/kakaocorp/kanana-2-o-1.3b/tree/w4a16"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 10
+        },
+        "central_evidence_grade": "E2",
+        "reason": "같은 날 나온 GPT-6.3 Astra 및 Codex 패치와 최근 vLLM·Zyphra 발표를 비교했습니다. 한국어 음성·이미지 기능의 통합 방식과 실행 파일을 확인할 수 있고, 팀이 기존 처리 흐름과 바로 비교할 수 있습니다.",
+        "selected": true
+      },
+      {
+        "candidate": "GPT-6.3 Astra",
+        "published_at": "2026-12-11",
+        "source_urls": [
+          "https://help.openai.com/en/articles/9624314-model-release-notes",
+          "https://deploymentsafety.openai.com/gpt-6-3-astra",
+          "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 8
+        },
+        "central_evidence_grade": "E1",
+        "reason": "API 공개와 시스템 카드는 확인했습니다. 검토한 자료에서는 새 모델이 성능을 바꾸는 내부 동작을 검사할 공개 구현이나 가중치를 확보하지 못했습니다. E1은 이번에 확인한 출시·API 범위에 대한 평가입니다.",
+        "selected": false
+      },
+      {
+        "candidate": "ZAYA1.5-8B-Diffusion",
+        "published_at": "2026-12-10",
+        "source_urls": [
+          "https://zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "https://huggingface.co/Zyphra/ZAYA1.5-8B-Diffusion",
+          "https://vllm.ai/blog/2026-12-10-zaya1.5-8b-diffusion"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 9
+        },
+        "central_evidence_grade": "E2",
+        "reason": "초안 토큰 생성과 확인을 한 번의 모델 계산으로 묶는 설계가 공개됐습니다. 공개 가중치와 서빙 자료가 있으나 속도 이점은 장비·동시 요청 수에 따라 달라지며, 이번에는 같은 날 공개된 한국어 멀티모달 모델의 적용 범위를 우선했습니다.",
+        "selected": false
+      },
+      {
+        "candidate": "Gemini Transcribe 1과 Transcribe Live 1",
+        "published_at": "2026-12-10",
+        "source_urls": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E1",
+        "reason": "배치와 실시간 음성 전사 API의 변경은 확인했습니다. 입출력 조건의 설명이 중심이며 이번 조사에서는 모델 내부의 변경을 확인할 실행 자료를 확보하지 못했습니다. 직전 발행 후보 선정에서도 검토한 발표입니다.",
+        "selected": false
+      },
+      {
+        "candidate": "Codex CLI 0.177.1",
+        "published_at": "2026-12-11T05:52Z",
+        "source_urls": [
+          "https://github.com/openai/codex/releases"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 0,
+          "verifiability": 2,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "central_evidence_grade": "E1",
+        "reason": "공식 태그와 배포 파일이 있으나 이 패치의 공개 설명은 비교 링크이며, 일일 심층 기사로 설명할 별도의 기술 변화를 확인하지 못했습니다.",
+        "selected": false
+      },
+      {
+        "candidate": "vLLM 0.35.0",
+        "published_at": "2026-12-08T11:07Z",
+        "source_urls": [
+          "https://github.com/vllm-project/vllm/releases"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 9
+        },
+        "central_evidence_grade": "E2",
+        "reason": "신규 모델 지원과 빌드 환경 이동을 릴리스에서 확인했습니다. 공개 날짜가 앞서며 이번에는 한 요청에서 이미지와 음성을 처리하는 모델의 원리와 배포를 함께 다룰 수 있는 쪽을 골랐습니다.",
+        "selected": false
+      },
+      {
+        "candidate": "Anthropic AI R&D 위험 평가 갱신",
+        "published_at": "2026-12-10",
+        "source_urls": [
+          "https://www.anthropic.com/news/risk-report-updates"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E1",
+        "reason": "회사의 위험 판단 갱신은 확인했습니다. 내부 모델과 내부 평가에 관한 기술 결론은 공개 실행 자료로 확인할 수 없었습니다.",
+        "selected": false
+      },
+      {
+        "candidate": "Supermicro·Intel KV Shrink 서버 기술 자료",
+        "published_at": "2026-12",
+        "source_urls": [
+          "https://www.supermicro.com/products/brief/Product-Brief-X14-HGX-B200-KV-Shrink.pdf#page=5"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E1",
+        "reason": "시험 서버와 워크로드는 명시됐지만 벤더 측정이며 시험일은 9월입니다. 이번에는 출시일과 공개 구현이 분명한 모델을 골랐습니다.",
+        "selected": false
+      },
+      {
+        "candidate": "Into the Continuum",
+        "published_at": "2026-12-10",
+        "source_urls": [
+          "https://arxiv.org/abs/2612.16310"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "central_evidence_grade": "E1",
+        "reason": "저자 프리프린트에서 연구 방향을 확인했습니다. 이번 조사에서는 같은 결과를 검사할 실행 자료를 확보하지 못했습니다.",
+        "selected": false
+      }
+    ]
+  },
+  "release_gate": {
+    "policy_id": "ai-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true,
+    "required_checks": [
+      "ai-editorial-config",
+      "article-frontmatter-schema",
+      "selection-threshold",
+      "central-evidence-e2",
+      "korean-writing-baseline-v1",
+      "ai-technical-blog-v2",
+      "claim-source-ledger",
+      "publication-id-and-route-unique",
+      "artifact-hashes",
+      "site-tests-and-build"
+    ],
+    "minimum_selection_score": 7,
+    "minimum_central_evidence": "E2",
+    "minimum_distinct_primary_source_urls": 2,
+    "scope": "서울 날짜당 정규판 최대 한 편. 순차 발행기는 이해상충·필수 절과 위 검사를 통과한 뒤에만 기사와 결정 기록을 승격합니다. 이후 fast-forward 방식으로 commit·push하고 GitHub Pages 성공 뒤 공개 URL의 HTTP 상태·제목·발행 ID를 확인합니다. 실패 시 다음 단계로 진행하지 않으며 force push와 history rewrite를 금지합니다.",
+    "execution_status": "기사 후보 생성. 순차 발행기의 결정적 검증·승격·공개 확인 대기."
+  }
+}
