@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "publication_id": "2026-12-13",
+  "edition": "ai",
+  "date": "2026-12-13",
+  "decision": "publish-candidate",
+  "subject": "GPT-6.3 Astra와 Responses API의 video_read",
+  "central_claim": "GPT-6.3 Astra는 Responses API에서 질문에 필요한 영상 구간의 화면과 소리를 요청하고 같은 구간을 더 촘촘히 다시 읽을 수 있어, 개발자가 영상을 처음부터 일정한 간격으로 잘라 모델에 넘기는 방식을 바꿀 수 있습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "reproducibility_notes": "편집국은 API를 호출하지 않았습니다. 영상 구간을 고르는 모델의 내부 구현과 실제 정확도, 응답 시간 및 비용은 확인 범위에 포함하지 않았습니다. 공개 SDK에서 타입을 확인했으며 실제 응답은 모델에 접근 가능한 호스팅 API에 의존합니다.",
+  "conflicts": [
+    "편집국 이해상충 없음",
+    "OpenAI는 모델과 API를 개발하고 공개 예제를 제공했습니다."
+  ],
+  "style_contract": "ai-technical-blog-v2",
+  "korean_writing_style_contract": "korean-writing-baseline-v1",
+  "selection": {
+    "importance": 2,
+    "novelty": 2,
+    "verifiability": 2,
+    "engineering_usefulness": 2,
+    "korean_relevance": 1,
+    "total": 9,
+    "threshold": 7,
+    "reason": "모델과 같은 날 공개된 Python SDK 및 Codex 배포 변경을 비교했습니다. 영상 읽기는 앱이 입력을 준비하는 방식을 바꾸며, 공식 문서와 버전이 고정된 SDK 코드로 호출 구조를 확인할 수 있습니다. 경쟁 모델 대비 성능은 선정 근거로 삼지 않았습니다."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "GPT-6.3 Astra는 Responses API에서 질문에 필요한 영상 구간의 화면과 소리를 요청하고 같은 구간을 더 촘촘히 다시 읽을 수 있어, 개발자가 영상을 처음부터 일정한 간격으로 잘라 모델에 넘기는 방식을 바꿀 수 있습니다.",
+      "central": true,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "source_type": "P0",
+          "source_grade": "P0",
+          "version": "GPT-6.3 Astra 발표, 2026-12-11",
+          "accessed_at": "2026-12-12",
+          "direct_or_derived": "derived",
+          "method": "고정 간격 추출과 모델이 요청 구간을 지정하는 문서상 흐름의 차이를 분석했습니다. 성능 수치 산출은 없습니다.",
+          "limitations": [
+            "편집국은 API를 호출하지 않았습니다. 영상 구간을 고르는 모델의 내부 구현과 실제 정확도, 응답 시간 및 비용은 확인 범위에 포함하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "OpenAI는 모델과 API를 개발하고 공개 예제를 제공했습니다."
+          ]
+        },
+        {
+          "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+          "source_url": "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Responses API 영상 문서, 2026-12-12 열람본",
+          "accessed_at": "2026-12-12",
+          "direct_or_derived": "derived",
+          "method": "고정 간격 추출과 모델이 요청 구간을 지정하는 문서상 흐름의 차이를 분석했습니다. 성능 수치 산출은 없습니다.",
+          "limitations": [
+            "편집국은 API를 호출하지 않았습니다. 영상 구간을 고르는 모델의 내부 구현과 실제 정확도, 응답 시간 및 비용은 확인 범위에 포함하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "OpenAI는 모델과 API를 개발하고 공개 예제를 제공했습니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/v3.67.0/src/openai/types/responses/response_video_read_call.py",
+          "source_url": "https://raw.githubusercontent.com/openai/openai-python/v3.67.0/src/openai/types/responses/response_video_read_call.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "openai-python v3.67.0",
+          "accessed_at": "2026-12-12",
+          "direct_or_derived": "derived",
+          "method": "고정 간격 추출과 모델이 요청 구간을 지정하는 문서상 흐름의 차이를 분석했습니다. 성능 수치 산출은 없습니다.",
+          "limitations": [
+            "편집국은 API를 호출하지 않았습니다. 영상 구간을 고르는 모델의 내부 구현과 실제 정확도, 응답 시간 및 비용은 확인 범위에 포함하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "OpenAI는 모델과 API를 개발하고 공개 예제를 제공했습니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "OpenAI는 12월 11일 GPT-6.3 Astra를 공개했습니다. 기존 OpenAI 모델은 녹음을 받아쓰거나 영상에서 개별 프레임을 뽑는 도구에 의존했고, Astra는 소리를 토큰으로 직접 처리한다고 회사는 설명합니다.",
+      "central": false,
+      "evidence_level": "E1",
+      "evidence_grade": "E1",
+      "sources": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "source_type": "P0",
+          "source_grade": "P0",
+          "version": "GPT-6.3 Astra 발표, 2026-12-11",
+          "accessed_at": "2026-12-12",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 API를 호출하지 않았습니다. 영상 구간을 고르는 모델의 내부 구현과 실제 정확도, 응답 시간 및 비용은 확인 범위에 포함하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "OpenAI는 모델과 API를 개발하고 공개 예제를 제공했습니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "OpenAI의 서버가 업로드한 영상을 읽거나, 앱이 원본을 보관하면서 요청받은 프레임과 오디오를 API에 돌려줄 수 있습니다. 앱이 처리하는 방식에서는 모델의 요청과 응답을 호출 ID로 연결합니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+          "source_url": "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Responses API 영상 문서, 2026-12-12 열람본",
+          "accessed_at": "2026-12-12",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 API를 호출하지 않았습니다. 영상 구간을 고르는 모델의 내부 구현과 실제 정확도, 응답 시간 및 비용은 확인 범위에 포함하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "OpenAI는 모델과 API를 개발하고 공개 예제를 제공했습니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/v3.67.0/src/openai/types/responses/response_video_read_call.py",
+          "source_url": "https://raw.githubusercontent.com/openai/openai-python/v3.67.0/src/openai/types/responses/response_video_read_call.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "openai-python v3.67.0",
+          "accessed_at": "2026-12-12",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 API를 호출하지 않았습니다. 영상 구간을 고르는 모델의 내부 구현과 실제 정확도, 응답 시간 및 비용은 확인 범위에 포함하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "OpenAI는 모델과 API를 개발하고 공개 예제를 제공했습니다."
+          ]
+        },
+        {
+          "url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
+          "source_url": "https://github.com/openai/openai-python/releases/tag/v3.67.0",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "openai-python v3.67.0, 2026-12-11",
+          "accessed_at": "2026-12-12",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 API를 호출하지 않았습니다. 영상 구간을 고르는 모델의 내부 구현과 실제 정확도, 응답 시간 및 비용은 확인 범위에 포함하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "OpenAI는 모델과 API를 개발하고 공개 예제를 제공했습니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "영상 읽기 호출은 시작·종료 시각, 프레임 추출 설정과 오디오 포함 여부를 지정할 수 있습니다. 호출 기록에서 실제로 읽은 구간을 확인할 수 있습니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+          "source_url": "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Responses API 영상 문서, 2026-12-12 열람본",
+          "accessed_at": "2026-12-12",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 API를 호출하지 않았습니다. 영상 구간을 고르는 모델의 내부 구현과 실제 정확도, 응답 시간 및 비용은 확인 범위에 포함하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "OpenAI는 모델과 API를 개발하고 공개 예제를 제공했습니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/openai/openai-python/v3.67.0/src/openai/types/responses/response_video_read_call.py",
+          "source_url": "https://raw.githubusercontent.com/openai/openai-python/v3.67.0/src/openai/types/responses/response_video_read_call.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "openai-python v3.67.0",
+          "accessed_at": "2026-12-12",
+          "direct_or_derived": "direct",
+          "method": null,
+          "limitations": [
+            "편집국은 API를 호출하지 않았습니다. 영상 구간을 고르는 모델의 내부 구현과 실제 정확도, 응답 시간 및 비용은 확인 범위에 포함하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "OpenAI는 모델과 API를 개발하고 공개 예제를 제공했습니다."
+          ]
+        }
+      ]
+    }
+  ],
+  "discovery_review": {
+    "signals": [
+      {
+        "path": "프런티어 모델 발표와 API",
+        "source_urls": [
+          "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+          "https://deploymentsafety.openai.com/gpt-6-3-astra",
+          "https://github.com/openai/openai-python/releases/tag/v3.67.0"
+        ],
+        "notes": "OpenAI 발표와 시스템 카드, API 문서, SDK의 영상 읽기 타입을 대조했습니다. 모델 비교 순위보다 실제 호출 구조를 취재했습니다."
+      },
+      {
+        "path": "음성 모델과 연구자 공개 자료",
+        "source_urls": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+          "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+        ],
+        "notes": "Google의 실시간·녹음 전사 모델과 Anthropic 연구자의 12월 작업 논문, METR의 선행 평가를 확인 대상으로 삼았습니다. 검색 및 소셜 링크는 발견용으로만 사용했습니다."
+      },
+      {
+        "path": "중국·유럽 공급자의 공개 모델 및 릴리스 경로",
+        "source_urls": [
+          "https://qwenlm.github.io/blog/",
+          "https://huggingface.co/Qwen/models",
+          "https://huggingface.co/Qwen/Qwen4-35B-A3B?inference_api=true&inference_provider=featherless-ai",
+          "https://github.com/deepseek-ai",
+          "https://huggingface.co/deepseek-ai/models",
+          "https://docs.mistral.ai/resources/release-notes"
+        ],
+        "notes": "Qwen의 가중치와 12월 7일 생성 보조 모듈 변경을 구분했습니다. DeepSeek 및 Mistral 경로에서도 후속 발표를 찾았으나 이번 선정의 중심 주장에 사용하지 않았습니다."
+      },
+      {
+        "path": "개발 도구·가속기",
+        "source_urls": [
+          "https://github.com/openai/codex/releases/tag/rust-v0.177.3",
+          "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "https://github.com/sgl-project/sglang/releases",
+          "https://www.amd.com/en/blogs/2026/generative-ai-comfyui-84-faster-radeon-ai-pro-r9700.html",
+          "https://docs.nvidia.com/vgpu/latest/pdf/grid-software-quick-start-guide.pdf"
+        ],
+        "notes": "Codex 모델 카탈로그, 서빙 엔진 변경, AMD의 기존 GPU 최적화 및 NVIDIA 가상 GPU 문서 갱신을 살폈습니다."
+      },
+      {
+        "path": "국내 공개 모델과 기사 이력",
+        "source_urls": [
+          "https://huggingface.co/kakaocorp/kanana-2-o-1.3b"
+        ],
+        "notes": "같은 날 공개된 카카오 모델이 12월 12일자 기사에서 이미 다뤄졌는지 기존 산출물과 대조했습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "GPT-6.3 Astra와 Responses API의 video_read",
+        "published_at": "2026-12-11",
+        "source_urls": [
+          "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+          "https://raw.githubusercontent.com/openai/openai-python/v3.67.0/src/openai/types/responses/response_video_read_call.py",
+          "https://github.com/openai/openai-python/releases/tag/v3.67.0"
+        ],
+        "selection": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 9,
+          "threshold": 7
+        },
+        "selected": true,
+        "reason": "모델과 같은 날 공개된 Python SDK 및 Codex 배포 변경을 비교했습니다. 영상 읽기는 앱이 입력을 준비하는 방식을 바꾸며, 공식 문서와 버전이 고정된 SDK 코드로 호출 구조를 확인할 수 있습니다. 경쟁 모델 대비 성능은 선정 근거로 삼지 않았습니다."
+      },
+      {
+        "subject": "Codex 0.177.3의 Astra 기본값과 클라우드 제공",
+        "published_at": "2026-12-11T23:26Z",
+        "source_urls": [
+          "https://github.com/openai/codex/releases/tag/rust-v0.177.3"
+        ],
+        "selection": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6,
+          "threshold": 7
+        },
+        "selected": false,
+        "reason": "클라우드별 옵션 차이가 실무에 중요합니다. 기본 모델과 설정 노출을 조정한 변경으로 범위가 좁습니다."
+      },
+      {
+        "subject": "OpenAI Python SDK 3.67.0",
+        "published_at": "2026-12-11T19:46Z",
+        "source_urls": [
+          "https://github.com/openai/openai-python/releases/tag/v3.67.0",
+          "https://raw.githubusercontent.com/openai/openai-python/v3.67.0/src/openai/types/responses/response_video_read_call.py"
+        ],
+        "selection": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7,
+          "threshold": 7
+        },
+        "selected": false,
+        "reason": "같은 날 나온 영상 읽기 형식은 선택 기사의 실행 근거로 사용했습니다. SDK 변경 전체를 별도 주제로 삼으면 기술 설명이 흩어집니다."
+      },
+      {
+        "subject": "Kanana-2-o-1.3b",
+        "published_at": "2026-12-11",
+        "source_urls": [
+          "https://huggingface.co/kakaocorp/kanana-2-o-1.3b"
+        ],
+        "selection": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 10,
+          "threshold": 7
+        },
+        "selected": false,
+        "reason": "가중치와 한국어 음성 입력을 검증할 수 있으나 12월 12일자 AI판에서 이미 다뤘습니다."
+      },
+      {
+        "subject": "Gemini Transcribe Live 1과 Transcribe 1",
+        "published_at": "2026-12-10",
+        "source_urls": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        ],
+        "selection": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 8,
+          "threshold": 7
+        },
+        "selected": false,
+        "reason": "실시간 스트리밍과 녹음 전사에 직접 적용할 수 있습니다. 이번 취재에서는 발표 원문으로 확인한 설계 범위가 중심 후보보다 좁았습니다."
+      },
+      {
+        "subject": "vLLM v0.35.0",
+        "published_at": "2026-12-08",
+        "source_urls": [
+          "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+        ],
+        "selection": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 8,
+          "threshold": 7
+        },
+        "selected": false,
+        "reason": "새 모델·가속기 지원과 서빙 개선이 실무에 중요합니다. 여러 변화가 묶인 앞선 릴리스로, 발표 직후 확인한 영상 호출의 범위가 더 분명했습니다."
+      },
+      {
+        "subject": "Radeon AI PRO R9700의 ComfyUI INT8 최적화",
+        "published_at": "2026-12-09",
+        "source_urls": [
+          "https://www.amd.com/en/blogs/2026/generative-ai-comfyui-84-faster-radeon-ai-pro-r9700.html"
+        ],
+        "selection": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6,
+          "threshold": 7
+        },
+        "selected": false,
+        "reason": "기존 GPU의 실행 시간을 다룬 측정입니다. ComfyUI 버전과 어텐션 구현을 함께 바꿔 개별 최적화의 효과를 분리하기 어렵습니다."
+      },
+      {
+        "subject": "Qwen4-35B-A3B 생성 보조 모듈 갱신",
+        "published_at": "2026-12-07",
+        "source_urls": [
+          "https://huggingface.co/Qwen/Qwen4-35B-A3B?inference_api=true&inference_provider=featherless-ai"
+        ],
+        "selection": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7,
+          "threshold": 7
+        },
+        "selected": false,
+        "reason": "카드에서 생성 보조 모듈 갱신을 확인했습니다. 기존 가중치 본체를 유지한 앞선 업데이트로 선정 후보보다 변화 범위가 좁습니다."
+      },
+      {
+        "subject": "Anthropic AI 연구개발 가속 작업 논문",
+        "published_at": "2026-12-10",
+        "source_urls": [
+          "https://www.anthropic.com/research/working-papers/2026-04/recursive-self-improvement-and-the-pace-of-ai-progress.pdf",
+          "https://metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment/"
+        ],
+        "selection": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 6,
+          "threshold": 7
+        },
+        "selected": false,
+        "reason": "연구 진행 속도를 해석하는 자료입니다. METR의 평가에도 비공개 자료가 포함돼 인과관계와 다른 개발 환경의 적용 범위를 공개 자료로 확인하기 어렵습니다."
+      }
+    ]
+  },
+  "release_gate": {
+    "policy_id": "ai-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true
+  }
+}
