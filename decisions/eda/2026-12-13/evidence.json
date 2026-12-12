@@ -1,0 +1,332 @@
+{
+  "edition": "eda",
+  "decision": "publish-candidate",
+  "title": "KiCad 10.0.9, 첫 검사부터 두 패드 사이의 배선 폭과 간격을 확인합니다",
+  "date": "2026-12-13",
+  "subject": "KiCad 10.0.9 fromTo() 검사 수정 (#25881)과 10.0.8 검사 엔진 비교",
+  "summary": "KiCad 10.0.9는 인쇄회로기판을 검사하기 전에 두 패드 사이의 배선 경로 정보를 준비합니다. 기판을 열고 처음 검사할 때 경로별 폭과 간격 규칙이 빠질 수 있던 문제를 고쳤습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "conflicts": [
+    "편집국의 관련 이해상충 없음",
+    "KiCad 프로젝트가 자체 릴리스와 수정 코드를 공개함"
+  ],
+  "schema_version": 1,
+  "publication_id": "2026-12-13",
+  "central_claim": "KiCad 10.0.9는 개별 검사 항목을 실행하기 전에 두 패드 사이의 경로 정보를 다시 준비해 첫 검사부터 fromTo()가 붙은 폭과 간격 규칙을 평가할 수 있게 했습니다.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "central": true,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://www.kicad.org/blog/2026/12/KiCad-10.0.9-Release/",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://gitlab.com/kicad/code/kicad/-/raw/10.0.9/pcbnew/drc/drc_engine.cpp",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://gitlab.com/kicad/code/kicad/-/raw/10.0.8/pcbnew/drc/drc_engine.cpp",
+          "source_grade": "P2"
+        }
+      ]
+    }
+  ],
+  "selection_score": {
+    "design_flow_impact": 2,
+    "novelty": 1,
+    "condition_disclosure": 2,
+    "reproducibility": 1,
+    "practical_decision_usefulness": 2,
+    "total": 8,
+    "rationale": "첫 검사 결과에 직접 영향을 주는 기존 기능 수정입니다. 버전별 코드와 수동 재현 절차로 적용 범위를 확인했습니다. 편집국 실행과 정식 태그의 회귀 테스트 확인은 하지 못했습니다."
+  },
+  "selection": {
+    "total": 8,
+    "threshold": 7
+  },
+  "source_urls": [
+    "https://www.kicad.org/blog/2026/12/KiCad-10.0.9-Release/",
+    "https://gitlab.com/kicad/code/kicad/-/raw/10.0.9/pcbnew/drc/drc_engine.cpp",
+    "https://gitlab.com/kicad/code/kicad/-/raw/10.0.8/pcbnew/drc/drc_engine.cpp",
+    "https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html",
+    "https://gitlab.com/kicad/code/kicad/-/work_items/25881"
+  ],
+  "claim_source_ledger": [
+    {
+      "claim_id": "C1",
+      "claim": "KiCad 10.0.9는 개별 검사 항목을 실행하기 전에 두 패드 사이의 경로 정보를 다시 준비해 첫 검사부터 fromTo()가 붙은 폭과 간격 규칙을 평가할 수 있게 했습니다.",
+      "source_url": "https://www.kicad.org/blog/2026/12/KiCad-10.0.9-Release/",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "10.0.9",
+      "accessed_at": "2026-12-12",
+      "direct_or_derived": "direct",
+      "method": "릴리스 노트와 두 정식 태그의 RunTests 실행 순서를 대조했습니다.",
+      "limitations": [
+        "바이너리 실행 결과는 비교하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "KiCad 프로젝트가 자체 릴리스와 수정 코드를 공개함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "KiCad 10.0.9는 개별 검사 항목을 실행하기 전에 두 패드 사이의 경로 정보를 다시 준비해 첫 검사부터 fromTo()가 붙은 폭과 간격 규칙을 평가할 수 있게 했습니다.",
+      "source_url": "https://gitlab.com/kicad/code/kicad/-/raw/10.0.9/pcbnew/drc/drc_engine.cpp",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "10.0.9",
+      "accessed_at": "2026-12-12",
+      "direct_or_derived": "direct",
+      "method": "릴리스 노트와 두 정식 태그의 RunTests 실행 순서를 대조했습니다.",
+      "limitations": [
+        "바이너리 실행 결과는 비교하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "KiCad 프로젝트가 자체 릴리스와 수정 코드를 공개함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "KiCad 10.0.9는 개별 검사 항목을 실행하기 전에 두 패드 사이의 경로 정보를 다시 준비해 첫 검사부터 fromTo()가 붙은 폭과 간격 규칙을 평가할 수 있게 했습니다.",
+      "source_url": "https://gitlab.com/kicad/code/kicad/-/raw/10.0.8/pcbnew/drc/drc_engine.cpp",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "10.0.8",
+      "accessed_at": "2026-12-12",
+      "direct_or_derived": "direct",
+      "method": "릴리스 노트와 두 정식 태그의 RunTests 실행 순서를 대조했습니다.",
+      "limitations": [
+        "바이너리 실행 결과는 비교하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "KiCad 프로젝트가 자체 릴리스와 수정 코드를 공개함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "fromTo()는 검사 대상이 지정한 두 패드 사이의 구리 경로 위에 있는지 판단합니다.",
+      "source_url": "https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "10.0",
+      "accessed_at": "2026-12-12",
+      "direct_or_derived": "direct",
+      "method": "설명서에서 조건의 정의와 배선 폭 및 간격 예제를 확인했습니다.",
+      "limitations": [
+        "두 패드가 가리키는 경로를 식별할 수 있어야 합니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "KiCad 프로젝트가 자체 릴리스와 수정 코드를 공개함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "문제 보고자는 예전 개발 빌드에서 폭과 간격 검사에 필요한 경로 정보가 늦게 준비됐다고 보고했습니다.",
+      "source_url": "https://gitlab.com/kicad/code/kicad/-/work_items/25881",
+      "source_type": "P1",
+      "evidence_grade": "E1",
+      "version": "10.99.0-unknown, 6a26ce9d",
+      "accessed_at": "2026-12-12",
+      "direct_or_derived": "direct",
+      "method": "보고자가 공개한 빌드 정보와 최소 기판 구성 절차를 확인했습니다.",
+      "limitations": [
+        "보고자가 언급한 회귀 테스트는 10.0.9 태그의 기재 경로에서 확인하지 못했습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "KiCad 프로젝트가 자체 릴리스와 수정 코드를 공개함"
+      ]
+    }
+  ],
+  "reproducibility_review": {
+    "status": "R1",
+    "checked": "버전별 코드와 최소 기판 구성 절차를 확인했습니다.",
+    "limitations": [
+      "독립 실행 없음",
+      "보고서가 가리킨 테스트는 10.0.9 태그의 해당 경로에서 확인하지 못함"
+    ]
+  },
+  "discovery_review": {
+    "signals": [
+      {
+        "path": "PCB·오픈소스 합성 도구",
+        "urls": [
+          "https://www.kicad.org/blog/2026/12/KiCad-10.0.9-Release/",
+          "https://github.com/YosysHQ/oss-cad-suite-build/releases",
+          "https://qpx.kr/chip/releases"
+        ],
+        "result": "KiCad 릴리스와 이슈의 연결을 확인했습니다. OSS CAD Suite 일일 번들과 공개 릴리스 목록도 발견 경로로 살폈습니다."
+      },
+      {
+        "path": "Cadence·Siemens EDA",
+        "urls": [
+          "https://www.cadence.com/en_US/home/for-testing-only/press-releases.html",
+          "https://blogs.sw.siemens.com/xcelerator-academy/2026/12/01/five-years-of-learning-achievement-and-expertise-celebrating-siemens-eda-badging-and-certification/"
+        ],
+        "result": "Cadence 발표 목록과 Siemens 교육 인증 공지를 확인했습니다. 이 범위에서 이번 주제보다 최근인 설계 흐름 변경의 기술 근거를 확보하지 못했습니다."
+      },
+      {
+        "path": "Synopsys·Ansys·Zuken·Rapidus·Keysight·Dassault Systèmes CST",
+        "urls": [
+          "https://investor.synopsys.com/news/news-details/2026/Synopsys-Announces-Next-Generation-TCAD-Platform-to-Advance-Semiconductor-RD-and-Manufacturing/default.aspx",
+          "https://www.rapidus.inc/en/news_topics/news-info/20261208-1/",
+          "https://www.zuken.co.jp/news/rapidus_core/",
+          "https://www.keysight.com/eng/en/lib/software-detail/computer-software/pathwave-advanced-design-system-ads-software-2212036.html",
+          "https://www.3ds.com/products/simulia/cst-studio-suite"
+        ],
+        "result": "TCAD 통합, 칩렛 협력, ADS 업데이트, CST 제품 개요를 조회했습니다. CST에서 새로운 버전의 변경 조건은 확보하지 못했습니다."
+      },
+      {
+        "path": "DesignCon·DAC·DVCon·IEEE·ACM·arXiv",
+        "urls": [
+          "https://www.designcon.com/",
+          "https://dac.com/2026/",
+          "https://dvcon-proceedings.org/",
+          "https://dl.acm.org/conference/dac",
+          "https://arxiv.org/html/2612.15841v1"
+        ],
+        "result": "공식 행사와 proceedings를 탐색했습니다. ACM DAC 색인은 접근하지 못했고 VeriTune은 저자 본문을 확인했습니다."
+      },
+      {
+        "path": "표준과 기존 EDA판 기사",
+        "urls": [
+          "https://www.eda.org/news/press-releases"
+        ],
+        "result": "Accellera 승인 목록과 최근 기사 제목·주제를 대조했습니다. Verible 중복과 PSS 초안 후속을 구분했고 KiCad 10.0.9의 규칙 검사는 최근 기사에 없었습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "Sentaurus II와 Ansys 다중 물리 통합",
+        "source_urls": [
+          "https://investor.synopsys.com/news/news-details/2026/Synopsys-Announces-Next-Generation-TCAD-Platform-to-Advance-Semiconductor-RD-and-Manufacturing/default.aspx"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 2,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 6,
+          "rationale": "12월 10일 발표를 확인했습니다. 통합 단계의 입력과 전달 절차를 검증할 공개 매뉴얼 또는 실행 예제를 확보하지 못했습니다."
+        },
+        "evidence_ceiling": "E1",
+        "decision": "rejected",
+        "reason": "12월 10일 발표를 확인했습니다. 통합 단계의 입력과 전달 절차를 검증할 공개 매뉴얼 또는 실행 예제를 확보하지 못했습니다."
+      },
+      {
+        "subject": "Zuken의 Rapidus CORE 칩렛 부문 참여",
+        "source_urls": [
+          "https://www.rapidus.inc/en/news_topics/news-info/20261208-1/",
+          "https://www.zuken.co.jp/news/rapidus_core/"
+        ],
+        "selection_score": {
+          "design_flow_impact": 1,
+          "novelty": 1,
+          "condition_disclosure": 0,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 3,
+          "rationale": "두 당사자 공지에서 참여를 확인했습니다. 지원 도구 버전과 상호운용 시험은 확인하지 못했습니다."
+        },
+        "evidence_ceiling": "E1",
+        "decision": "rejected",
+        "reason": "두 당사자 공지에서 참여를 확인했습니다. 지원 도구 버전과 상호운용 시험은 확인하지 못했습니다."
+      },
+      {
+        "subject": "VeriTune의 합성 결과 기반 RTL 학습",
+        "source_urls": [
+          "https://arxiv.org/html/2612.15841v1"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 2,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 6,
+          "rationale": "저자 원문을 열었습니다. 학습과 합성 평가를 함께 검사할 연결 artifact를 확보하지 못했습니다."
+        },
+        "evidence_ceiling": "E1",
+        "decision": "rejected",
+        "reason": "저자 원문을 열었습니다. 학습과 합성 평가를 함께 검사할 연결 artifact를 확보하지 못했습니다."
+      },
+      {
+        "subject": "Keysight ADS 2027 Update 1.0",
+        "source_urls": [
+          "https://www.keysight.com/eng/en/lib/software-detail/computer-software/pathwave-advanced-design-system-ads-software-2212036.html"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 5,
+          "rationale": "11월 19일자 릴리스 항목과 라이선스 조건을 확인했습니다. 한 설계 흐름을 따라갈 버전 고정 예제를 확보하지 못했습니다."
+        },
+        "evidence_ceiling": "E1",
+        "decision": "rejected",
+        "reason": "11월 19일자 릴리스 항목과 라이선스 조건을 확인했습니다. 한 설계 흐름을 따라갈 버전 고정 예제를 확보하지 못했습니다."
+      },
+      {
+        "subject": "Verible v0.0-4318-g18044dc8",
+        "source_urls": [
+          "https://github.com/chipsalliance/verible/releases/tag/v0.0-4318-g18044dc8"
+        ],
+        "selection_score": {
+          "design_flow_impact": 1,
+          "novelty": 0,
+          "condition_disclosure": 2,
+          "reproducibility": 2,
+          "practical_decision_usefulness": 1,
+          "total": 6,
+          "rationale": "12월 12일자 EDA판이 같은 열거형 변경을 다뤘습니다. 후속 변경을 확인하지 못했습니다."
+        },
+        "evidence_ceiling": "E2",
+        "decision": "rejected",
+        "reason": "12월 12일자 EDA판이 같은 열거형 변경을 다뤘습니다. 후속 변경을 확인하지 못했습니다."
+      },
+      {
+        "subject": "Accellera PSS 3.1 정식 승인",
+        "source_urls": [
+          "https://www.eda.org/news/press-releases"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 5,
+          "rationale": "11월 정식 승인은 9월 16일자 초안 기사 이후 변화입니다. 승인 발표까지 확인했고 최종 조항 차이와 구현은 확인하지 못했습니다."
+        },
+        "evidence_ceiling": "E1",
+        "decision": "rejected",
+        "reason": "11월 정식 승인은 9월 16일자 초안 기사 이후 변화입니다. 승인 발표까지 확인했고 최종 조항 차이와 구현은 확인하지 못했습니다."
+      }
+    ],
+    "selected": {
+      "subject": "KiCad 10.0.9 fromTo() 검사 수정 (#25881)과 10.0.8 검사 엔진 비교",
+      "reason": "첫 검사 결과에 직접 영향을 주는 기존 기능 수정입니다. 버전별 코드와 수동 재현 절차로 적용 범위를 확인했습니다. 편집국 실행과 정식 태그의 회귀 테스트 확인은 하지 못했습니다."
+    }
+  },
+  "release_gate": {
+    "policy_id": "eda-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true
+  }
+}
