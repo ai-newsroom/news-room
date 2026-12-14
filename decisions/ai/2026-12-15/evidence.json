@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "publication_id": "2026-12-15",
+  "edition": "ai",
+  "date": "2026-12-15",
+  "decision": "publish-candidate",
+  "subject": "DeepSeek-V4.1-Flash-1214의 병렬 도구 호출",
+  "central_claim": "DeepSeek-V4.1-Flash-1214는 한 모델 응답에 여러 도구 호출을 담을 수 있어, 실행기가 서로 독립적인 작업을 동시에 처리하면 모델이 결과를 기다리는 차례를 줄일 수 있습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "reproducibility_notes": "가중치와 입력·출력 변환 테스트는 공개되어 있습니다. 평가에 쓰인 실행별 로그와 전체 비교 설정을 확보하지 못했습니다. 편집국은 API 호출, 추론 및 완료 시간 재측정을 수행하지 않았습니다.",
+  "conflicts": [
+    "없음"
+  ],
+  "style_contract": "ai-technical-blog-v2",
+  "korean_writing_style_contract": "korean-writing-baseline-v1",
+  "selection": {
+    "importance": 2,
+    "novelty": 2,
+    "verifiability": 2,
+    "engineering_usefulness": 2,
+    "korean_relevance": 1,
+    "total": 9,
+    "threshold": 7,
+    "reason": "모델과 실행기가 만나면서 바뀌는 대기 구조를 공개 원문과 코드에서 확인할 수 있습니다. 같은 날의 Claude Code 변경 및 최근 Qwen Code·vLLM과 비교해 특정 개발 도구에 종속되지 않는 동작과 기존 API 사용자의 영향 범위를 우선했습니다."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "DeepSeek-V4.1-Flash-1214는 한 모델 응답에 여러 도구 호출을 담을 수 있어, 실행기가 서로 독립적인 작업을 동시에 처리하면 모델이 결과를 기다리는 차례를 줄일 수 있습니다.",
+      "central": true,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214?inference_api=true&inference_provider=parasail",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214?inference_api=true&inference_provider=parasail",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "DeepSeek-V4.1-Flash-1214, 2026-12-14 공개 항목",
+          "accessed_at": "2026-12-14",
+          "direct_or_derived": "derived",
+          "method": "모델 카드의 변경 설명을 다중 호출 형식 및 공개 테스트와 대조했습니다. 독립 작업은 결과 대기 구간이 겹칠 수 있다는 실행 흐름을 분석했습니다.",
+          "limitations": [
+            "병렬 실행 여부는 실행기에 달려 있습니다. 모델이 여러 호출을 선택하는 빈도와 실서비스 지연시간은 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "DeepSeek가 모델을 개발하고 자체 평가 및 공개 코드를 제공했습니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/encoding/README.md",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/encoding/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "DeepSeek-V4.1-Flash-1214, 8108c1f477ea07125394e8be834696f6f9b13cfe",
+          "accessed_at": "2026-12-14",
+          "direct_or_derived": "derived",
+          "method": "모델 카드의 변경 설명을 다중 호출 형식 및 공개 테스트와 대조했습니다. 독립 작업은 결과 대기 구간이 겹칠 수 있다는 실행 흐름을 분석했습니다.",
+          "limitations": [
+            "병렬 실행 여부는 실행기에 달려 있습니다. 모델이 여러 호출을 선택하는 빈도와 실서비스 지연시간은 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "DeepSeek가 모델을 개발하고 자체 평가 및 공개 코드를 제공했습니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/encoding/test_encoding.py",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/encoding/test_encoding.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "DeepSeek-V4.1-Flash-1214, 8108c1f477ea07125394e8be834696f6f9b13cfe",
+          "accessed_at": "2026-12-14",
+          "direct_or_derived": "derived",
+          "method": "모델 카드의 변경 설명을 다중 호출 형식 및 공개 테스트와 대조했습니다. 독립 작업은 결과 대기 구간이 겹칠 수 있다는 실행 흐름을 분석했습니다.",
+          "limitations": [
+            "병렬 실행 여부는 실행기에 달려 있습니다. 모델이 여러 호출을 선택하는 빈도와 실서비스 지연시간은 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "DeepSeek가 모델을 개발하고 자체 평가 및 공개 코드를 제공했습니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "DeepSeek는 2026년 12월 14일 웹·앱·공식 API를 1214로 바꿨으며 공식 API 모델 ID는 deepseek-flash를 유지했습니다.",
+      "central": false,
+      "evidence_level": "E1",
+      "evidence_grade": "E1",
+      "sources": [
+        {
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+          "source_url": "https://api-docs.deepseek.com/zh-cn/updates/",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "DeepSeek-V4.1-Flash-1214, 2026-12-14 공개 항목",
+          "accessed_at": "2026-12-14",
+          "direct_or_derived": "direct",
+          "method": "해당 원문에서 직접 확인했습니다.",
+          "limitations": [
+            "DeepSeek 공식 서비스 공지 범위입니다. 다른 공급자의 교체 시점과 한국 내 별도 서비스 조건은 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "DeepSeek가 모델을 개발하고 자체 평가 및 공개 코드를 제공했습니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "공개 형식 문서는 한 응답에 여러 호출을 담을 수 있고, 도구 결과는 대응하는 호출 순서로 정리된다고 설명합니다. 도구 실행은 이 형식 변환을 사용하는 쪽에서 맡습니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214?inference_api=true&inference_provider=parasail",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214?inference_api=true&inference_provider=parasail",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "DeepSeek-V4.1-Flash-1214, 2026-12-14 공개 항목",
+          "accessed_at": "2026-12-14",
+          "direct_or_derived": "direct",
+          "method": "해당 원문에서 직접 확인했습니다.",
+          "limitations": [
+            "공개 참조 형식의 동작입니다. 호스팅 서비스 내부의 스케줄러는 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "DeepSeek가 모델을 개발하고 자체 평가 및 공개 코드를 제공했습니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/encoding/README.md",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/encoding/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "DeepSeek-V4.1-Flash-1214, 8108c1f477ea07125394e8be834696f6f9b13cfe",
+          "accessed_at": "2026-12-14",
+          "direct_or_derived": "direct",
+          "method": "해당 원문에서 직접 확인했습니다.",
+          "limitations": [
+            "공개 참조 형식의 동작입니다. 호스팅 서비스 내부의 스케줄러는 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "DeepSeek가 모델을 개발하고 자체 평가 및 공개 코드를 제공했습니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/encoding/test_encoding.py",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/encoding/test_encoding.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "DeepSeek-V4.1-Flash-1214, 8108c1f477ea07125394e8be834696f6f9b13cfe",
+          "accessed_at": "2026-12-14",
+          "direct_or_derived": "direct",
+          "method": "해당 원문에서 직접 확인했습니다.",
+          "limitations": [
+            "공개 참조 형식의 동작입니다. 호스팅 서비스 내부의 스케줄러는 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "DeepSeek가 모델을 개발하고 자체 평가 및 공개 코드를 제공했습니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "DeepSeek는 1017과 비교해 전체 출력 길이가 비슷한 상태에서 도구 호출과 결과를 주고받는 횟수와 작업 완료까지 걸린 시간이 줄었다고 보고했습니다.",
+      "central": false,
+      "evidence_level": "E1",
+      "evidence_grade": "E1",
+      "sources": [
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214?inference_api=true&inference_provider=parasail",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214?inference_api=true&inference_provider=parasail",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "DeepSeek-V4.1-Flash-1214, 2026-12-14 공개 항목",
+          "accessed_at": "2026-12-14",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 1017 비교 설명과 DeepSWE v1.1, Terminal-Bench 4.1의 점수 대비 완료 시간 그래프를 확인했습니다. 그래프에서 수치를 추출하지 않았습니다.",
+          "limitations": [
+            "공급자 자체 보고입니다. 공개 그래프와 카드로는 실행별 시간과 실패 기록, 병렬 실행만의 효과를 확인할 수 없습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "DeepSeek가 모델을 개발하고 자체 평가 및 공개 코드를 제공했습니다."
+          ]
+        },
+        {
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+          "source_url": "https://api-docs.deepseek.com/zh-cn/updates/",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "DeepSeek-V4.1-Flash-1214, 2026-12-14 공개 항목",
+          "accessed_at": "2026-12-14",
+          "direct_or_derived": "direct",
+          "method": "해당 원문에서 직접 확인했습니다.",
+          "limitations": [
+            "공급자 자체 보고입니다. 공개 그래프와 카드로는 실행별 시간과 실패 기록, 병렬 실행만의 효과를 확인할 수 없습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "DeepSeek가 모델을 개발하고 자체 평가 및 공개 코드를 제공했습니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "claim": "DeepSeek는 1214의 모델 가중치와 입력·출력 변환 예제 및 테스트를 공개했습니다. 모델 카드에는 저장소와 가중치에 MIT 라이선스를 적용한다고 적혀 있습니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "evidence_grade": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214?inference_api=true&inference_provider=parasail",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214?inference_api=true&inference_provider=parasail",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "DeepSeek-V4.1-Flash-1214, 2026-12-14 공개 항목",
+          "accessed_at": "2026-12-14",
+          "direct_or_derived": "direct",
+          "method": "해당 원문에서 직접 확인했습니다.",
+          "limitations": [
+            "공개 가중치를 내려받아 추론하거나 API를 호출하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "DeepSeek가 모델을 개발하고 자체 평가 및 공개 코드를 제공했습니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/commit/8108c1f477ea07125394e8be834696f6f9b13cfe",
+          "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/commit/8108c1f477ea07125394e8be834696f6f9b13cfe",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "DeepSeek-V4.1-Flash-1214, 8108c1f477ea07125394e8be834696f6f9b13cfe",
+          "accessed_at": "2026-12-14",
+          "direct_or_derived": "direct",
+          "method": "해당 원문에서 직접 확인했습니다.",
+          "limitations": [
+            "공개 가중치를 내려받아 추론하거나 API를 호출하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "DeepSeek가 모델을 개발하고 자체 평가 및 공개 코드를 제공했습니다."
+          ]
+        }
+      ]
+    }
+  ],
+  "discovery_review": {
+    "signals": [
+      {
+        "path": "DeepSeek 중국어 API 공지, 모델 등록소, GitHub",
+        "urls": [
+          "https://api-docs.deepseek.com/zh-cn/updates/",
+          "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214?inference_api=true&inference_provider=parasail",
+          "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/commit/8108c1f477ea07125394e8be834696f6f9b13cfe",
+          "https://github.com/deepseek-ai"
+        ],
+        "finding": "12월 14일 버전 교체와 병렬 호출 설명을 확인하고 입력·출력 변환 문서 및 공개 테스트를 대조했습니다."
+      },
+      {
+        "path": "미국 코드 도구와 서빙 엔진의 공식 릴리스",
+        "urls": [
+          "https://github.com/anthropics/claude-code/releases/tag/v2.1.347",
+          "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash"
+        ],
+        "finding": "Claude Code 당일 변경과 vLLM의 앞선 정식 릴리스를 비교했습니다. vLLM의 DeepSeek 배포 안내에서 1214의 지원 설명을 살폈으며 해당 페이지의 기존 하드웨어 실측은 0909 기준입니다."
+      },
+      {
+        "path": "Qwen 블로그, 모델 카드 및 Qwen Code GitHub",
+        "urls": [
+          "https://qwenlm.github.io/blog/",
+          "https://huggingface.co/Qwen/Qwen4-35B-A3B?local-app=sglang",
+          "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
+        ],
+        "finding": "이전 블로그의 이동 안내를 확인했습니다. 모델 카드의 12월 7일 모듈 변경과 Qwen Code의 최근 정식 릴리스를 검토했습니다."
+      },
+      {
+        "path": "미국 프런티어 모델 및 API 공지",
+        "urls": [
+          "https://help-lb.openai.com/en/articles/9624314-model-release-notes",
+          "https://platform.claude.com/docs/en/release-notes/overview",
+          "https://aistudio.google.com/docs/changelog",
+          "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf#page=2"
+        ],
+        "finding": "OpenAI 기존 기사 주제인 Astra 출시와 Google 음성 전사 카드를 확인했습니다. Anthropic은 API 변경 이력과 Claude Code 배포 기록을 각각 확인했습니다."
+      },
+      {
+        "path": "유럽 공급자의 기술 문서와 가중치",
+        "urls": [
+          "https://docs.mistral.ai/resources/release-notes",
+          "https://aleph-alpha.com/en/model-documentation/",
+          "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini"
+        ],
+        "finding": "Mistral의 12월 Vibe·Studio 변경과 독일 Aleph Alpha의 Bienenelfe Mini 후학습 가중치 공개를 검토했습니다."
+      },
+      {
+        "path": "하드웨어·추론 소프트웨어",
+        "urls": [
+          "https://huggingface.co/nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+          "https://nvlabs.github.io/SoloSpec/",
+          "https://developer.amd.com/news/"
+        ],
+        "finding": "NVIDIA SoloSpec를 당일 발표로 분류한 검색 신호를 공식 카드와 대조해 12월 12일로 확인했습니다. AMD 개발자 공지와 NVIDIA 개발자 포럼도 살펴봤습니다."
+      },
+      {
+        "path": "연구자 공개 글·논문 목록 및 현지 소식 탐색",
+        "urls": [
+          "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+          "https://arxiv.org/list/cs.LG/recent",
+          "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/"
+        ],
+        "finding": "Thinking Machines 연구팀의 베이스 모델 공개와 Tinker 지원 종료 항목, arXiv 14일자 목록을 확인했습니다. 한국 공급자와 연구자 공개 게시물도 검색했으며 검색 요약은 기사 근거에 포함하지 않았습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "DeepSeek-V4.1-Flash-1214의 병렬 도구 호출",
+        "announced_at": "2026-12-14",
+        "source_urls": [
+          "https://api-docs.deepseek.com/zh-cn/updates/",
+          "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214?inference_api=true&inference_provider=parasail",
+          "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/encoding/README.md",
+          "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/encoding/test_encoding.py",
+          "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/commit/8108c1f477ea07125394e8be834696f6f9b13cfe"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 9
+        },
+        "central_evidence_grade": "E2",
+        "selected": true,
+        "reason": "모델과 실행기가 만나면서 바뀌는 대기 구조를 공개 원문과 코드에서 확인할 수 있습니다. 같은 날의 Claude Code 변경 및 최근 Qwen Code·vLLM과 비교해 특정 개발 도구에 종속되지 않는 동작과 기존 API 사용자의 영향 범위를 우선했습니다."
+      },
+      {
+        "subject": "Claude Code v2.1.347",
+        "announced_at": "2026-12-14 19:55 (GitHub 표시)",
+        "source_urls": [
+          "https://github.com/anthropics/claude-code/releases/tag/v2.1.347"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "공식 릴리스에서 경로·인증서 설정 변경과 여러 동작 수정을 확인했습니다. 종합 변경 목록이며 중심 기술 변화에 대응하는 공개 실행 근거를 확보하지 못했습니다."
+      },
+      {
+        "subject": "Qwen Code v0.30.0",
+        "announced_at": "2026-12-13 18:52 (GitHub 표시)",
+        "source_urls": [
+          "https://github.com/QwenLM/qwen-code/releases/tag/v0.30.0"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E2",
+        "selected": false,
+        "reason": "웹 셸과 관리형 에이전트, 승인 흐름 개선이 있으나 이 릴리스의 변화는 특정 코딩 도구 운영에 더 좁게 적용됩니다."
+      },
+      {
+        "subject": "vLLM v0.35.0",
+        "announced_at": "2026-12-08 11:07 (GitHub 표시)",
+        "source_urls": [
+          "https://github.com/vllm-project/vllm/releases/tag/v0.35.0"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 8
+        },
+        "central_evidence_grade": "E2",
+        "selected": false,
+        "reason": "서빙 호환성과 양자화 변경이 실무에 유용하나 앞선 배포입니다. 1214 배포 안내의 하드웨어 실측은 신규 모델 재측정이 아닙니다."
+      },
+      {
+        "subject": "NVIDIA SoloSpec",
+        "announced_at": "2026-12-12",
+        "source_urls": [
+          "https://huggingface.co/nvidia/diffusiongemma-26B-A4B-it-NVFP4-SoloSpec",
+          "https://nvlabs.github.io/SoloSpec/"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 9
+        },
+        "central_evidence_grade": "E2",
+        "selected": false,
+        "reason": "별도 초안 모델 없이 디코더에 어댑터를 켜고 끄는 방식과 배포 자료가 있습니다. 당일 새 모델이 기존 API 사용에 끼치는 영향과 비교해 후순위로 두었습니다."
+      },
+      {
+        "subject": "Bienenelfe Mini 후학습 모델",
+        "announced_at": "2026-12-12",
+        "source_urls": [
+          "https://aleph-alpha.com/en/model-documentation/",
+          "https://huggingface.co/Aleph-Alpha/Bienenelfe-Mini"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E2",
+        "selected": false,
+        "reason": "가중치와 기술 문서를 공개했습니다. 이번 호에서는 기존 에이전트의 실행 방식에 곧바로 영향을 주는 당일 변경을 우선했습니다."
+      },
+      {
+        "subject": "Inkling 2 Mini Base",
+        "announced_at": "2026-12-11",
+        "source_urls": [
+          "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+          "https://huggingface.co/thinkingmachines/Inkling-2-Mini-Base"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E2",
+        "selected": false,
+        "reason": "연구용 베이스 체크포인트로 후학습 연구에 유용합니다. 당일 운영 도구에 미치는 영향이 있는 모델 교체를 우선했습니다."
+      },
+      {
+        "subject": "Gemini Transcribe 1 및 Live 1",
+        "announced_at": "2026-12 (모델 카드 표기)",
+        "source_urls": [
+          "https://storage.googleapis.com/deepmind-media/Model-Cards/Gemini-Transcribe-1-Model-Card.pdf#page=2"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 8
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "배치 전사와 실시간 전사를 구분한 기술 문서를 확인했습니다. 이 후보의 중심 동작을 뒷받침할 실행 아티팩트와 확정 공개 시각은 확보하지 못했습니다."
+      },
+      {
+        "subject": "GPT-6.3 Astra",
+        "announced_at": "2026-12-11",
+        "source_urls": [
+          "https://help-lb.openai.com/en/articles/9624314-model-release-notes"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 0,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E2",
+        "selected": false,
+        "reason": "12월 13일 AI판이 이미 다룬 모델로 같은 사건은 제외했습니다."
+      },
+      {
+        "subject": "Qwen4-35B-A3B의 MTP 갱신",
+        "announced_at": "2026-12-07",
+        "source_urls": [
+          "https://huggingface.co/Qwen/Qwen4-35B-A3B?local-app=sglang"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E2",
+        "selected": false,
+        "reason": "다음 토큰을 여러 개 미리 예측하는 모듈의 갱신입니다. 14일의 새로운 모델 가중치 공개로 볼 근거가 없었습니다."
+      },
+      {
+        "subject": "Mistral Workflows SDK v4",
+        "announced_at": "2026-12-03",
+        "source_urls": [
+          "https://docs.mistral.ai/resources/release-notes"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "공식 변경 이력에서 SDK 공개를 확인했으나 앞선 발표이며 이번 취재에서는 핵심 동작을 뒷받침할 실행 근거까지 확인하지 않았습니다."
+      }
+    ]
+  },
+  "release_gate": {
+    "policy_id": "ai-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true,
+    "required_checks": [
+      "ai-editorial-config",
+      "article-frontmatter-schema",
+      "selection-threshold",
+      "central-evidence-e2",
+      "korean-writing-baseline-v1",
+      "ai-technical-blog-v2",
+      "claim-source-ledger",
+      "publication-id-and-route-unique",
+      "artifact-hashes",
+      "site-tests-and-build"
+    ],
+    "min_central_evidence": "E2",
+    "min_primary_source_urls": 2,
+    "selection_threshold": 7,
+    "required_sections": [
+      "이해상충과 취재 조건",
+      "근거 원장",
+      "출처"
+    ],
+    "conditions": [
+      "서울 날짜당 정규판 최대 한 편이며 시사판 공개 검증이 선행합니다.",
+      "후보와 근거 및 고정 조건의 결정적 검증, 중복 검사, 해시 검사, 사이트 테스트와 프로덕션 빌드를 순차 발행기가 수행합니다.",
+      "통과한 경우에만 승격하고 fast-forward 커밋·푸시 및 GitHub Pages 성공을 확인합니다.",
+      "공개 URL의 HTTP 상태, 제목, 발행 ID를 확인해야 발행 성공입니다. 실패 시 다음 단계로 넘어가지 않으며 강제 푸시와 이력 재작성은 허용하지 않습니다."
+    ]
+  },
+  "disclosure_notes": "공개 자료로 취재했습니다. DeepSeek가 모델을 개발하고 자체 평가를 수행했습니다."
+}
