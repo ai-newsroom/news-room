@@ -1,0 +1,698 @@
+{
+  "schema_version": 1,
+  "publication_id": "2026-12-16",
+  "edition": "ai",
+  "date": "2026-12-16",
+  "decision": "publish-candidate",
+  "subject": "NVIDIA Nemotron 3.5 Decision 8B BF16의 질문별 처리와 문서 공유",
+  "central_claim": "Nemotron 3.5 Decision은 여러 질문이 문서를 한 번 읽은 결과를 공유해 중복 계산을 줄일 수 있습니다. 이때 문서를 읽는 과정에 질문이 반영되지 않아 답이 달라질 수 있습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "reproducibility_notes": "공개 코드와 설정은 확인했습니다. 한국어 상담 평가 자료와 실행 로그가 없으며 가중치를 구동하거나 성능을 재현하지 않았습니다.",
+  "conflicts": [
+    "없음"
+  ],
+  "style_contract": "ai-technical-blog-v2",
+  "korean_writing_style_contract": "korean-writing-baseline-v1",
+  "selection": {
+    "importance": 2,
+    "novelty": 2,
+    "verifiability": 2,
+    "engineering_usefulness": 2,
+    "korean_relevance": 1,
+    "total": 9,
+    "threshold": 7,
+    "reason": "같은 날 나온 Gemini Decision 2와 달리 문서를 재사용할 때 질문이 계산에 미치는 영향을 공개 구현에서 추적할 수 있습니다. Qwen Code와 Claude의 도구 변경보다 여러 분류 서비스에 공통으로 적용할 수 있는 설정 선택을 우선했습니다."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "Nemotron 3.5 Decision은 여러 질문이 문서를 한 번 읽은 결과를 공유해 중복 계산을 줄일 수 있습니다. 이때 문서를 읽는 과정에 질문이 반영되지 않아 답이 달라질 수 있습니다.",
+      "central": true,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "BF16 모델 카드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 두 참조 도표를 입력 구성 분기 및 모델 코드와 대조했습니다.",
+          "limitations": [
+            "한 번에 담기는 질문 묶음에 해당합니다. 실행 시간과 정확도 차이는 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision_utils.py",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision_utils.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "질문별 입력 구성과 확률 계산 코드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 두 참조 도표를 입력 구성 분기 및 모델 코드와 대조했습니다.",
+          "limitations": [
+            "한 번에 담기는 질문 묶음에 해당합니다. 실행 시간과 정확도 차이는 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/modeling_nemotron_decision.py",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/modeling_nemotron_decision.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "모델의 참조 범위와 출력 계산 코드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 두 참조 도표를 입력 구성 분기 및 모델 코드와 대조했습니다.",
+          "limitations": [
+            "한 번에 담기는 질문 묶음에 해당합니다. 실행 시간과 정확도 차이는 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "NVIDIA는 12월 15일 Nemotron 3.5 Decision을 공개했습니다. BF16 가중치에는 OpenMDW 1.1을 적용합니다.",
+      "central": false,
+      "evidence_grade": "E1",
+      "evidence_level": "E1",
+      "sources": [
+        {
+          "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "source_url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "NVIDIA 기술 블로그의 12월 15일 발표 · 2026-12-15",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "발표일과 모델 카드의 다운로드 조건을 확인했습니다.",
+          "limitations": [
+            "BF16 배포본에 한정합니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "BF16 모델 카드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "발표일과 모델 카드의 다운로드 조건을 확인했습니다.",
+          "limitations": [
+            "BF16 배포본에 한정합니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "기본 설정에서는 문서와 질문이 서로를 참조합니다. 공유 모드에서 각 질문은 공통 문서와 자기 질문만 참조합니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "BF16 모델 카드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "기본 설정과 질문별 시퀀스 구성, 공유 모드에서 문서가 질문을 참조하는 조건을 확인했습니다.",
+          "limitations": [
+            "모델 카드가 설명하는 두 모드에 한정합니다. 코드의 별도 옵션은 권장 모드로 간주하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision_utils.py",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision_utils.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "질문별 입력 구성과 확률 계산 코드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "기본 설정과 질문별 시퀀스 구성, 공유 모드에서 문서가 질문을 참조하는 조건을 확인했습니다.",
+          "limitations": [
+            "모델 카드가 설명하는 두 모드에 한정합니다. 코드의 별도 옵션은 권장 모드로 간주하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/modeling_nemotron_decision.py",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/modeling_nemotron_decision.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "모델의 참조 범위와 출력 계산 코드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "기본 설정과 질문별 시퀀스 구성, 공유 모드에서 문서가 질문을 참조하는 조건을 확인했습니다.",
+          "limitations": [
+            "모델 카드가 설명하는 두 모드에 한정합니다. 코드의 별도 옵션은 권장 모드로 간주하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision.json",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "BF16 기본 설정 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "기본 설정과 질문별 시퀀스 구성, 공유 모드에서 문서가 질문을 참조하는 조건을 확인했습니다.",
+          "limitations": [
+            "모델 카드가 설명하는 두 모드에 한정합니다. 코드의 별도 옵션은 권장 모드로 간주하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "선택형 질문에서는 질문마다 지정된 위치에서 후보 점수를 계산해 선택지별 확률과 선택 결과를 돌려줍니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "BF16 모델 카드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "출력 위치를 고르는 코드와 softmax 변환, choice 응답 명세를 대조했습니다.",
+          "limitations": [
+            "신뢰도 값은 실제 정답률로 보정한 수치가 아닙니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision_utils.py",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision_utils.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "질문별 입력 구성과 확률 계산 코드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "출력 위치를 고르는 코드와 softmax 변환, choice 응답 명세를 대조했습니다.",
+          "limitations": [
+            "신뢰도 값은 실제 정답률로 보정한 수치가 아닙니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/modeling_nemotron_decision.py",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/modeling_nemotron_decision.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "모델의 참조 범위와 출력 계산 코드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "출력 위치를 고르는 코드와 softmax 변환, choice 응답 명세를 대조했습니다.",
+          "limitations": [
+            "신뢰도 값은 실제 정답률로 보정한 수치가 아닙니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "claim": "BF16 설정에서 한 번에 읽는 입력은 최대 131,072토큰이며 공유 모드에서는 모든 질문과 선택지도 이 한도에 들어갑니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "BF16 모델 카드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "max_input_tokens와 입력 길이 검사, 모델 카드의 vLLM 설명을 확인했습니다.",
+          "limitations": [
+            "실행 환경의 한도가 더 낮을 수 있고 vLLM은 요청을 나눌 수 있습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision_utils.py",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision_utils.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "질문별 입력 구성과 확률 계산 코드 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "max_input_tokens와 입력 길이 검사, 모델 카드의 vLLM 설명을 확인했습니다.",
+          "limitations": [
+            "실행 환경의 한도가 더 낮을 수 있고 vLLM은 요청을 나눌 수 있습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision.json",
+          "source_url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "BF16 기본 설정 · 23d5cfcfa6df559b92b1d4be81c7d980055f829e",
+          "accessed_at": "2026-12-15",
+          "direct_or_derived": "direct",
+          "method": "max_input_tokens와 입력 길이 검사, 모델 카드의 vLLM 설명을 확인했습니다.",
+          "limitations": [
+            "실행 환경의 한도가 더 낮을 수 있고 vLLM은 요청을 나눌 수 있습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 개발사 NVIDIA가 작성한 자료입니다."
+          ]
+        }
+      ]
+    }
+  ],
+  "discovery_review": {
+    "signals": [
+      {
+        "path": "NVIDIA 기술 블로그와 Hugging Face BF16 배포본",
+        "urls": [
+          "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision_utils.py",
+          "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/modeling_nemotron_decision.py",
+          "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision.json"
+        ],
+        "finding": "12월 15일 발표에서 모델 카드로 이동해 고정 리비전의 질문 구성, 출력 계산과 기본값을 확인했습니다. NVFP4 측정치는 BF16에 적용하지 않았습니다."
+      },
+      {
+        "path": "Google Gemini API 변경 기록과 개발 가이드",
+        "urls": [
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/decisions-api",
+          "https://ai.google.dev/gemini-api/docs/music-generation"
+        ],
+        "finding": "Decision 2의 확률 범위와 기존 분기 기준 변경, Lyria 4의 편집 방식과 실시간 API 종료를 구분했습니다."
+      },
+      {
+        "path": "Qwen 공식 블로그·모델 목록과 Qwen Code 릴리스",
+        "urls": [
+          "https://qwen.ai/blog",
+          "https://huggingface.co/Qwen/models",
+          "https://github.com/QwenLM/qwen-code/releases"
+        ],
+        "finding": "블로그에서 게시일을 읽기 어려워 등록소와 릴리스를 구분했습니다. Qwen4-35B-A3B 계열보다 최근인 개발 도구 변경을 확인했습니다."
+      },
+      {
+        "path": "Anthropic Claude API와 관리 도구",
+        "urls": [
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "finding": "15일자 MCP 호출 추적, 제한된 샌드박스의 API 정책과 Terraform 변경을 검토했습니다. 16일자로 표시된 추적 기능은 시각이 불명확해 당일 비교에서 제외했습니다."
+      },
+      {
+        "path": "중국어 Alibaba Cloud 모델 목록과 DeepSeek 공식 저장소",
+        "urls": [
+          "https://help.aliyun.com/zh/model-studio/newly-released-models",
+          "https://huggingface.co/deepseek-ai/models",
+          "https://github.com/deepseek-ai"
+        ],
+        "finding": "15일 플랫폼 등록과 원 개발사의 공개를 구분했습니다. DeepSeek 1214 병렬 호출은 전날 AI판에서 다뤘습니다."
+      },
+      {
+        "path": "OpenAI API와 Codex 배포 기록",
+        "urls": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://github.com/openai/codex/releases"
+        ],
+        "finding": "11일 Astra는 기존 기사와 겹칩니다. 15일 Codex 알파 태그를 살폈습니다."
+      },
+      {
+        "path": "Mistral 변경 기록 및 공개 모델",
+        "urls": [
+          "https://docs.mistral.ai/resources/changelogs",
+          "https://huggingface.co/mistralai/models"
+        ],
+        "finding": "12월 3일 Workflows SDK와 등록소의 임베딩 모델을 살폈습니다. 당일 신규 공개를 뒷받침할 자료는 찾지 못했습니다."
+      },
+      {
+        "path": "추론 엔진과 모델 라이브러리",
+        "urls": [
+          "https://github.com/vllm-project/vllm/releases",
+          "https://github.com/huggingface/transformers/releases"
+        ],
+        "finding": "Kimi K3.1 Pro 지원과 모델별 양자화 및 마스크 수정을 살폈습니다."
+      },
+      {
+        "path": "NVIDIA 및 AWS 가속기 발표",
+        "urls": [
+          "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+          "https://aws.amazon.com/blogs/aws/"
+        ],
+        "finding": "Vera Rubin 기반 EC2 P7 일반 제공과 Trainium 관련 발표 범위를 살폈습니다."
+      },
+      {
+        "path": "연구자의 공개 글과 기술 설명",
+        "urls": [
+          "https://research.google/blog/asking-bold-questions-accelerating-breakthroughs/",
+          "https://developer.nvidia.com/blog/"
+        ],
+        "finding": "Yossi Matias의 15일 Google Research 글은 연간 회고였습니다. Udi Karpas 등 NVIDIA 저자들의 기술 글은 모델 카드와 코드로 이어져 취재 대상으로 삼았습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "NVIDIA Nemotron 3.5 Decision 8B BF16의 질문별 처리와 문서 공유",
+        "announced_at": "2026-12-15",
+        "source_urls": [
+          "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents/",
+          "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/README.md",
+          "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision_utils.py",
+          "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/modeling_nemotron_decision.py",
+          "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-BF16/raw/23d5cfcfa6df559b92b1d4be81c7d980055f829e/decision.json"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 9
+        },
+        "central_evidence_grade": "E2",
+        "selected": true,
+        "reason": "같은 날 나온 Gemini Decision 2와 달리 문서를 재사용할 때 질문이 계산에 미치는 영향을 공개 구현에서 추적할 수 있습니다. Qwen Code와 Claude의 도구 변경보다 여러 분류 서비스에 공통으로 적용할 수 있는 설정 선택을 우선했습니다."
+      },
+      {
+        "subject": "Gemini Decision 2",
+        "announced_at": "2026-12-15",
+        "source_urls": [
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/decisions-api"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 8
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "기존 임곗값을 다시 정해야 하는 중요한 변경입니다. 문서에서 응답 규약을 확인했지만 확률 보정의 내부 구현을 별도로 검증하지 못했습니다."
+      },
+      {
+        "subject": "Lyria 4 정식 제공과 Lyria RealTime 종료",
+        "announced_at": "2026-12-15",
+        "source_urls": [
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/music-generation"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 8
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "기악 음원 편집과 실시간 연결 종료는 음악 서비스에 중요합니다. 두 기능이 서로 대체된다고 볼 수 없고 실제 편집 결과는 검증하지 못했습니다."
+      },
+      {
+        "subject": "Qwen Code v0.30.2",
+        "announced_at": "2026-12-15T14:28:00Z",
+        "source_urls": [
+          "https://github.com/QwenLM/qwen-code/releases"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "목표 검증 피드백 보존과 플러그인 훅 지원은 개발 흐름에 유용하지만 이번에는 릴리스 설명까지만 확인했습니다."
+      },
+      {
+        "subject": "Claude API의 MCP 추적 및 제한 네트워크 정책",
+        "announced_at": "2026-12-15",
+        "source_urls": [
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "관리형 실행 환경별로 적용 시점이 다르며 추적 로그와 실제 적용 범위를 대조하지 못했습니다."
+      },
+      {
+        "subject": "Anthropic Terraform 공급자의 속성 형식 변경",
+        "announced_at": "2026-12-15",
+        "source_urls": [
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "문자열 비교를 쓰는 팀에 중요한 공지이나 이전 설정과 변경 후 실행 계획을 비교하지 못했습니다."
+      },
+      {
+        "subject": "PixVerse V7 영상 모델 3종의 Alibaba Cloud 등록",
+        "announced_at": "2026-12-15",
+        "source_urls": [
+          "https://help.aliyun.com/zh/model-studio/newly-released-models"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "플랫폼 등록일로 원 모델의 첫 공개일을 정할 수 없으며 영상 생성 구현을 확인하지 못했습니다."
+      },
+      {
+        "subject": "DeepSeek V4.1 Flash 1214의 Alibaba Cloud 등록",
+        "announced_at": "2026-12-15",
+        "source_urls": [
+          "https://help.aliyun.com/zh/model-studio/newly-released-models",
+          "https://huggingface.co/deepseek-ai/models",
+          "https://github.com/deepseek-ai"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 0,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 4
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "플랫폼 입점 외에 기존 기사와 구분할 모델 변경이 확인되지 않았습니다."
+      },
+      {
+        "subject": "Codex rust-v0.179.0-alpha.4",
+        "announced_at": "2026-12-15T16:40:00Z",
+        "source_urls": [
+          "https://github.com/openai/codex/releases"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 0,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 4
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "시험판 배포 기록에 본문으로 설명할 동작 변경이 명시되지 않았습니다."
+      },
+      {
+        "subject": "Mistral Workflows SDK v4",
+        "announced_at": "2026-12-03",
+        "source_urls": [
+          "https://docs.mistral.ai/resources/changelogs"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 0,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "기존 공개 이후 새로 확인한 호환성 변화가 없습니다."
+      },
+      {
+        "subject": "vLLM v0.35.0",
+        "announced_at": "2026-12-08",
+        "source_urls": [
+          "https://github.com/vllm-project/vllm/releases"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "GPU별 모델 지원이 확대됐으나 해당 장비에서 새 구성을 대조하지 못했고 앞선 주의 발표입니다."
+      },
+      {
+        "subject": "Transformers v5.27.1",
+        "announced_at": "2026-12-11",
+        "source_urls": [
+          "https://github.com/huggingface/transformers/releases"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "일부 모델에 해당하는 수정이며 당일 배포 모델의 입력 처리 변화가 더 직접적입니다."
+      },
+      {
+        "subject": "Vera Rubin 기반 Amazon EC2 P7 일반 제공",
+        "announced_at": "2026-12-01",
+        "source_urls": [
+          "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 0,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "central_evidence_grade": "E1",
+        "selected": false,
+        "reason": "공급사 발표로 제공 사실을 확인했습니다. 당일 추가된 국내 가용 지역이나 독립 측정은 확인하지 못했습니다."
+      }
+    ]
+  },
+  "release_gate": {
+    "policy_id": "ai-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true,
+    "required_checks": [
+      "ai-editorial-config",
+      "article-frontmatter-schema",
+      "selection-threshold",
+      "central-evidence-e2",
+      "korean-writing-baseline-v1",
+      "ai-technical-blog-v2",
+      "claim-source-ledger",
+      "publication-id-and-route-unique",
+      "artifact-hashes",
+      "site-tests-and-build"
+    ],
+    "min_central_evidence": "E2",
+    "min_primary_source_urls": 2,
+    "selection_threshold": 7,
+    "required_sections": [
+      "이해상충과 취재 조건",
+      "근거 원장",
+      "출처"
+    ],
+    "conditions": [
+      "서울 날짜당 정규판 최대 한 편이며 시사판 공개 검증이 선행합니다.",
+      "후보와 근거 및 고정 조건의 결정적 검증, 중복 검사, 해시 검사, 사이트 테스트와 프로덕션 빌드를 순차 발행기가 수행합니다.",
+      "통과한 경우에만 승격하고 fast-forward 커밋·푸시 및 GitHub Pages 성공을 확인합니다.",
+      "공개 URL의 HTTP 상태, 제목, 발행 ID를 확인해야 발행 성공입니다. 실패 시 다음 단계로 넘어가지 않으며 강제 푸시와 이력 재작성은 허용하지 않습니다."
+    ]
+  },
+  "disclosure_notes": "NVIDIA가 모델과 코드를 공개했습니다. 편집국은 공개 자료만 검토했으며 별도의 독립 실험을 하지 않았습니다."
+}
