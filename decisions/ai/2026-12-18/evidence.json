@@ -1,0 +1,703 @@
+{
+  "schema_version": 1,
+  "publication_id": "2026-12-18",
+  "edition": "ai",
+  "date": "2026-12-18",
+  "decision": "publish-candidate",
+  "subject": "Mistral 5 Nano Preview (NemoChonk-Nano-95B-A7B-Preview)의 전문가 선택과 가중치 저장 방식",
+  "central_claim": "Mistral 5 Nano는 토큰마다 전문가 512개 중 10개만 골라 계산하고, 선택 대상인 전문가들의 가중치를 4비트 형식으로 저장해 모델을 올리는 데 필요한 메모리를 줄입니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "reproducibility_notes": "참조 구현과 모델 설정을 확인했습니다. 한국어 상담 입력과 GPU별 동시 처리 로그는 확보하지 못했습니다.",
+  "conflicts": [
+    "없음"
+  ],
+  "style_contract": "ai-technical-blog-v2",
+  "korean_writing_style_contract": "korean-writing-baseline-v1",
+  "selection": {
+    "importance": 2,
+    "novelty": 2,
+    "verifiability": 2,
+    "engineering_usefulness": 2,
+    "korean_relevance": 2,
+    "total": 10,
+    "threshold": 7,
+    "reason": "한국어를 명시한 모델의 단일 GPU 배포 조건을 설정과 코드로 확인했습니다. 같은 날 나온 Flash보다 작은 서버에서 메모리를 어떻게 나눌지 판단하는 데 유용하며 Qwen Code의 화면 변경보다 적용 범위가 넓습니다."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "Mistral 5 Nano는 토큰마다 전문가 512개 중 10개만 골라 계산하고, 선택 대상인 전문가들의 가중치를 4비트 형식으로 저장해 모델을 올리는 데 필요한 메모리를 줄입니다.",
+      "central": true,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/README.md",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Nano 프리뷰 모델 카드 · 734979ee6f2e51b194a223139ce58b00f7a6dde2",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "모델 카드와 설정의 전문가 수, 선택 코드, 가중치 형식을 대조했습니다.",
+          "limitations": [
+            "공통 전문가 한 개는 별도로 작동합니다. 속도나 메모리 절감률은 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/params.json",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/params.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Nano 모델 설정 · 734979ee6f2e51b194a223139ce58b00f7a6dde2",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "모델 카드와 설정의 전문가 수, 선택 코드, 가중치 형식을 대조했습니다.",
+          "limitations": [
+            "공통 전문가 한 개는 별도로 작동합니다. 속도나 메모리 절감률은 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/README.md",
+          "source_url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "미스트랄의 vLLM 실행 안내 · 16916ca8d880553d3fa46e40715654c1b6d2f2c3",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "모델 카드와 설정의 전문가 수, 선택 코드, 가중치 형식을 대조했습니다.",
+          "limitations": [
+            "공통 전문가 한 개는 별도로 작동합니다. 속도나 메모리 절감률은 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/vllm/models/mistral/mistral_large5/nvidia/moe.py",
+          "source_url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/vllm/models/mistral/mistral_large5/nvidia/moe.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "전문가 선택 코드 · 16916ca8d880553d3fa46e40715654c1b6d2f2c3",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "모델 카드와 설정의 전문가 수, 선택 코드, 가중치 형식을 대조했습니다.",
+          "limitations": [
+            "공통 전문가 한 개는 별도로 작동합니다. 속도나 메모리 절감률은 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/vllm/models/mistral/mistral_large5/nvidia/model.py",
+          "source_url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/vllm/models/mistral/mistral_large5/nvidia/model.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "공통 전문가와 선택한 전문가의 출력 처리 코드 · 16916ca8d880553d3fa46e40715654c1b6d2f2c3",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "모델 카드와 설정의 전문가 수, 선택 코드, 가중치 형식을 대조했습니다.",
+          "limitations": [
+            "공통 전문가 한 개는 별도로 작동합니다. 속도나 메모리 절감률은 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "미스트랄은 12월 17일 Nano와 Flash 프리뷰를 공개했습니다. Nano는 글과 이미지를 받아 글로 답하며 한국어가 모델 카드에 기재돼 있습니다.",
+      "central": false,
+      "evidence_grade": "E1",
+      "evidence_level": "E1",
+      "sources": [
+        {
+          "url": "https://mistral.ai/news/mistral-5/",
+          "source_url": "https://mistral.ai/news/mistral-5/",
+          "source_type": "P0",
+          "source_grade": "P0",
+          "version": "미스트랄의 Nano·Flash 발표 · 2026-12-17",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "발표 날짜와 모델 카드의 입출력 및 언어 목록을 확인했습니다.",
+          "limitations": [
+            "한국어 품질을 평가하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/README.md",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Nano 프리뷰 모델 카드 · 734979ee6f2e51b194a223139ce58b00f7a6dde2",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "발표 날짜와 모델 카드의 입출력 및 언어 목록을 확인했습니다.",
+          "limitations": [
+            "한국어 품질을 평가하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "Nano의 전체 매개변수는 952억 개이고 토큰당 67억 개가 활성화됩니다. 라우터는 전문가별 점수로 10개를 고르고 공통 전문가도 따로 작동합니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/README.md",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Nano 프리뷰 모델 카드 · 734979ee6f2e51b194a223139ce58b00f7a6dde2",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "derived",
+          "method": "모델 카드의 95.2B와 6.7B에 각각 10을 곱해 억 단위로 표기하고 선택 및 출력 코드를 대조했습니다.",
+          "limitations": [
+            "매개변수 수는 개발사 집계이며 모든 연산량을 나타내지 않습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/params.json",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/params.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Nano 모델 설정 · 734979ee6f2e51b194a223139ce58b00f7a6dde2",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "derived",
+          "method": "모델 카드의 95.2B와 6.7B에 각각 10을 곱해 억 단위로 표기하고 선택 및 출력 코드를 대조했습니다.",
+          "limitations": [
+            "매개변수 수는 개발사 집계이며 모든 연산량을 나타내지 않습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/vllm/models/mistral/mistral_large5/nvidia/moe.py",
+          "source_url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/vllm/models/mistral/mistral_large5/nvidia/moe.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "전문가 선택 코드 · 16916ca8d880553d3fa46e40715654c1b6d2f2c3",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "derived",
+          "method": "모델 카드의 95.2B와 6.7B에 각각 10을 곱해 억 단위로 표기하고 선택 및 출력 코드를 대조했습니다.",
+          "limitations": [
+            "매개변수 수는 개발사 집계이며 모든 연산량을 나타내지 않습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/vllm/models/mistral/mistral_large5/nvidia/model.py",
+          "source_url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/vllm/models/mistral/mistral_large5/nvidia/model.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "공통 전문가와 선택한 전문가의 출력 처리 코드 · 16916ca8d880553d3fa46e40715654c1b6d2f2c3",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "derived",
+          "method": "모델 카드의 95.2B와 6.7B에 각각 10을 곱해 억 단위로 표기하고 선택 및 출력 코드를 대조했습니다.",
+          "limitations": [
+            "매개변수 수는 개발사 집계이며 모든 연산량을 나타내지 않습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "미스트랄은 MXFP8과 MXFP4를 함께 쓴 Nano의 모델 파일이 약 58GiB이며 H100이나 H200 한 장에서 실행할 수 있다고 안내합니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/README.md",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Nano 프리뷰 모델 카드 · 734979ee6f2e51b194a223139ce58b00f7a6dde2",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "공개 설정의 양자화 항목과 참조 구현의 장비 표를 대조했습니다.",
+          "limitations": [
+            "파일 크기는 실행 중 전체 메모리 사용량과 다릅니다. 장비에서 직접 실행하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/params.json",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/params.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Nano 모델 설정 · 734979ee6f2e51b194a223139ce58b00f7a6dde2",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "공개 설정의 양자화 항목과 참조 구현의 장비 표를 대조했습니다.",
+          "limitations": [
+            "파일 크기는 실행 중 전체 메모리 사용량과 다릅니다. 장비에서 직접 실행하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/README.md",
+          "source_url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "미스트랄의 vLLM 실행 안내 · 16916ca8d880553d3fa46e40715654c1b6d2f2c3",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "공개 설정의 양자화 항목과 참조 구현의 장비 표를 대조했습니다.",
+          "limitations": [
+            "파일 크기는 실행 중 전체 메모리 사용량과 다릅니다. 장비에서 직접 실행하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "claim": "최대 길이는 1,048,576토큰입니다. 미스트랄은 80GB H100 등에서 동시 요청을 늘리려면 최대 길이를 낮추라고 안내합니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/params.json",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/params.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Nano 모델 설정 · 734979ee6f2e51b194a223139ce58b00f7a6dde2",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "최대 위치 설정과 KV 캐시 운영 지침을 대조했습니다.",
+          "limitations": [
+            "한국어 상담 예시는 검증 방법을 설명하기 위한 가정입니다. 동시 처리량은 미측정입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/README.md",
+          "source_url": "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "미스트랄의 vLLM 실행 안내 · 16916ca8d880553d3fa46e40715654c1b6d2f2c3",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "최대 위치 설정과 KV 캐시 운영 지침을 대조했습니다.",
+          "limitations": [
+            "한국어 상담 예시는 검증 방법을 설명하기 위한 가정입니다. 동시 처리량은 미측정입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C6",
+      "claim": "가중치 약관은 모델 서비스 사업이나 계열사 합산 매출 기준에 따른 별도 계약 조건과 내부 평가 등의 예외를 명시합니다.",
+      "central": false,
+      "evidence_grade": "E1",
+      "evidence_level": "E1",
+      "sources": [
+        {
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/LICENSE.md",
+          "source_url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/LICENSE.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Nano 가중치 이용 약관 · 734979ee6f2e51b194a223139ce58b00f7a6dde2",
+          "accessed_at": "2026-12-17",
+          "direct_or_derived": "direct",
+          "method": "약관 제2항의 서비스 정의와 연속 12개월 매출 기준, 제3항의 예외를 확인했습니다.",
+          "limitations": [
+            "개별 서비스에 대한 법적 판단은 하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발사 미스트랄의 자체 자료입니다."
+          ]
+        }
+      ]
+    }
+  ],
+  "discovery_review": {
+    "signals": [
+      {
+        "channel": "모델 발표",
+        "urls": [
+          "https://mistral.ai/news/rss",
+          "https://mistral.ai/news/mistral-5/",
+          "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/README.md",
+          "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/418b84aa0a1f4c912fe220f544f515a44b259389/README.md",
+          "https://docs.mistral.ai/resources/changelogs"
+        ],
+        "note": "RSS 발표 시각을 확인하고 두 모델의 카드와 참조 구현을 대조했습니다."
+      },
+      {
+        "channel": "API와 연구",
+        "urls": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://platform.claude.com/docs/en/release-notes/overview",
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://www.anthropic.com/research"
+        ],
+        "note": "조직 관리, Claude 제공 조건과 연구 발표, Gemini 실시간 모델을 확인했습니다."
+      },
+      {
+        "channel": "중국 공급자",
+        "urls": [
+          "https://qwenlm.github.io/blog/",
+          "https://huggingface.co/Qwen/models",
+          "https://github.com/deepseek-ai",
+          "https://huggingface.co/deepseek-ai/models",
+          "https://api-docs.deepseek.com/updates/",
+          "https://huggingface.co/moonshotai/models"
+        ],
+        "note": "Qwen4와 이미 보도한 DeepSeek Flash 1214를 확인하고 Kimi 갱신은 커밋까지 추적했습니다."
+      },
+      {
+        "channel": "국내 모델",
+        "urls": [
+          "https://huggingface.co/LGAI-EXAONE/models",
+          "https://huggingface.co/naver-hyperclovax/models"
+        ],
+        "note": "이번에 새로 다룰 모델과 구현의 조합을 확인하지 못했습니다."
+      },
+      {
+        "channel": "개발 도구",
+        "urls": [
+          "https://github.com/QwenLM/qwen-code/releases",
+          "https://github.com/openai/codex/releases",
+          "https://github.com/vllm-project/vllm/releases"
+        ],
+        "note": "Qwen Code의 세션 관리 변경을 확인했습니다. Codex 알파 태그에는 변경 설명이 부족했고 vLLM 본판과 미스트랄 구현을 구분했습니다."
+      },
+      {
+        "channel": "GPU와 추론",
+        "urls": [
+          "https://www.amd.com/en/newsroom.html",
+          "https://developer.nvidia.com/blog/"
+        ],
+        "note": "AMD 장비 지원과 NVIDIA의 RTX 추론, 분류 모델 학습, 업무 데이터 연결 및 시뮬레이션 관련 글을 살폈습니다."
+      },
+      {
+        "channel": "연구자 공개 신호",
+        "urls": [
+          "https://www.interconnects.ai/archive"
+        ],
+        "note": "Nathan Lambert의 12월 15일 모델 다운로드 지표 논의를 발견 신호로만 참고했습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "Mistral 5 Nano Preview (NemoChonk-Nano-95B-A7B-Preview)의 전문가 선택과 가중치 저장 방식",
+        "announced_at": "2026-12-17T12:00:06Z",
+        "source_urls": [
+          "https://mistral.ai/news/mistral-5/",
+          "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/README.md",
+          "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/params.json",
+          "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/README.md",
+          "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/vllm/models/mistral/mistral_large5/nvidia/moe.py",
+          "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/raw/734979ee6f2e51b194a223139ce58b00f7a6dde2/LICENSE.md",
+          "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/vllm/models/mistral/mistral_large5/nvidia/model.py"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 10
+        },
+        "selected": true,
+        "central_evidence_grade": "E2",
+        "reason": "한국어를 명시한 모델의 단일 GPU 배포 조건을 설정과 코드로 확인했습니다. 같은 날 나온 Flash보다 작은 서버에서 메모리를 어떻게 나눌지 판단하는 데 유용하며 Qwen Code의 화면 변경보다 적용 범위가 넓습니다."
+      },
+      {
+        "subject": "Mistral 5 Flash Preview",
+        "announced_at": "2026-12-17T12:00:06Z",
+        "source_urls": [
+          "https://mistral.ai/news/mistral-5/",
+          "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/raw/418b84aa0a1f4c912fe220f544f515a44b259389/README.md",
+          "https://raw.githubusercontent.com/mistral/Mistral5-NemoChonk-Preview/16916ca8d880553d3fa46e40715654c1b6d2f2c3/README.md"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 8
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "여러 GPU가 필요한 모델로 분산 실행 구현과 처리량까지 검증하지 못했습니다."
+      },
+      {
+        "subject": "Qwen Code v0.30.6",
+        "announced_at": "2026-12-17T17:30:16Z",
+        "source_urls": [
+          "https://github.com/QwenLM/qwen-code/releases"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "세션 관리와 사용량 표시 개선은 해당 도구 사용자에게 영향이 한정됩니다."
+      },
+      {
+        "subject": "Mistral Studio Workflows 정식 제공",
+        "announced_at": "2026-12-17",
+        "source_urls": [
+          "https://docs.mistral.ai/resources/changelogs"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "정식 전환 공지에서 실행 방식의 차이를 확인하기 어렵습니다."
+      },
+      {
+        "subject": "Claude Enterprise Frontier Safeguards 제공 베타",
+        "announced_at": "2026-12-17",
+        "source_urls": [
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "승인된 사업자의 고객으로 대상이 한정됩니다."
+      },
+      {
+        "subject": "Claude Conjectures",
+        "announced_at": "2026-12-17",
+        "source_urls": [
+          "https://www.anthropic.com/conjectures"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 0,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "연구 가설 목록 공개로 SW 배포 판단과 거리가 있습니다."
+      },
+      {
+        "subject": "Gemini Live 1 정식 제공과 Live Duplex 1 베타",
+        "announced_at": "2026-12-16",
+        "source_urls": [
+          "https://ai.google.dev/gemini-api/docs/changelog"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 8
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "실시간 서비스에 중요하지만 세션 동작 차이를 실행 자료로 검증하지 못했습니다."
+      },
+      {
+        "subject": "AMD Hyperloom Radeon·Ryzen AI Max 지원 확대",
+        "announced_at": "2026-12-15",
+        "source_urls": [
+          "https://www.amd.com/en/newsroom.html"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "장비 확대 외에 모델별 실행 조건을 확인하지 못했습니다."
+      },
+      {
+        "subject": "Kimi K3.1 Pro 인코더 수정",
+        "announced_at": "2026-12-17T06:50:19Z",
+        "source_urls": [
+          "https://huggingface.co/api/models/moonshotai/Kimi-K3.1-Pro/commits/main"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "연속 텍스트 처리 수정 커밋 시각입니다. 새 모델 발표로 보지 않았습니다."
+      },
+      {
+        "subject": "OpenAI 조직 웹훅 관리와 자체 미세 조정 API 종료",
+        "announced_at": "2026-12-15",
+        "source_urls": [
+          "https://developers.openai.com/api/docs/changelog"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "운영 변경은 중요하나 공지 외에 전환 동작을 확인하지 못했습니다."
+      },
+      {
+        "subject": "Nemotron 3.5 Decision 미세 조정 안내",
+        "announced_at": "2026-12-17",
+        "source_urls": [
+          "https://developer.nvidia.com/blog/"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "12월 16일 다룬 모델의 학습 안내입니다."
+      },
+      {
+        "subject": "Torch-TensorRT-RTX 확산 모델 실행 안내",
+        "announced_at": "2026-12-17",
+        "source_urls": [
+          "https://developer.nvidia.com/blog/"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "동일 품질에서 지연시간이 어떻게 바뀌는지 확인하지 못했습니다."
+      }
+    ]
+  },
+  "disclosure_notes": "편집국의 이해상충은 없습니다. 미스트랄이 공개한 문서와 설정, 코드를 검토했습니다. 장비나 계정을 제공받지 않았으며 모델을 직접 실행하지 않았습니다.",
+  "release_gate": {
+    "policy_id": "ai-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true,
+    "required_checks": [
+      "ai-editorial-config",
+      "article-frontmatter-schema",
+      "selection-threshold",
+      "central-evidence-e2",
+      "korean-writing-baseline-v1",
+      "ai-technical-blog-v2",
+      "claim-source-ledger",
+      "publication-id-and-route-unique",
+      "artifact-hashes",
+      "site-tests-and-build"
+    ],
+    "min_central_evidence": "E2",
+    "min_primary_source_urls": 2,
+    "selection_threshold": 7,
+    "required_sections": [
+      "이해상충과 취재 조건",
+      "근거 원장",
+      "출처"
+    ],
+    "conditions": [
+      "서울 날짜당 정규판 최대 한 편이며 시사판 공개 검증이 선행합니다.",
+      "후보와 근거 및 고정 조건의 결정적 검증, 중복 검사, 해시 검사, 사이트 테스트와 프로덕션 빌드를 순차 발행기가 수행합니다.",
+      "통과한 경우에만 승격하고 fast-forward 커밋·푸시 및 GitHub Pages 성공을 확인합니다.",
+      "공개 URL의 HTTP 상태, 제목, 발행 ID를 확인해야 발행 성공입니다. 실패 시 다음 단계로 넘어가지 않으며 강제 푸시와 이력 재작성은 허용하지 않습니다."
+    ]
+  }
+}
