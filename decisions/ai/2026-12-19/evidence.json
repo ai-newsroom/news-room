@@ -1,0 +1,616 @@
+{
+  "schema_version": 1,
+  "publication_id": "2026-12-19",
+  "edition": "ai",
+  "date": "2026-12-19",
+  "decision": "publish-candidate",
+  "subject": "Gemini Helium (gemini-helium)의 PDF 기본 입력과 Interactions API의 문서 처리 옵션",
+  "central_claim": "Gemini Helium은 기본으로 PDF 각 쪽을 이미지로만 읽습니다. 개발자는 필요에 따라 문서에 저장된 텍스트를 이미지와 함께 보내거나 텍스트만 보낼 수 있습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "reproducibility_notes": "클라이언트의 입력 형식은 공개됐습니다. 서버에서 PDF를 처리하는 구현은 확인하지 못했고 API 실행 로그가 없습니다.",
+  "conflicts": [
+    "없음"
+  ],
+  "style_contract": "ai-technical-blog-v2",
+  "korean_writing_style_contract": "korean-writing-baseline-v1",
+  "selection": {
+    "importance": 2,
+    "novelty": 2,
+    "verifiability": 2,
+    "engineering_usefulness": 2,
+    "korean_relevance": 2,
+    "total": 10,
+    "threshold": 7,
+    "reason": "기존 요청에서 모델 이름만 바꿔도 PDF 입력이 달라집니다. 한국어 전표의 표와 식별자를 함께 처리할 때 필요한 설정과 과금 기준을 문서와 SDK로 확인했습니다. 서버를 직접 운영하지 않는 개발팀에도 적용됩니다."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "Gemini Helium은 기본으로 PDF 각 쪽을 이미지로만 읽습니다. 개발자는 필요에 따라 문서에 저장된 텍스트를 이미지와 함께 보내거나 텍스트만 보낼 수 있습니다.",
+      "central": true,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium",
+          "source_url": "https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Gemini Helium 이전 안내 · 2026-12-18 기준",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "처리 옵션을 생략했을 때의 동작과 SDK에서 선택할 수 있는 입력 형식을 대조했습니다.",
+          "limitations": [
+            "서버 내부 구현과 한국어 인식 정확도는 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/document-processing",
+          "source_url": "https://ai.google.dev/gemini-api/docs/document-processing",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "문서 처리와 과금 기준 · 2026-12-18 기준",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "처리 옵션을 생략했을 때의 동작과 SDK에서 선택할 수 있는 입력 형식을 대조했습니다.",
+          "limitations": [
+            "서버 내부 구현과 한국어 인식 정확도는 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/pageprocessingoptions.py",
+          "source_url": "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/pageprocessingoptions.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Python SDK의 쪽별 입력 설정 v3.12.0 fbf8b6b61fd370863164474307e48c71bcbc0962",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "처리 옵션을 생략했을 때의 동작과 SDK에서 선택할 수 있는 입력 형식을 대조했습니다.",
+          "limitations": [
+            "서버 내부 구현과 한국어 인식 정확도는 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/documentstaticmediaprocessing.py",
+          "source_url": "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/documentstaticmediaprocessing.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Python SDK의 정적 문서 처리 설정 v3.12.0 fbf8b6b61fd370863164474307e48c71bcbc0962",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "처리 옵션을 생략했을 때의 동작과 SDK에서 선택할 수 있는 입력 형식을 대조했습니다.",
+          "limitations": [
+            "서버 내부 구현과 한국어 인식 정확도는 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "구글은 12월 18일 Gemini 4 Hydrogen의 후속 모델 Gemini Helium을 공개했습니다. 한국은 Gemini API 지원 지역에 포함됩니다.",
+      "central": false,
+      "evidence_grade": "E1",
+      "evidence_level": "E1",
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/changelog",
+          "source_url": "https://ai.google.dev/gemini-api/docs/changelog",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Gemini API 변경 기록 · 2026-12-18 기준",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "공식 발표일과 무료·유료 제공 범위, 모델 식별자, 지원 지역을 확인했습니다.",
+          "limitations": [
+            "계정별 이용 한도는 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/model.py",
+          "source_url": "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/model.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Python SDK의 모델 목록 v3.12.0 fbf8b6b61fd370863164474307e48c71bcbc0962",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "공식 발표일과 무료·유료 제공 범위, 모델 식별자, 지원 지역을 확인했습니다.",
+          "limitations": [
+            "계정별 이용 한도는 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/available-regions",
+          "source_url": "https://ai.google.dev/gemini-api/docs/available-regions",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Gemini API 지원 지역 · 2026-12-18 기준",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "공식 발표일과 무료·유료 제공 범위, 모델 식별자, 지원 지역을 확인했습니다.",
+          "limitations": [
+            "계정별 이용 한도는 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Google DeepMind의 Helium 발표 · 2026-12-18 기준",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "공식 발표일과 무료·유료 제공 범위, 모델 식별자, 지원 지역을 확인했습니다.",
+          "limitations": [
+            "계정별 이용 한도는 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "처리 옵션을 생략하면 기존 Gemini 4는 페이지 이미지와 내장 텍스트를 함께 받았지만 Helium은 288 DPI로 그린 페이지만 받습니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium",
+          "source_url": "https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Gemini Helium 이전 안내 · 2026-12-18 기준",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "이전 모델과 Helium의 기본 입력을 문서 처리 지침과 이전 안내에서 비교했습니다.",
+          "limitations": [
+            "PDF에 내장 텍스트가 있는 경우의 차이입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/document-processing",
+          "source_url": "https://ai.google.dev/gemini-api/docs/document-processing",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "문서 처리와 과금 기준 · 2026-12-18 기준",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "이전 모델과 Helium의 기본 입력을 문서 처리 지침과 이전 안내에서 비교했습니다.",
+          "limitations": [
+            "PDF에 내장 텍스트가 있는 경우의 차이입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "Interactions API에서 쪽 범위와 입력 형식을 지정할 수 있습니다. 추출한 텍스트를 명시적으로 요청하면 해당 토큰에 요금이 붙습니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://ai.google.dev/gemini-api/docs/document-processing",
+          "source_url": "https://ai.google.dev/gemini-api/docs/document-processing",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "문서 처리와 과금 기준 · 2026-12-18 기준",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "문서의 요청 예시와 과금 설명을 Python SDK의 쪽 번호 및 입력 형식 필드와 대조했습니다.",
+          "limitations": [
+            "실제 청구액과 처리 시간은 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/pageprocessingoptions.py",
+          "source_url": "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/pageprocessingoptions.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Python SDK의 쪽별 입력 설정 v3.12.0 fbf8b6b61fd370863164474307e48c71bcbc0962",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "문서의 요청 예시와 과금 설명을 Python SDK의 쪽 번호 및 입력 형식 필드와 대조했습니다.",
+          "limitations": [
+            "실제 청구액과 처리 시간은 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/documentstaticmediaprocessing.py",
+          "source_url": "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/documentstaticmediaprocessing.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Python SDK의 정적 문서 처리 설정 v3.12.0 fbf8b6b61fd370863164474307e48c71bcbc0962",
+          "accessed_at": "2026-12-18",
+          "direct_or_derived": "direct",
+          "method": "문서의 요청 예시와 과금 설명을 Python SDK의 쪽 번호 및 입력 형식 필드와 대조했습니다.",
+          "limitations": [
+            "실제 청구액과 처리 시간은 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "모델 제공사 구글의 자체 자료입니다."
+          ]
+        }
+      ]
+    }
+  ],
+  "discovery_review": {
+    "signals": [
+      {
+        "channel": "모델과 API",
+        "urls": [
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://developers.openai.com/api/docs/changelog",
+          "https://platform.claude.com/docs/en/release-notes/overview",
+          "https://docs.mistral.ai/resources/changelogs"
+        ],
+        "note": "Helium과 GPT-Live를 같은 날 공개된 인프라 및 도구와 비교했습니다. Claude API 문서는 403으로 열리지 않아 Claude Code의 공식 기록을 따로 봤습니다. Mistral 5 프리뷰는 전날 검토했습니다. 시각이 없는 후보는 원문 날짜만 적었습니다."
+      },
+      {
+        "channel": "아시아·유럽 모델 저장소",
+        "urls": [
+          "https://qwenlm.github.io/blog/",
+          "https://github.com/deepseek-ai",
+          "https://api-docs.deepseek.com/updates/",
+          "https://huggingface.co/api/models?author=Qwen&sort=createdAt&limit=3",
+          "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&limit=3",
+          "https://huggingface.co/api/models?author=mistralai&sort=createdAt&limit=3",
+          "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&limit=3",
+          "https://huggingface.co/api/models?author=zai-org&sort=createdAt&limit=3",
+          "https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&limit=3",
+          "https://huggingface.co/api/models?author=LGAI-EXAONE&sort=createdAt&limit=3",
+          "https://huggingface.co/api/models?author=naver-hyperclovax&sort=createdAt&limit=3",
+          "https://huggingface.co/api/models?author=baidu&sort=createdAt&limit=3"
+        ],
+        "note": "각 조직의 최근 생성 모델을 조회했습니다. Qwen4, DeepSeek Flash 1214와 Mistral 5 이후 이번에 새로 다룰 모델을 찾지 못했습니다. DeepJIT 등의 저장소 갱신일은 출시일로 세지 않았습니다."
+      },
+      {
+        "channel": "개발 도구와 추론 엔진",
+        "urls": [
+          "https://api.github.com/repos/openai/codex/releases/latest",
+          "https://api.github.com/repos/vllm-project/vllm/releases/latest",
+          "https://api.github.com/repos/huggingface/transformers/releases/latest",
+          "https://api.github.com/repos/pytorch/pytorch/releases/latest",
+          "https://api.github.com/repos/QwenLM/qwen-code/releases/latest",
+          "https://api.github.com/repos/sgl-project/sglang/releases/latest",
+          "https://api.github.com/repos/anthropics/claude-code/releases/latest",
+          "https://api.github.com/repos/google-gemini/gemini-cli/releases/latest",
+          "https://api.github.com/repos/googleapis/python-genai/releases/latest",
+          "https://api.github.com/repos/googleapis/js-genai/releases/latest"
+        ],
+        "note": "정식 태그와 게시 시각을 대조했습니다. Qwen Code SDK의 CLI 묶음과 Gemini CLI 패치에서 별도의 주요 변경을 확인하지 못했습니다."
+      },
+      {
+        "channel": "GPU와 배포",
+        "urls": [
+          "https://developer.nvidia.com/blog/",
+          "https://rocm.blogs.amd.com/",
+          "https://pytorch.org/blog/"
+        ],
+        "note": "MI355X 학습과 추론 평가, Dynamo 배포 방식, Xet 저장소 공개를 비교했습니다."
+      },
+      {
+        "channel": "연구자 발표",
+        "urls": [
+          "https://deepmind.google/blog/",
+          "https://research.google/blog/",
+          "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+          "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+          "https://arxiv.org/list/cs.CL/recent"
+        ],
+        "note": "코라이 카부크추올루의 Helium 발표와 구글 연구진의 모델 조정 실험, Cogentic 팀의 수학 연구 및 언어 처리 논문 목록을 살폈습니다. 수학 연구는 일반 개발팀의 당장 필요한 API 선택과 거리가 있습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "Gemini Helium (gemini-helium)의 PDF 기본 입력과 Interactions API의 문서 처리 옵션",
+        "announced_at": "2026-12-18T16:00:00Z",
+        "source_urls": [
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/whats-new-gemini-helium",
+          "https://ai.google.dev/gemini-api/docs/document-processing",
+          "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/pageprocessingoptions.py",
+          "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/documentstaticmediaprocessing.py",
+          "https://raw.githubusercontent.com/googleapis/python-genai/fbf8b6b61fd370863164474307e48c71bcbc0962/google/genai/_gaos/types/interactions/model.py",
+          "https://ai.google.dev/gemini-api/docs/available-regions",
+          "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 10
+        },
+        "selected": true,
+        "central_evidence_grade": "E2",
+        "reason": "기존 요청에서 모델 이름만 바꿔도 PDF 입력이 달라집니다. 한국어 전표의 표와 식별자를 함께 처리할 때 필요한 설정과 과금 기준을 문서와 SDK로 확인했습니다. 서버를 직접 운영하지 않는 개발팀에도 적용됩니다."
+      },
+      {
+        "subject": "GPT-Live-1.2",
+        "announced_at": "2026-12-18",
+        "source_urls": [
+          "https://developers.openai.com/api/docs/changelog"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 9
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "음성 통화 중 영상 입력과 한국어 음성 sandeul을 지원합니다. 이번에 확인한 변경 기록만으로는 통화 중 영상 전환 동작을 코드와 대조하지 못했습니다."
+      },
+      {
+        "subject": "PyTorch 2.16.0",
+        "announced_at": "2026-12-17T17:10:21Z",
+        "source_urls": [
+          "https://github.com/pytorch/pytorch/releases/tag/v2.16.0"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 9
+        },
+        "selected": false,
+        "central_evidence_grade": "E2",
+        "reason": "TorchScript API 제거와 프로그램 사전 컴파일이 중요합니다. 기존 TorchScript 배포팀에 영향이 집중되고 두 변경의 이전 절차도 서로 다릅니다."
+      },
+      {
+        "subject": "Claude Code 2.1.353",
+        "announced_at": "2026-12-18T20:34:55Z",
+        "source_urls": [
+          "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "MCP 서버의 스킬 정식 지원과 이전 응답 반환이 유용하지만 서버별 동작은 릴리스 노트만으로 확인하기 어렵습니다."
+      },
+      {
+        "subject": "NVIDIA Dynamo 1.8.0 별도 컨테이너 배포",
+        "announced_at": "2026-12-18",
+        "source_urls": [
+          "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 8
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "추론 엔진과 배포 구성 요소를 분리하는 방식은 자체 서버 운영팀에 유용합니다. 엔진별 호환성을 대조하지 못했습니다."
+      },
+      {
+        "subject": "Zebra-Instella-1M",
+        "announced_at": "2026-12-18",
+        "source_urls": [
+          "https://rocm.blogs.amd.com/artificial-intelligence/zebra-instella-1m/README.html"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "AMD의 장문 처리 연구는 MI355X 학습 환경과 연결됩니다. 한국어 장문에서 정보를 찾는 정확도를 판단할 근거가 부족합니다."
+      },
+      {
+        "subject": "Triton 26.10과 MI355X의 ViT-B/16 평가",
+        "announced_at": "2026-12-18",
+        "source_urls": [
+          "https://rocm.blogs.amd.com/artificial-intelligence/triton-r26-10/README.html"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "AMD가 측정한 단일 비전 모델 결과로 다른 서버의 구매 판단까지 내리기 어렵습니다."
+      },
+      {
+        "subject": "Hugging Face Xet 컨테이너 저장소",
+        "announced_at": "2026-12-18",
+        "source_urls": [
+          "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "이미지 배포 방식이 바뀌지만 기존 캐시 상태에 따른 전송량은 확인하지 못했습니다."
+      },
+      {
+        "subject": "Model Specializer",
+        "announced_at": "2026-12-18",
+        "source_urls": [
+          "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "데이터 검사와 미세 조정을 자동화하는 실험으로 사전 접근 신청 단계입니다."
+      },
+      {
+        "subject": "Codex 0.179.0",
+        "announced_at": "2026-12-17T22:51:58Z",
+        "source_urls": [
+          "https://github.com/openai/codex/releases/tag/rust-v0.179.0"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "대화 화면과 복사 조작 개선은 문서 입력 변경보다 적용 범위가 좁습니다."
+      },
+      {
+        "subject": "Google Gen AI Python SDK 3.12.0",
+        "announced_at": "2026-12-18T16:29:31Z",
+        "source_urls": [
+          "https://github.com/googleapis/python-genai/releases/tag/v3.12.0"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E2",
+        "reason": "모델 목록 갱신은 Helium 기사에서 요청 형식을 확인하는 근거로 활용했습니다."
+      },
+      {
+        "subject": "Google Gen AI JS SDK 3.12.0",
+        "announced_at": "2026-12-18T16:29:44Z",
+        "source_urls": [
+          "https://github.com/googleapis/js-genai/releases/tag/v3.12.0"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "같은 모델 목록 갱신으로 별도 기사로 다룰 변화가 작습니다."
+      }
+    ]
+  },
+  "disclosure_notes": "편집국의 이해상충은 없습니다. 구글이 공개한 문서와 Python SDK 3.12.0 코드를 검토했습니다. 계정이나 크레딧을 제공받지 않았으며 API를 직접 호출하지 않았습니다.",
+  "release_gate": {
+    "policy_id": "ai-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true,
+    "required_checks": [
+      "ai-editorial-config",
+      "article-frontmatter-schema",
+      "selection-threshold",
+      "central-evidence-e2",
+      "korean-writing-baseline-v1",
+      "ai-technical-blog-v2",
+      "claim-source-ledger",
+      "publication-id-and-route-unique",
+      "artifact-hashes",
+      "site-tests-and-build"
+    ],
+    "min_central_evidence": "E2",
+    "min_primary_source_urls": 2,
+    "selection_threshold": 7,
+    "required_sections": [
+      "이해상충과 취재 조건",
+      "근거 원장",
+      "출처"
+    ],
+    "conditions": [
+      "서울 날짜당 정규판 최대 한 편이며 시사판 공개 검증이 선행합니다.",
+      "후보와 근거 및 고정 조건의 결정적 검증, 중복 검사, 해시 검사, 사이트 테스트와 프로덕션 빌드를 순차 발행기가 수행합니다.",
+      "통과한 경우에만 승격하고 fast-forward 커밋·푸시 및 GitHub Pages 성공을 확인합니다.",
+      "공개 URL의 HTTP 상태, 제목, 발행 ID를 확인해야 발행 성공입니다. 실패 시 다음 단계로 넘어가지 않으며 강제 푸시와 이력 재작성은 허용하지 않습니다."
+    ]
+  }
+}
