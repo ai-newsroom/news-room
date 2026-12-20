@@ -1,0 +1,670 @@
+{
+  "schema_version": 1,
+  "publication_id": "2026-12-21",
+  "edition": "ai",
+  "date": "2026-12-21",
+  "decision": "publish-candidate",
+  "subject": "Claude Messages API의 MCP 이미지 베타(mcp-client-2026-11-21)와 Python SDK 2.23.0",
+  "central_claim": "Claude의 MCP 커넥터는 외부 도구가 만든 차트를 모델에 직접 전달하고 같은 이미지를 API 응답에 담을 수 있습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "reproducibility_notes": "공개 예시와 클라이언트 코드만 대조했습니다. 서버 구현은 비공개이며 API 호출 로그는 없습니다.",
+  "conflicts": [
+    "없음"
+  ],
+  "style_contract": "ai-technical-blog-v2",
+  "korean_writing_style_contract": "korean-writing-baseline-v1",
+  "selection": {
+    "importance": 2,
+    "novelty": 2,
+    "verifiability": 2,
+    "engineering_usefulness": 2,
+    "korean_relevance": 2,
+    "total": 10,
+    "threshold": 7,
+    "reason": "한국어 대시보드의 차트를 처리하는 팀이 이미지 전달 여부와 응답 처리 코드를 함께 점검할 수 있습니다. 이전 SDK와 새 SDK의 차이도 확인했습니다."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "Claude의 MCP 커넥터는 외부 도구가 만든 차트를 모델에 직접 전달하고 같은 이미지를 API 응답에 담을 수 있습니다.",
+      "central": true,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Claude Platform 변경 기록 · 2026-12-18",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "가이드의 차트 요청과 응답 예시를 SDK의 이미지 타입 정의와 대조했습니다.",
+          "limitations": [
+            "지원하는 모델과 배포 환경에서 이미지가 생략되지 않은 경우에 해당합니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+          "source_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "MCP 커넥터 가이드 · mcp-client-2026-11-21",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "가이드의 차트 요청과 응답 예시를 SDK의 이미지 타입 정의와 대조했습니다.",
+          "limitations": [
+            "지원하는 모델과 배포 환경에서 이미지가 생략되지 않은 경우에 해당합니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+          "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Python SDK v2.23.0 릴리스 노트",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "가이드의 차트 요청과 응답 예시를 SDK의 이미지 타입 정의와 대조했습니다.",
+          "limitations": [
+            "지원하는 모델과 배포 환경에서 이미지가 생략되지 않은 경우에 해당합니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_block.py",
+          "source_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_block.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Python SDK v2.23.0 · 결과 블록",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "가이드의 차트 요청과 응답 예시를 SDK의 이미지 타입 정의와 대조했습니다.",
+          "limitations": [
+            "지원하는 모델과 배포 환경에서 이미지가 생략되지 않은 경우에 해당합니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_content.py",
+          "source_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_content.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Python SDK v2.23.0 · 목록 항목의 타입",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "가이드의 차트 요청과 응답 예시를 SDK의 이미지 타입 정의와 대조했습니다.",
+          "limitations": [
+            "지원하는 모델과 배포 환경에서 이미지가 생략되지 않은 경우에 해당합니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "Anthropic은 12월 18일 MCP 도구의 이미지 반환 기능을 베타로 공개했습니다.",
+      "central": false,
+      "evidence_grade": "E1",
+      "evidence_level": "E1",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "source_url": "https://platform.claude.com/docs/en/release-notes/overview",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Claude Platform 변경 기록 · 2026-12-18",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "변경 기록의 날짜와 기능명을 확인했습니다.",
+          "limitations": [
+            "헤더에 들어간 날짜와 발표일은 다릅니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "Python SDK는 도구 결과를 문자열이나 목록으로 받으며, 2.23.0부터 목록에 텍스트와 이미지가 함께 올 수 있습니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+          "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Python SDK v2.23.0 릴리스 노트",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "두 버전의 content 선언과 새 목록 항목의 type 분기를 비교했습니다.",
+          "limitations": [
+            "베타 응답 타입을 비교했으며 기존 프로그램의 오류 빈도는 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.22.0/src/anthropic/types/beta/beta_mcp_tool_result_block.py",
+          "source_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.22.0/src/anthropic/types/beta/beta_mcp_tool_result_block.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Python SDK v2.22.0 · 결과 블록",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "두 버전의 content 선언과 새 목록 항목의 type 분기를 비교했습니다.",
+          "limitations": [
+            "베타 응답 타입을 비교했으며 기존 프로그램의 오류 빈도는 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_block.py",
+          "source_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_block.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Python SDK v2.23.0 · 결과 블록",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "두 버전의 content 선언과 새 목록 항목의 type 분기를 비교했습니다.",
+          "limitations": [
+            "베타 응답 타입을 비교했으며 기존 프로그램의 오류 빈도는 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_content.py",
+          "source_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_content.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Python SDK v2.23.0 · 목록 항목의 타입",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "두 버전의 content 선언과 새 목록 항목의 type 분기를 비교했습니다.",
+          "limitations": [
+            "베타 응답 타입을 비교했으며 기존 프로그램의 오류 빈도는 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "이미지를 생략하면 API는 그 자리에 텍스트를 넣고 응답을 이어 갑니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+          "source_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "MCP 커넥터 가이드 · mcp-client-2026-11-21",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "항상 생략하는 조건과 생략할 수 있는 조건을 구분하고 반환 타입을 대조했습니다.",
+          "limitations": [
+            "개별 요청의 생략 여부는 실행해 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_content.py",
+          "source_url": "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_content.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Python SDK v2.23.0 · 목록 항목의 타입",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "항상 생략하는 조건과 생략할 수 있는 조건을 구분하고 반환 타입을 대조했습니다.",
+          "limitations": [
+            "개별 요청의 생략 여부는 실행해 확인하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "claim": "이미지가 든 결과를 다음 요청에 다시 보낼 때도 같은 MCP 베타 헤더가 필요합니다.",
+      "central": false,
+      "evidence_grade": "E1",
+      "evidence_level": "E1",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+          "source_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "MCP 커넥터 가이드 · mcp-client-2026-11-21",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "대화 이력 전송 지침과 헤더 교체 지침을 확인했습니다.",
+          "limitations": [
+            "HTTP 400 조건은 문서에 따른 설명입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+          "source_url": "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Python SDK v2.23.0 릴리스 노트",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "direct",
+          "method": "대화 이력 전송 지침과 헤더 교체 지침을 확인했습니다.",
+          "limitations": [
+            "HTTP 400 조건은 문서에 따른 설명입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C6",
+      "claim": "이미지 속 정보를 먼저 가려야 한다면 도구가 이미지를 반환하기 전에 처리해야 합니다.",
+      "central": false,
+      "evidence_grade": "E1",
+      "evidence_level": "E1",
+      "sources": [
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+          "source_url": "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "MCP 커넥터 가이드 · mcp-client-2026-11-21",
+          "accessed_at": "2026-12-20",
+          "direct_or_derived": "derived",
+          "method": "모델이 애플리케이션보다 먼저 이미지를 받는다는 지침에서 처리 순서를 도출했습니다.",
+          "limitations": [
+            "커넥터로 직접 연결하는 경우에 한정한 설계 판단입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "Anthropic이 자사 서비스와 SDK를 설명한 자료입니다."
+          ]
+        }
+      ]
+    }
+  ],
+  "discovery_review": {
+    "signals": [
+      {
+        "channel": "모델과 API",
+        "urls": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://platform.claude.com/docs/en/release-notes/overview",
+          "https://docs.mistral.ai/resources/changelogs"
+        ],
+        "note": "12월 18일자 모델과 도구를 함께 비교했습니다. 이전 기사에서 다룬 Helium의 PDF 처리와 Mistral 5 Nano도 대조했습니다. 시각이 없는 원문은 날짜만 적었습니다."
+      },
+      {
+        "channel": "공개 가중치와 코드",
+        "urls": [
+          "https://qwenlm.github.io/blog/",
+          "https://github.com/QwenLM/Qwen",
+          "https://github.com/deepseek-ai",
+          "https://github.com/mistralai/mistral-inference",
+          "https://huggingface.co/Qwen/models",
+          "https://huggingface.co/deepseek-ai/models",
+          "https://huggingface.co/mistralai/models",
+          "https://huggingface.co/moonshotai/models",
+          "https://huggingface.co/zai-org/models",
+          "https://huggingface.co/MiniMaxAI/models",
+          "https://huggingface.co/LGAI-EXAONE/models",
+          "https://huggingface.co/naver-hyperclovax/models"
+        ],
+        "note": "중국어와 영어로 신규 공개를 검색하고 공식 조직별 모델 생성순 목록을 확인했습니다. Qwen4, DeepSeek의 1214판, NemoChonk의 저장소 생성일을 새 발표일로 간주하지 않았습니다."
+      },
+      {
+        "channel": "개발 도구와 추론 엔진",
+        "urls": [
+          "https://github.com/anthropics/anthropic-sdk-python/releases",
+          "https://github.com/anthropics/anthropic-sdk-typescript/releases",
+          "https://github.com/anthropics/claude-code/releases",
+          "https://github.com/openai/codex/releases",
+          "https://github.com/ollama/ollama/releases",
+          "https://github.com/vllm-project/vllm/releases",
+          "https://github.com/huggingface/transformers/releases",
+          "https://github.com/huggingface/huggingface_hub/releases",
+          "https://github.com/pytorch/pytorch/releases",
+          "https://github.com/sgl-project/sglang/releases",
+          "https://github.com/googleapis/python-genai/releases"
+        ],
+        "note": "정식 릴리스와 SDK 변경 내역을 확인했습니다. Claude Code의 스킬과 Messages API의 도구 결과를 구분했습니다."
+      },
+      {
+        "channel": "GPU와 서빙",
+        "urls": [
+          "https://developer.nvidia.com/blog/",
+          "https://rocm.blogs.amd.com/",
+          "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+          "https://rocm.blogs.amd.com/artificial-intelligence/zebra-instella-1m/README.html"
+        ],
+        "note": "GPU별 실행 조건과 컨테이너 구성 변경을 살폈습니다. AMD 연구진의 장문 처리와 NVIDIA의 배포 방식을 비교했습니다."
+      },
+      {
+        "channel": "연구자와 연구팀",
+        "urls": [
+          "https://karpathy.bearblog.dev/",
+          "https://www.anthropic.com/research",
+          "https://deepmind.google/blog/",
+          "https://research.google/blog/",
+          "https://huggingface.co/papers/date/2026-12-18"
+        ],
+        "note": "개인 글과 연구팀 발표, 논문 목록에서 에이전트 평가와 추론 연구를 탐색했습니다. 목록이나 연구자의 해설만으로 성능을 판단하지 않았습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "Claude Messages API의 MCP 이미지 베타(mcp-client-2026-11-21)와 Python SDK 2.23.0",
+        "announced_at": "2026-12-18",
+        "source_urls": [
+          "https://platform.claude.com/docs/en/release-notes/overview",
+          "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector",
+          "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0",
+          "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.22.0/src/anthropic/types/beta/beta_mcp_tool_result_block.py",
+          "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_block.py",
+          "https://raw.githubusercontent.com/anthropics/anthropic-sdk-python/v2.23.0/src/anthropic/types/beta/beta_mcp_tool_result_content.py"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 10
+        },
+        "selected": true,
+        "central_evidence_grade": "E2",
+        "reason": "한국어 대시보드의 차트를 처리하는 팀이 이미지 전달 여부와 응답 처리 코드를 함께 점검할 수 있습니다. 이전 SDK와 새 SDK의 차이도 확인했습니다."
+      },
+      {
+        "subject": "GPT-Live-1.2",
+        "announced_at": "2026-12-18",
+        "source_urls": [
+          "https://developers.openai.com/api/docs/changelog"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 9
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "통화 중 영상 입력을 지원합니다. 이번에 확인한 변경 기록만으로는 영상 전송과 수신 동작을 구현과 대조하지 못했습니다."
+      },
+      {
+        "subject": "Gemini Helium",
+        "announced_at": "2026-12-18",
+        "source_urls": [
+          "https://ai.google.dev/gemini-api/docs/changelog"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 0,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 8
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "기본 PDF 입력의 변화는 19일자 기사에 실렸고 추가 변경을 확인하지 못했습니다."
+      },
+      {
+        "subject": "Zebra-Instella-1M",
+        "announced_at": "2026-12-18",
+        "source_urls": [
+          "https://rocm.blogs.amd.com/artificial-intelligence/zebra-instella-1m/README.html"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "긴 문맥을 처리하는 혼합 모델입니다. MI355X 실험을 국내 서비스의 한국어 장문 처리에 적용할 근거가 부족합니다."
+      },
+      {
+        "subject": "Dynamo 1.8.0",
+        "announced_at": "2026-12-18T06:50:11Z",
+        "source_urls": [
+          "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+          "https://github.com/ai-dynamo/dynamo/releases/tag/v1.8.0"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 8
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "추론 엔진과 별도 컨테이너로 운영하는 방식입니다. 쿠버네티스 배포 설명을 확인했으나 장애 처리 코드는 대조하지 못했습니다."
+      },
+      {
+        "subject": "Ollama 0.40.25",
+        "announced_at": "2026-12-19T09:09:59Z",
+        "source_urls": [
+          "https://github.com/ollama/ollama/releases/tag/v0.40.25"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "MLX에서 NemoChonk를 불러오는 변경입니다. 적용 환경이 한정되고 양자화한 모델의 동작은 확인하지 못했습니다."
+      },
+      {
+        "subject": "Claude Code 2.1.353",
+        "announced_at": "2026-12-18T20:34:55Z",
+        "source_urls": [
+          "https://github.com/anthropics/claude-code/releases/tag/v2.1.353"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "MCP 서버의 스킬을 정식 제공하지만 기존 사용자가 바꿔야 하는 조건은 불분명합니다."
+      },
+      {
+        "subject": "Anthropic Python SDK 2.23.0",
+        "announced_at": "2026-12-18T18:43:12Z",
+        "source_urls": [
+          "https://github.com/anthropics/anthropic-sdk-python/releases/tag/v2.23.0"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 8
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "이미지 결과 처리는 선택 주제의 구현 근거로 통합했습니다."
+      },
+      {
+        "subject": "Anthropic TypeScript SDK 1.23.0",
+        "announced_at": "2026-12-18T18:43:18Z",
+        "source_urls": [
+          "https://github.com/anthropics/anthropic-sdk-typescript/releases/tag/sdk-v1.23.0"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "동일한 이미지 지원입니다. 별도 기사로 나누지 않고 이전 버전까지 대조한 Python을 예로 골랐습니다."
+      },
+      {
+        "subject": "PyTorch 2.16.0",
+        "announced_at": "2026-12-17T17:10:21Z",
+        "source_urls": [
+          "https://github.com/pytorch/pytorch/releases/tag/v2.16.0"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "호환성 변경이 여러 개여서 특정 작업에 미치는 영향을 코드까지 확인한 후보를 우선했습니다."
+      },
+      {
+        "subject": "huggingface_hub 2.8.0",
+        "announced_at": "2026-12-17T11:27:49Z",
+        "source_urls": [
+          "https://github.com/huggingface/huggingface_hub/releases/tag/v2.8.0"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "다운로드 중 연결이 끊긴 뒤 복구하는 기능은 전송 방식별 실패 조건을 대조하지 못했습니다."
+      },
+      {
+        "subject": "Google Gen AI Python SDK 3.12.0",
+        "announced_at": "2026-12-18T16:29:31Z",
+        "source_urls": [
+          "https://github.com/googleapis/python-genai/releases/tag/v3.12.0"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 0,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 4
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "모델 목록 변경은 이미 검토한 Helium과 별개의 새 주제로 보기 어렵습니다."
+      }
+    ]
+  },
+  "disclosure_notes": [
+    "공개 문서와 코드만 사용했습니다. 제공받은 계정이나 장비는 없습니다."
+  ],
+  "release_gate": {
+    "policy_id": "ai-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true,
+    "required_checks": [
+      "ai-editorial-config",
+      "article-frontmatter-schema",
+      "selection-threshold",
+      "central-evidence-e2",
+      "korean-writing-baseline-v1",
+      "ai-technical-blog-v2",
+      "claim-source-ledger",
+      "publication-id-and-route-unique",
+      "artifact-hashes",
+      "site-tests-and-build"
+    ],
+    "min_central_evidence": "E2",
+    "min_primary_source_urls": 2,
+    "selection_threshold": 7,
+    "required_sections": [
+      "이해상충과 취재 조건",
+      "근거 원장",
+      "출처"
+    ],
+    "conditions": [
+      "서울 날짜당 정규판 최대 한 편이며 시사판 공개 검증이 선행합니다.",
+      "후보와 근거 및 고정 조건의 결정적 검증, 중복 검사, 해시 검사, 사이트 테스트와 프로덕션 빌드를 순차 발행기가 수행합니다.",
+      "통과한 경우에만 승격하고 fast-forward 커밋·푸시 및 GitHub Pages 성공을 확인합니다.",
+      "공개 URL의 HTTP 상태, 제목, 발행 ID를 확인해야 발행 성공입니다. 실패 시 다음 단계로 넘어가지 않으며 강제 푸시와 이력 재작성은 허용하지 않습니다."
+    ]
+  }
+}
