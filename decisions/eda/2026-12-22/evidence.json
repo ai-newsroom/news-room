@@ -1,0 +1,445 @@
+{
+  "edition": "eda",
+  "decision": "publish-candidate",
+  "title": "PIMeval-Area, 메모리 안에 같은 회로를 몇 번 넣는지 따져 면적을 추정한다",
+  "date": "2026-12-22",
+  "subject": "PIMeval-Area arXiv:2612.29893v1과 Fulcrum INT 설정 f8ddeb8e853b0474f8cb5924feea86326e2cd20c",
+  "summary": "PIMeval-Area는 메모리 안에서 데이터를 옮기는 회로와 여러 열이 함께 쓰는 연산기를 구분해 추가 면적을 추정합니다. Fulcrum 정수 연산 예제에서는 열마다 반복하는 이동 회로에 공유 연산기보다 트랜지스터가 더 많이 필요했습니다. 실제 배치와 배선에 따라 면적은 달라집니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R2",
+  "conflicts": [
+    "편집국의 관련 이해상충 없음",
+    "논문 저자가 직접 개발한 모델과 설정을 공개함"
+  ],
+  "schema_version": 1,
+  "publication_id": "2026-12-22",
+  "central_claim": "PIMeval-Area는 비트선마다 반복하는 회로와 서브어레이가 공유하는 회로의 개수를 따로 계산해 메모리에 연산 기능을 넣을 때 늘어나는 면적을 추정합니다.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "PIMeval-Area는 비트선마다 반복하는 회로와 서브어레이가 공유하는 회로의 개수를 따로 계산해 메모리에 연산 기능을 넣을 때 늘어나는 면적을 추정합니다.",
+      "central": true,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29893v1",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/configs/pim/pim_Fulcrum_int.cfg",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/pimarea/pim_area_model.py",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/README.md",
+          "source_grade": "P1"
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "Fulcrum INT의 워커에 필요한 트랜지스터는 서브어레이당 368,640개로, 저자가 추정한 공유 연산기의 25,228개보다 많습니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29893v1",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/configs/pim/pim_Fulcrum_int.cfg",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/pimarea/pim_area_model.py",
+          "source_grade": "P2"
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "연구진은 시간 제약 없이 덧셈기를 합성했고 회로 위치에 따라 면적 계수를 달리 설정할 수 있게 했습니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2612.29893v1",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/rtl/fulcrum/fulcrum_int_add32/synth.ys",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/README.md",
+          "source_grade": "P1"
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "연구진은 2026년 12월 18일에 논문 첫 버전을 제출했습니다.",
+      "central": false,
+      "evidence_level": "E1",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.29893v1",
+          "source_grade": "P1"
+        }
+      ]
+    }
+  ],
+  "selection_score": {
+    "design_flow_impact": 2,
+    "novelty": 2,
+    "condition_disclosure": 2,
+    "reproducibility": 2,
+    "practical_decision_usefulness": 1,
+    "total": 9,
+    "rationale": "논문과 설정, 합성 스크립트, 면적 계산 코드를 연결해 회로 반복 횟수가 설계 수정 순서에 미치는 영향을 직접 계산할 수 있습니다. 적용 범위는 초기 설계입니다."
+  },
+  "selection": {
+    "total": 9,
+    "threshold": 7
+  },
+  "source_urls": [
+    "https://arxiv.org/html/2612.29893v1",
+    "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/configs/pim/pim_Fulcrum_int.cfg",
+    "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/pimarea/pim_area_model.py",
+    "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/rtl/fulcrum/fulcrum_int_add32/synth.ys",
+    "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/README.md",
+    "https://arxiv.org/abs/2612.29893v1"
+  ],
+  "claim_source_ledger": [
+    {
+      "claim_id": "C1",
+      "claim": "PIMeval-Area는 비트선마다 반복하는 회로와 서브어레이가 공유하는 회로의 개수를 따로 계산해 메모리에 연산 기능을 넣을 때 늘어나는 면적을 추정합니다.",
+      "source_url": "https://arxiv.org/html/2612.29893v1",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "arXiv:2612.29893v1",
+      "accessed_at": "2026-12-21",
+      "direct_or_derived": "direct",
+      "method": "논문 Ⅲ절과 설정의 두 회로 분류, 코드의 복제 수 계산을 대조했습니다.",
+      "limitations": [
+        "실제 배치·배선 면적을 측정하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "논문 저자가 직접 개발한 모델과 설정을 공개함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "PIMeval-Area는 비트선마다 반복하는 회로와 서브어레이가 공유하는 회로의 개수를 따로 계산해 메모리에 연산 기능을 넣을 때 늘어나는 면적을 추정합니다.",
+      "source_url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/configs/pim/pim_Fulcrum_int.cfg",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "f8ddeb8e853b0474f8cb5924feea86326e2cd20c",
+      "accessed_at": "2026-12-21",
+      "direct_or_derived": "direct",
+      "method": "논문 Ⅲ절과 설정의 두 회로 분류, 코드의 복제 수 계산을 대조했습니다.",
+      "limitations": [
+        "실제 배치·배선 면적을 측정하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "논문 저자가 직접 개발한 모델과 설정을 공개함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "PIMeval-Area는 비트선마다 반복하는 회로와 서브어레이가 공유하는 회로의 개수를 따로 계산해 메모리에 연산 기능을 넣을 때 늘어나는 면적을 추정합니다.",
+      "source_url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/pimarea/pim_area_model.py",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "f8ddeb8e853b0474f8cb5924feea86326e2cd20c",
+      "accessed_at": "2026-12-21",
+      "direct_or_derived": "direct",
+      "method": "논문 Ⅲ절과 설정의 두 회로 분류, 코드의 복제 수 계산을 대조했습니다.",
+      "limitations": [
+        "실제 배치·배선 면적을 측정하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "논문 저자가 직접 개발한 모델과 설정을 공개함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "PIMeval-Area는 비트선마다 반복하는 회로와 서브어레이가 공유하는 회로의 개수를 따로 계산해 메모리에 연산 기능을 넣을 때 늘어나는 면적을 추정합니다.",
+      "source_url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/README.md",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "f8ddeb8e853b0474f8cb5924feea86326e2cd20c",
+      "accessed_at": "2026-12-21",
+      "direct_or_derived": "direct",
+      "method": "논문 Ⅲ절과 설정의 두 회로 분류, 코드의 복제 수 계산을 대조했습니다.",
+      "limitations": [
+        "실제 배치·배선 면적을 측정하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "논문 저자가 직접 개발한 모델과 설정을 공개함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "Fulcrum INT의 워커에 필요한 트랜지스터는 서브어레이당 368,640개로, 저자가 추정한 공유 연산기의 25,228개보다 많습니다.",
+      "source_url": "https://arxiv.org/html/2612.29893v1",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "arXiv:2612.29893v1",
+      "accessed_at": "2026-12-21",
+      "direct_or_derived": "derived",
+      "method": "1,024행과 비트선 8,192개를 가정했습니다. (36 + 9) × 8,192 = 368,640개입니다. 비트선당 한 개를 줄이면 1 × 8,192 = 8,192개가 줄어듭니다. 연산기 값은 논문 표 Ⅲ과 본문에서 가져왔습니다.",
+      "limitations": [
+        "저자가 재구성한 설계의 소자 수이며 면적비가 아닙니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "논문 저자가 직접 개발한 모델과 설정을 공개함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "Fulcrum INT의 워커에 필요한 트랜지스터는 서브어레이당 368,640개로, 저자가 추정한 공유 연산기의 25,228개보다 많습니다.",
+      "source_url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/configs/pim/pim_Fulcrum_int.cfg",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "f8ddeb8e853b0474f8cb5924feea86326e2cd20c",
+      "accessed_at": "2026-12-21",
+      "direct_or_derived": "derived",
+      "method": "1,024행과 비트선 8,192개를 가정했습니다. (36 + 9) × 8,192 = 368,640개입니다. 비트선당 한 개를 줄이면 1 × 8,192 = 8,192개가 줄어듭니다. 연산기 값은 논문 표 Ⅲ과 본문에서 가져왔습니다.",
+      "limitations": [
+        "저자가 재구성한 설계의 소자 수이며 면적비가 아닙니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "논문 저자가 직접 개발한 모델과 설정을 공개함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "Fulcrum INT의 워커에 필요한 트랜지스터는 서브어레이당 368,640개로, 저자가 추정한 공유 연산기의 25,228개보다 많습니다.",
+      "source_url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/pimarea/pim_area_model.py",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "f8ddeb8e853b0474f8cb5924feea86326e2cd20c",
+      "accessed_at": "2026-12-21",
+      "direct_or_derived": "derived",
+      "method": "1,024행과 비트선 8,192개를 가정했습니다. (36 + 9) × 8,192 = 368,640개입니다. 비트선당 한 개를 줄이면 1 × 8,192 = 8,192개가 줄어듭니다. 연산기 값은 논문 표 Ⅲ과 본문에서 가져왔습니다.",
+      "limitations": [
+        "저자가 재구성한 설계의 소자 수이며 면적비가 아닙니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "논문 저자가 직접 개발한 모델과 설정을 공개함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "연구진은 시간 제약 없이 덧셈기를 합성했고 회로 위치에 따라 면적 계수를 달리 설정할 수 있게 했습니다.",
+      "source_url": "https://arxiv.org/html/2612.29893v1",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "arXiv:2612.29893v1",
+      "accessed_at": "2026-12-21",
+      "direct_or_derived": "direct",
+      "method": "논문 구성 요소 산정법과 abc 명령, 두 계수 설정 예를 대조했습니다.",
+      "limitations": [
+        "제어 회로와 기존 D램 구조에 미치는 영향은 제외했습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "논문 저자가 직접 개발한 모델과 설정을 공개함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "연구진은 시간 제약 없이 덧셈기를 합성했고 회로 위치에 따라 면적 계수를 달리 설정할 수 있게 했습니다.",
+      "source_url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/rtl/fulcrum/fulcrum_int_add32/synth.ys",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "f8ddeb8e853b0474f8cb5924feea86326e2cd20c",
+      "accessed_at": "2026-12-21",
+      "direct_or_derived": "direct",
+      "method": "논문 구성 요소 산정법과 abc 명령, 두 계수 설정 예를 대조했습니다.",
+      "limitations": [
+        "제어 회로와 기존 D램 구조에 미치는 영향은 제외했습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "논문 저자가 직접 개발한 모델과 설정을 공개함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "연구진은 시간 제약 없이 덧셈기를 합성했고 회로 위치에 따라 면적 계수를 달리 설정할 수 있게 했습니다.",
+      "source_url": "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/README.md",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "f8ddeb8e853b0474f8cb5924feea86326e2cd20c",
+      "accessed_at": "2026-12-21",
+      "direct_or_derived": "direct",
+      "method": "논문 구성 요소 산정법과 abc 명령, 두 계수 설정 예를 대조했습니다.",
+      "limitations": [
+        "제어 회로와 기존 D램 구조에 미치는 영향은 제외했습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "논문 저자가 직접 개발한 모델과 설정을 공개함"
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "연구진은 2026년 12월 18일에 논문 첫 버전을 제출했습니다.",
+      "source_url": "https://arxiv.org/abs/2612.29893v1",
+      "source_type": "P1",
+      "evidence_grade": "E1",
+      "version": "arXiv:2612.29893v1",
+      "accessed_at": "2026-12-21",
+      "direct_or_derived": "direct",
+      "method": "제출 이력의 UTC 날짜를 확인했습니다.",
+      "limitations": [
+        "논문 제출일이며 학회 채택 여부를 뜻하지 않습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "논문 저자가 직접 개발한 모델과 설정을 공개함"
+      ]
+    }
+  ],
+  "reproducibility_review": {
+    "status": "R2",
+    "checked": "Python 3.10.6, Yosys 0.61+44 시험 환경과 합성 스크립트, 설정, 계산 코드를 확인했습니다. 워커 수만 별도로 계산했습니다.",
+    "limitations": [
+      "합성 및 면적 분석 미실행",
+      "실제 D램 배치·배선 검증 없음"
+    ]
+  },
+  "discovery_review": {
+    "signals": [
+      {
+        "path": "상용 설계·해석 도구",
+        "urls": [
+          "https://community.cadence.com/cadence_blogs_8/b/artificial-intelligence",
+          "https://blogs.sw.siemens.com/eda/",
+          "https://www.zuken.com/en/blog/",
+          "https://www.synopsys.com/blogs/chip-design.html",
+          "https://www.ansys.com/blog/",
+          "https://www.3ds.com/products/simulia/cst-studio-suite",
+          "https://www.keysight.com/blogs/en/tech/"
+        ],
+        "result": "Siemens의 HyperLynx 자동화 글과 CST 제품 개요를 확인했습니다. Cadence, Zuken, Synopsys, Ansys, Keysight의 등록 경로는 403으로 검색에서 발견한 자료를 기술 근거로 쓰지 않았습니다."
+      },
+      {
+        "path": "학회와 논문 색인",
+        "urls": [
+          "https://www.designcon.com/en/home.html",
+          "https://dac.com/2026/",
+          "https://dvcon-proceedings.org/",
+          "https://dl.acm.org/conference/dac",
+          "https://ieeexplore.ieee.org/"
+        ],
+        "result": "DesignCon 2027 일정과 DAC 2026 프로그램 경로를 확인했습니다. DVCon과 ACM은 403, IEEE Xplore는 418로 검색 신호만 참고했습니다."
+      },
+      {
+        "path": "공개 논문과 코드",
+        "urls": [
+          "https://arxiv.org/list/cs.AR/recent",
+          "https://arxiv.org/html/2612.29893v1",
+          "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/configs/pim/pim_Fulcrum_int.cfg",
+          "https://raw.githubusercontent.com/UVA-LavaLab/PIMeval-Area/f8ddeb8e853b0474f8cb5924feea86326e2cd20c/pimarea/pim_area_model.py"
+        ],
+        "result": "12월 21일 cs.AR 목록에서 PIMeval-Area, CVDP-Verified, 클록 제약 수정 논문을 찾아 본문과 연결 자료를 비교했습니다."
+      },
+      {
+        "path": "표준과 공개 설계 흐름",
+        "urls": [
+          "https://github.com/The-OpenROAD-Project/OpenROAD/releases",
+          "https://www.accellera.org/downloads/standards/uvm",
+          "https://www.ispd.cc/contests/19/",
+          "https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts",
+          "https://github.com/chipfoundry/openlane2",
+          "https://www.ispd.cc/contests/26/"
+        ],
+        "result": "Accellera UVM 배포 목록, OpenROAD와 OpenLane 2, ISPD 배선 및 버퍼 삽입 대회 자료를 확인했습니다. 이번에 조사한 범위에서는 새 버전과 설계 변화를 함께 확인할 사례가 부족했습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "CVDP-Verified",
+        "source_urls": [
+          "https://arxiv.org/html/2612.29579v1",
+          "https://github.com/google/hw-verifier-lint"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 2,
+          "condition_disclosure": 1,
+          "reproducibility": 1,
+          "practical_decision_usefulness": 2,
+          "total": 8,
+          "rationale": "채점 코드의 오류를 탐지하는 규칙과 사용법을 확인했습니다. 전체 과제별 수정 전후 판정은 대조하지 못해 계산을 추적한 면적 모델을 우선했습니다."
+        },
+        "evidence_ceiling": "E2",
+        "decision": "rejected",
+        "reason": "채점 코드의 오류를 탐지하는 규칙과 사용법을 확인했습니다. 전체 과제별 수정 전후 판정은 대조하지 못해 계산을 추적한 면적 모델을 우선했습니다."
+      },
+      {
+        "subject": "합성 후 클록 제약 수정 에이전트",
+        "source_urls": [
+          "https://arxiv.org/html/2612.30219v1"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 2,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 6,
+          "rationale": "논문에 연결된 모델과 설계만으로는 수정 전후 제약과 판정 로그를 확인하기 어렵습니다."
+        },
+        "evidence_ceiling": "E1",
+        "decision": "rejected",
+        "reason": "논문에 연결된 모델과 설계만으로는 수정 전후 제약과 판정 로그를 확인하기 어렵습니다."
+      },
+      {
+        "subject": "Yosys 0.72 prep -formal",
+        "source_urls": [
+          "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/CHANGELOG",
+          "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/techlibs/common/prep.cc"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 0,
+          "condition_disclosure": 2,
+          "reproducibility": 1,
+          "practical_decision_usefulness": 1,
+          "total": 6,
+          "rationale": "12월 19일 후보에서 같은 처리 순서를 이미 다뤘습니다."
+        },
+        "evidence_ceiling": "E2",
+        "decision": "rejected",
+        "reason": "12월 19일 후보에서 같은 처리 순서를 이미 다뤘습니다."
+      }
+    ],
+    "selected": {
+      "subject": "PIMeval-Area arXiv:2612.29893v1과 Fulcrum INT 설정 f8ddeb8e853b0474f8cb5924feea86326e2cd20c",
+      "reason": "논문과 설정, 합성 스크립트, 면적 계산 코드를 연결해 회로 반복 횟수가 설계 수정 순서에 미치는 영향을 직접 계산할 수 있습니다. 적용 범위는 초기 설계입니다."
+    }
+  },
+  "release_gate": {
+    "policy_id": "eda-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true
+  }
+}
