@@ -1,0 +1,670 @@
+{
+  "schema_version": 1,
+  "publication_id": "2026-12-27",
+  "edition": "ai",
+  "date": "2026-12-27",
+  "decision": "publish-candidate",
+  "subject": "Apple Silicon용 DSpine2의 Qwen4-35B-A3B 지원 · Tencent/DSpine bf22f17",
+  "central_claim": "맥에서 DSpine2가 Qwen4의 문맥 정보를 재사용해 다음 토큰 일곱 개를 제안하고, Qwen4가 한 번에 검토할 수 있습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "reproducibility_notes": "공개 문서와 코드, 모의 모델을 쓰는 테스트를 읽었습니다. 실제 맥에서 가중치를 불러와 실행하지 않았습니다.",
+  "conflicts": [
+    "없음"
+  ],
+  "style_contract": "ai-technical-blog-v2",
+  "korean_writing_style_contract": "korean-writing-baseline-v1",
+  "selection": {
+    "importance": 2,
+    "novelty": 2,
+    "verifiability": 2,
+    "engineering_usefulness": 2,
+    "korean_relevance": 1,
+    "total": 9,
+    "threshold": 7,
+    "reason": "서울 날짜 27일에 맥용 코드가 추가됐습니다. 한국어 코드 완성 도구 개발자가 같은 입력으로 출력과 속도를 비교할 수 있고 후보를 버리는 기준도 코드에서 확인됩니다."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "맥에서 DSpine2가 Qwen4의 문맥 정보를 재사용해 다음 토큰 일곱 개를 제안하고, Qwen4가 한 번에 검토할 수 있습니다.",
+      "central": true,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://github.com/Tencent/DSpine/commit/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "source_url": "https://github.com/Tencent/DSpine/commit/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "DSpine의 Qwen4용 MLX 지원 변경 내역 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "MLX 지원 커밋과 모델 카드에서 대상과 후보 수를 확인하고 입력부터 검증까지 코드를 대조했습니다.",
+          "limitations": [
+            "한 요청을 처리하는 공개 구현을 검토했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/README.md",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Apple Silicon용 DSpine 사용 설명서 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "MLX 지원 커밋과 모델 카드에서 대상과 후보 수를 확인하고 입력부터 검증까지 코드를 대조했습니다.",
+          "limitations": [
+            "한 요청을 처리하는 공개 구현을 검토했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/raw/8b1d19b17fe6ca9231eee11a6302c3782d5c97b7/README.md",
+          "source_url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/raw/8b1d19b17fe6ca9231eee11a6302c3782d5c97b7/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "텐센트 Qwen4-35B-A3B-DSpine2-b8 모델 카드 · 8b1d19b17fe6ca9231eee11a6302c3782d5c97b7",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "MLX 지원 커밋과 모델 카드에서 대상과 후보 수를 확인하고 입력부터 검증까지 코드를 대조했습니다.",
+          "limitations": [
+            "한 요청을 처리하는 공개 구현을 검토했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/drafter.py",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/drafter.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "보조 모델의 후보 계산 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "MLX 지원 커밋과 모델 카드에서 대상과 후보 수를 확인하고 입력부터 검증까지 코드를 대조했습니다.",
+          "limitations": [
+            "한 요청을 처리하는 공개 구현을 검토했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/target.py",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/target.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Qwen4의 문맥 참조와 상태 갱신 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "MLX 지원 커밋과 모델 카드에서 대상과 후보 수를 확인하고 입력부터 검증까지 코드를 대조했습니다.",
+          "limitations": [
+            "한 요청을 처리하는 공개 구현을 검토했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/generate.py",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/generate.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "후보 검증과 출력 결정 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "MLX 지원 커밋과 모델 카드에서 대상과 후보 수를 확인하고 입력부터 검증까지 코드를 대조했습니다.",
+          "limitations": [
+            "한 요청을 처리하는 공개 구현을 검토했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "보조 모델은 Qwen4가 골라 둔 과거 기록과 문맥을 요약한 상태를 읽고 앞자리 후보를 반영해 뒷자리의 점수를 조정합니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/README.md",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Apple Silicon용 DSpine 사용 설명서 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "draft_inputs의 캐시 선택과 상태 전달, drafter의 후보 재평가 순서를 확인했습니다.",
+          "limitations": [
+            "보조 모델 자체의 가중치와 계산에 필요한 메모리는 남습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/raw/8b1d19b17fe6ca9231eee11a6302c3782d5c97b7/README.md",
+          "source_url": "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/raw/8b1d19b17fe6ca9231eee11a6302c3782d5c97b7/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "텐센트 Qwen4-35B-A3B-DSpine2-b8 모델 카드 · 8b1d19b17fe6ca9231eee11a6302c3782d5c97b7",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "draft_inputs의 캐시 선택과 상태 전달, drafter의 후보 재평가 순서를 확인했습니다.",
+          "limitations": [
+            "보조 모델 자체의 가중치와 계산에 필요한 메모리는 남습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/drafter.py",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/drafter.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "보조 모델의 후보 계산 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "draft_inputs의 캐시 선택과 상태 전달, drafter의 후보 재평가 순서를 확인했습니다.",
+          "limitations": [
+            "보조 모델 자체의 가중치와 계산에 필요한 메모리는 남습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/target.py",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/target.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Qwen4의 문맥 참조와 상태 갱신 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "draft_inputs의 캐시 선택과 상태 전달, drafter의 후보 재평가 순서를 확인했습니다.",
+          "limitations": [
+            "보조 모델 자체의 가중치와 계산에 필요한 메모리는 남습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "매번 가장 높은 점수의 토큰을 고를 때는 처음 어긋난 자리에서 Qwen4의 선택을 쓰고 이후 후보를 버립니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/target.py",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/target.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Qwen4의 문맥 참조와 상태 갱신 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "검증 결과를 앞에서부터 비교하는 반복문과 채택한 길이만큼 상태를 반영하는 코드를 읽었습니다.",
+          "limitations": [
+            "확률에 따라 무작위로 뽑을 때는 다른 규칙을 씁니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/generate.py",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/generate.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "후보 검증과 출력 결정 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "검증 결과를 앞에서부터 비교하는 반복문과 채택한 길이만큼 상태를 반영하는 코드를 읽었습니다.",
+          "limitations": [
+            "확률에 따라 무작위로 뽑을 때는 다른 규칙을 씁니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/tests/mlx/test_qwen4_generate.py",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/tests/mlx/test_qwen4_generate.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "출력 비교 테스트 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "검증 결과를 앞에서부터 비교하는 반복문과 채택한 길이만큼 상태를 반영하는 코드를 읽었습니다.",
+          "limitations": [
+            "확률에 따라 무작위로 뽑을 때는 다른 규칙을 씁니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "공개 테스트는 모의 모델로 출력을 대조하며, 비교 옵션은 실제 입력에서 두 방식의 토큰 일치 여부와 생성 속도를 표시합니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/README.md",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Apple Silicon용 DSpine 사용 설명서 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "test_greedy_equals_plain의 입력과 --baseline의 온도 조건, 시간 측정 및 출력 비교 코드를 확인했습니다.",
+          "limitations": [
+            "실제 가중치로 한국어 응답이나 속도를 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/generate.py",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/generate.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "후보 검증과 출력 결정 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "test_greedy_equals_plain의 입력과 --baseline의 온도 조건, 시간 측정 및 출력 비교 코드를 확인했습니다.",
+          "limitations": [
+            "실제 가중치로 한국어 응답이나 속도를 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/tests/mlx/test_qwen4_generate.py",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/tests/mlx/test_qwen4_generate.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "출력 비교 테스트 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "test_greedy_equals_plain의 입력과 --baseline의 온도 조건, 시간 측정 및 출력 비교 코드를 확인했습니다.",
+          "limitations": [
+            "실제 가중치로 한국어 응답이나 속도를 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/cli.py",
+          "source_url": "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/cli.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "명령줄 도구의 비교 옵션 · bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "accessed_at": "2026-12-26",
+          "direct_or_derived": "direct",
+          "method": "test_greedy_equals_plain의 입력과 --baseline의 온도 조건, 시간 측정 및 출력 비교 코드를 확인했습니다.",
+          "limitations": [
+            "실제 가중치로 한국어 응답이나 속도를 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "텐센트가 관리하는 프로젝트와 모델 자료입니다."
+          ]
+        }
+      ]
+    }
+  ],
+  "discovery_review": {
+    "signals": [
+      {
+        "route": "미국 연구소의 모델과 API",
+        "source_urls": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://platform.claude.com/docs/en/release-notes/overview",
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://deepmind.google/blog/"
+        ],
+        "finding": "OpenAI의 21일 접근 제한 모델과 Claude의 22일 비용 보고 변경을 확인했습니다. Gemini Helium과 Claude 5.6은 이미 보도했습니다."
+      },
+      {
+        "route": "중국·유럽 모델과 공개 가중치",
+        "source_urls": [
+          "https://qwenlm.github.io/blog/",
+          "https://huggingface.co/Qwen/models",
+          "https://github.com/deepseek-ai",
+          "https://huggingface.co/deepseek-ai/models",
+          "https://docs.mistral.ai/resources/changelogs",
+          "https://huggingface.co/mistralai/models"
+        ],
+        "finding": "Qwen4와 DeepSeek 1214 원 모델을 텐센트의 보조 모델과 구분했습니다. DeepSeek Harness와 3FS 저장소 갱신은 신규 모델 발표로 세지 않았습니다. Mistral은 21일 Voxtral 프리뷰를 공지했습니다."
+      },
+      {
+        "route": "등록 밖 모델과 국내 연구팀",
+        "source_urls": [
+          "https://huggingface.co/tencent/models",
+          "https://huggingface.co/kakaocorp/models",
+          "https://huggingface.co/LGAI-EXAONE/models",
+          "https://huggingface.co/zai-org/models",
+          "https://huggingface.co/moonshotai/models",
+          "https://github.com/OpenBMB/MiniCPM-o"
+        ],
+        "finding": "각 조직의 모델 생성일과 공개 자료를 살폈습니다. 중국어 검색에서 찾은 Hy4.1과 Uni-Merge는 모델 카드로, MiniCPM-o는 저장소 공지로 확인했습니다. 생성일과 공개일은 구분했습니다."
+      },
+      {
+        "route": "개발·추론 도구",
+        "source_urls": [
+          "https://github.com/Tencent/DSpine",
+          "https://github.com/ggml-org/llama.cpp/commits",
+          "https://github.com/openai/codex/releases",
+          "https://github.com/huggingface/transformers/releases",
+          "https://github.com/vllm-project/vllm/releases"
+        ],
+        "finding": "25일 서버 코드와 26일 UTC에 합쳐진 맥용 구현을 구분했습니다. 서울 날짜 27일 같은 시간대에 새로 발표된 주요 기본 모델은 조사 범위에서 확인하지 못했습니다."
+      },
+      {
+        "route": "가속기와 기기별 구현",
+        "source_urls": [
+          "https://developer.nvidia.com/blog/",
+          "https://developer.nvidia.com/blog/?p=125864",
+          "https://www.amd.com/en/blogs.html",
+          "https://github.com/ggml-org/llama.cpp/pull/35464"
+        ],
+        "finding": "NVIDIA의 Groq 3 LPX 글은 1일 자료였습니다. AMD 목록에서는 새 칩의 실행 자료를 확보하지 못했습니다. 모바일 Adreno 변경과 애플 실리콘 구현을 비교했습니다."
+      },
+      {
+        "route": "연구자 공개 글과 평가·논문",
+        "source_urls": [
+          "https://sebastianraschka.com/blog/",
+          "https://github.com/karpathy",
+          "https://metr.org/blog/",
+          "https://arxiv.org/list/cs.LG/recent"
+        ],
+        "finding": "라슈카의 24일 로컬 모델 글과 카파시의 공개 저장소, METR의 Ergo 검토, 25일 논문 목록의 반복형 모델 캐시 연구를 살폈습니다. 이 자료를 DSpine2의 성능 근거로 쓰지 않았습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "Apple Silicon용 DSpine2의 Qwen4-35B-A3B 지원 · Tencent/DSpine bf22f17",
+        "announced_at": "2026-12-26T15:52:44Z",
+        "source_urls": [
+          "https://github.com/Tencent/DSpine/commit/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5",
+          "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/README.md",
+          "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8/raw/8b1d19b17fe6ca9231eee11a6302c3782d5c97b7/README.md",
+          "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/drafter.py",
+          "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/target.py",
+          "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/generate.py",
+          "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/tests/mlx/test_qwen4_generate.py",
+          "https://raw.githubusercontent.com/Tencent/DSpine/bf22f17d1d86766fe5c5d696a2ce0aa94d68d7d5/dspine_mlx/dspine_mlx/qwen4/cli.py"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 9
+        },
+        "selected": true,
+        "central_evidence_grade": "E2",
+        "reason": "서울 날짜 27일에 맥용 코드가 추가됐습니다. 한국어 코드 완성 도구 개발자가 같은 입력으로 출력과 속도를 비교할 수 있고 후보를 버리는 기준도 코드에서 확인됩니다."
+      },
+      {
+        "subject": "DSpine2의 SGLang 1.0.0 지원과 DeepSeek·Qwen4용 가중치",
+        "announced_at": "2026-12-25T15:11:25Z",
+        "source_urls": [
+          "https://github.com/Tencent/DSpine",
+          "https://huggingface.co/tencent/DeepSeek-V4.1-Flash-1214-DSpine2-b8",
+          "https://huggingface.co/tencent/Qwen4-35B-A3B-DSpine2-b8"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 9
+        },
+        "selected": false,
+        "central_evidence_grade": "E2",
+        "reason": "서버 구현과 보조 가중치도 중요하지만 뒤이어 맥에 추가된 출력 비교 기능에 초점을 맞췄습니다. 시각은 서버 코드 반영 기준입니다."
+      },
+      {
+        "subject": "Hy4.1-flash",
+        "announced_at": "2026-12-24T08:06:30Z",
+        "source_urls": [
+          "https://huggingface.co/tencent/Hy4.1-flash"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 8
+        },
+        "selected": false,
+        "central_evidence_grade": "E2",
+        "reason": "이미지와 글을 처리하는 모델로 희소 어텐션과 최근 구간 참조를 섞습니다. 한국어가 포함된 다국어 평가만으로 국내 과제의 개선 폭을 분리하기 어렵습니다. 시각은 모델 저장소 갱신 기준입니다."
+      },
+      {
+        "subject": "Uni-Merge Qwen3.5 0.8B DomainMix 16in1",
+        "announced_at": "2026-12-24T23:02:41Z",
+        "source_urls": [
+          "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-16in1"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "여러 분야의 모델을 합친 가중치 공개를 확인했지만 개별 과제에서 기존 모델의 능력이 유지되는 조건까지 검증하지 못했습니다. 저장소 갱신 시각입니다."
+      },
+      {
+        "subject": "MiniCPM-o 5.5 API",
+        "announced_at": "2026-12-23",
+        "source_urls": [
+          "https://github.com/OpenBMB/MiniCPM-o"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "동시 음성·영상 처리 공지는 확인했으나 이 버전에서 발화를 중단하고 재개하는 구현까지 확인하지 못했습니다."
+      },
+      {
+        "subject": "vLLM v0.36.0",
+        "announced_at": "2026-12-25T10:21:00Z",
+        "source_urls": [
+          "https://github.com/vllm-project/vllm/releases/tag/v0.36.0"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 0,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 2,
+          "total": 8
+        },
+        "selected": false,
+        "central_evidence_grade": "E2",
+        "reason": "카나나 지원과 확률 계산은 전날 기사에서 다뤘고 새 변경은 찾지 못했습니다."
+      },
+      {
+        "subject": "llama.cpp의 Adreno용 Qwen4 연산 변경",
+        "announced_at": "2026-12-25",
+        "source_urls": [
+          "https://github.com/ggml-org/llama.cpp/pull/35464"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E2",
+        "reason": "모바일 GPU에서 입력 처리와 행렬 연산을 바꾼 코드로 적용 기기와 연산 범위가 좁습니다."
+      },
+      {
+        "subject": "Codex 0.181.0-alpha.23",
+        "announced_at": "2026-12-26T11:25:00Z",
+        "source_urls": [
+          "https://github.com/openai/codex/releases"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 0,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 4
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "알파 태그에 개발 흐름이 어떻게 바뀌었는지 설명이 부족합니다."
+      },
+      {
+        "subject": "Voxtral 3.1 공개 프리뷰",
+        "announced_at": "2026-12-21",
+        "source_urls": [
+          "https://docs.mistral.ai/resources/changelogs"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "오디오 모델 프리뷰 공지를 확인했으나 한국어 음성 처리 조건을 검증할 자료가 부족합니다."
+      },
+      {
+        "subject": "Claude 비용 보고 시점 변경",
+        "announced_at": "2026-12-22",
+        "source_urls": [
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "월별 보고서 재조회에는 유용하지만 모델의 동작이나 실제 요금 변경은 아닙니다."
+      },
+      {
+        "subject": "GPT-6.2 Cyber 접근 공지",
+        "announced_at": "2026-12-21",
+        "source_urls": [
+          "https://developers.openai.com/api/docs/changelog"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 0,
+          "total": 5
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "승인 조직 대상 API 공지로 공개 구현을 대조하기 어렵습니다."
+      }
+    ]
+  },
+  "disclosure_notes": [
+    "공개 자료만 사용했습니다. 프로젝트의 자체 측정값을 독립 검증 결과로 인용하지 않았습니다."
+  ],
+  "release_gate": {
+    "policy_id": "ai-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true,
+    "required_checks": [
+      "ai-editorial-config",
+      "article-frontmatter-schema",
+      "selection-threshold",
+      "central-evidence-e2",
+      "korean-writing-baseline-v1",
+      "ai-technical-blog-v2",
+      "claim-source-ledger",
+      "publication-id-and-route-unique",
+      "artifact-hashes",
+      "site-tests-and-build"
+    ],
+    "min_central_evidence": "E2",
+    "min_primary_source_urls": 2,
+    "selection_threshold": 7,
+    "required_sections": [
+      "이해상충과 취재 조건",
+      "근거 원장",
+      "출처"
+    ],
+    "conditions": [
+      "서울 날짜당 정규판 최대 한 편이며 시사판 공개 검증이 선행합니다.",
+      "후보와 근거 및 고정 조건의 결정적 검증, 중복 검사, 해시 검사, 사이트 테스트와 프로덕션 빌드를 순차 발행기가 수행합니다.",
+      "통과한 경우에만 승격하고 fast-forward 커밋·푸시 및 GitHub Pages 성공을 확인합니다.",
+      "공개 URL의 HTTP 상태, 제목, 발행 ID를 확인해야 발행 성공입니다. 실패 시 다음 단계로 넘어가지 않으며 강제 푸시와 이력 재작성은 허용하지 않습니다."
+    ]
+  }
+}
