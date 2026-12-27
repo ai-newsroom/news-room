@@ -1,0 +1,637 @@
+{
+  "schema_version": 1,
+  "publication_id": "2026-12-28",
+  "date": "2026-12-28",
+  "edition": "ai",
+  "decision": "publish-candidate",
+  "subject": "inclusionAI Ling-3.3-flash의 압축 희소 어텐션과 SGLang 변경안 #61523",
+  "central_claim": "Ling-3.3-flash는 72개 층 중 9개 층에서 네 토큰씩 묶어 점수를 매기고, 고른 묶음 속 토큰을 개별적으로 참조합니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "reproducibility_notes": "참조 코드와 변경안을 읽고 선택 개수를 계산했습니다. GPU 실행 및 한국어 품질 평가 로그는 없습니다.",
+  "conflicts": [
+    "없음"
+  ],
+  "style_contract": "ai-technical-blog-v2",
+  "korean_writing_style_contract": "korean-writing-baseline-v1",
+  "selection": {
+    "importance": 2,
+    "novelty": 2,
+    "verifiability": 2,
+    "engineering_usefulness": 2,
+    "korean_relevance": 1,
+    "total": 9,
+    "threshold": 7,
+    "reason": "기존 입력 한도를 유지하면서 문맥을 고르는 방식이 달라졌습니다. 한국어 장문 서비스에서 근거 누락과 지연을 따로 시험할 이유를 두 구현으로 설명할 수 있습니다. 최초 공개 시각은 미확인이며 모델 카드 수정 시각은 2026-12-25T16:51:22Z입니다."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "Ling-3.3-flash는 72개 층 중 9개 층에서 네 토큰씩 묶어 점수를 매기고, 고른 묶음 속 토큰을 개별적으로 참조합니다.",
+      "central": true,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Ling-3.3-flash 모델 카드 · dc830a57e4d00d675978946b7a48f33115a6af6c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 층 구성과 설정을 BailingCSAIndexer 및 어텐션 코드와 대조했습니다.",
+          "limitations": [
+            "묶음 선택은 해당 9개 층에만 적용됩니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/config.json",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/config.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Ling-3.3-flash 설정 · dc830a57e4d00d675978946b7a48f33115a6af6c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 층 구성과 설정을 BailingCSAIndexer 및 어텐션 코드와 대조했습니다.",
+          "limitations": [
+            "묶음 선택은 해당 9개 층에만 적용됩니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/modeling_bailing_moe_v3_3.py",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/modeling_bailing_moe_v3_3.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Ling-3.3-flash 참조 코드 · dc830a57e4d00d675978946b7a48f33115a6af6c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 층 구성과 설정을 BailingCSAIndexer 및 어텐션 코드와 대조했습니다.",
+          "limitations": [
+            "묶음 선택은 해당 9개 층에만 적용됩니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/61523",
+          "source_url": "https://github.com/sgl-project/sglang/pull/61523",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "SGLang 변경안 #61523 · 0ba1f097cecca3af66e8764554bf53c53b0cca4c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 층 구성과 설정을 BailingCSAIndexer 및 어텐션 코드와 대조했습니다.",
+          "limitations": [
+            "묶음 선택은 해당 9개 층에만 적용됩니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "지원 코드 기여자가 작성한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "두 버전 모두 100만 토큰을 지원하며, 3.2의 Gated MLA 9개 층이 3.3에서 CSA로 바뀌었습니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/raw/67f7b57f0e4b83cd4b73c895a00ff46dab21280c/README.md",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/raw/67f7b57f0e4b83cd4b73c895a00ff46dab21280c/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Ling-3.2-flash 모델 카드 · 67f7b57f0e4b83cd4b73c895a00ff46dab21280c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "두 모델의 구성표와 이전 버전의 eager_attention_forward를 비교했습니다.",
+          "limitations": [
+            "최대 길이는 개발팀이 제시한 사양입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/raw/67f7b57f0e4b83cd4b73c895a00ff46dab21280c/modeling_bailing_moe_v3_vl.py",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.2-flash/raw/67f7b57f0e4b83cd4b73c895a00ff46dab21280c/modeling_bailing_moe_v3_vl.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Ling-3.2-flash 참조 코드 · 67f7b57f0e4b83cd4b73c895a00ff46dab21280c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "두 모델의 구성표와 이전 버전의 eager_attention_forward를 비교했습니다.",
+          "limitations": [
+            "최대 길이는 개발팀이 제시한 사양입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Ling-3.3-flash 모델 카드 · dc830a57e4d00d675978946b7a48f33115a6af6c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "두 모델의 구성표와 이전 버전의 eager_attention_forward를 비교했습니다.",
+          "limitations": [
+            "최대 길이는 개발팀이 제시한 사양입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/modeling_bailing_moe_v3_3.py",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/modeling_bailing_moe_v3_3.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Ling-3.3-flash 참조 코드 · dc830a57e4d00d675978946b7a48f33115a6af6c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "두 모델의 구성표와 이전 버전의 eager_attention_forward를 비교했습니다.",
+          "limitations": [
+            "최대 길이는 개발팀이 제시한 사양입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "한 위치에서 완성된 묶음을 최대 512개 고르며 끝에 남은 토큰은 따로 포함합니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/config.json",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/config.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Ling-3.3-flash 설정 · dc830a57e4d00d675978946b7a48f33115a6af6c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "derived",
+          "method": "index_topk 2048 ÷ index_compress_ratio 4 = 512묶음입니다. 4099 = 1024 × 4 + 3이므로 512 × 4 + 3 = 2051토큰입니다.",
+          "limitations": [
+            "가림 없이 연속된 입력의 마지막 위치를 가정한 계산입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/modeling_bailing_moe_v3_3.py",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/modeling_bailing_moe_v3_3.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Ling-3.3-flash 참조 코드 · dc830a57e4d00d675978946b7a48f33115a6af6c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "derived",
+          "method": "index_topk 2048 ÷ index_compress_ratio 4 = 512묶음입니다. 4099 = 1024 × 4 + 3이므로 512 × 4 + 3 = 2051토큰입니다.",
+          "limitations": [
+            "가림 없이 연속된 입력의 마지막 위치를 가정한 계산입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/61523",
+          "source_url": "https://github.com/sgl-project/sglang/pull/61523",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "SGLang 변경안 #61523 · 0ba1f097cecca3af66e8764554bf53c53b0cca4c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "derived",
+          "method": "index_topk 2048 ÷ index_compress_ratio 4 = 512묶음입니다. 4099 = 1024 × 4 + 3이므로 512 × 4 + 3 = 2051토큰입니다.",
+          "limitations": [
+            "가림 없이 연속된 입력의 마지막 위치를 가정한 계산입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "지원 코드 기여자가 작성한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "짧은 입력용 참조 코드는 전체 점수를 계산한 뒤 선택에서 빠진 위치의 가중치를 0으로 만듭니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/modeling_bailing_moe_v3_3.py",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/modeling_bailing_moe_v3_3.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Ling-3.3-flash 참조 코드 · dc830a57e4d00d675978946b7a48f33115a6af6c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "torch.matmul, masked_fill, softmax 순서를 확인했습니다.",
+          "limitations": [
+            "운영 환경의 속도와 메모리 사용량을 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/config.json",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/config.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "Ling-3.3-flash 설정 · dc830a57e4d00d675978946b7a48f33115a6af6c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "torch.matmul, masked_fill, softmax 순서를 확인했습니다.",
+          "limitations": [
+            "운영 환경의 속도와 메모리 사용량을 측정하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "claim": "SGLang 변경안에는 선택된 위치 번호로 저장된 토큰 정보를 읽는 경로가 있습니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://github.com/sgl-project/sglang/pull/61523",
+          "source_url": "https://github.com/sgl-project/sglang/pull/61523",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "SGLang 변경안 #61523 · 0ba1f097cecca3af66e8764554bf53c53b0cca4c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "변경안 설명과 ling_sparse_mla에 topk_indices를 전달하는 코드를 확인했습니다.",
+          "limitations": [
+            "취재 시점에 병합되지 않은 변경안입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "지원 코드 기여자가 작성한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/JustinTong0323/sglang/0ba1f097cecca3af66e8764554bf53c53b0cca4c/python/sglang/srt/layers/attention/ling/csa_attention.py",
+          "source_url": "https://raw.githubusercontent.com/JustinTong0323/sglang/0ba1f097cecca3af66e8764554bf53c53b0cca4c/python/sglang/srt/layers/attention/ling/csa_attention.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "SGLang 변경안의 문맥 선택 처리 코드 · 0ba1f097cecca3af66e8764554bf53c53b0cca4c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "변경안 설명과 ling_sparse_mla에 topk_indices를 전달하는 코드를 확인했습니다.",
+          "limitations": [
+            "취재 시점에 병합되지 않은 변경안입니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "지원 코드 기여자가 작성한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C6",
+      "claim": "inclusionAI는 글과 이미지, 동영상을 입력받는 모델의 가중치를 공개하고 저장소에 MIT 라이선스를 표시했습니다.",
+      "central": false,
+      "evidence_grade": "E1",
+      "evidence_level": "E1",
+      "sources": [
+        {
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md",
+          "source_url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Ling-3.3-flash 모델 카드 · dc830a57e4d00d675978946b7a48f33115a6af6c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "모델 카드와 저장소의 가중치 목록 및 라이선스 태그를 확인했습니다.",
+          "limitations": [
+            "가중치 파일을 내려받거나 실행하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+          "source_url": "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "inclusionAI 가중치 파일 목록과 라이선스 표시 · dc830a57e4d00d675978946b7a48f33115a6af6c",
+          "accessed_at": "2026-12-27",
+          "direct_or_derived": "direct",
+          "method": "모델 카드와 저장소의 가중치 목록 및 라이선스 태그를 확인했습니다.",
+          "limitations": [
+            "가중치 파일을 내려받거나 실행하지 않았습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발팀의 자체 자료입니다."
+          ]
+        }
+      ]
+    }
+  ],
+  "discovery_review": {
+    "signals": [
+      {
+        "route": "미국 연구소의 API 변경",
+        "source_urls": [
+          "https://developers.openai.com/api/docs/changelog.md",
+          "https://platform.claude.com/docs/en/release-notes/overview",
+          "https://ai.google.dev/gemini-api/docs/changelog"
+        ],
+        "finding": "OpenAI의 21일 승인제 모델, Claude의 22일 기업 비용 보고 변경, Gemini의 18일 항목을 확인했습니다. 서울 28일 아침까지 이 목록에서 당일 새 모델을 찾지 못했습니다."
+      },
+      {
+        "route": "중국 모델과 코드 공개",
+        "source_urls": [
+          "https://qwenlm.github.io/blog/",
+          "https://huggingface.co/Qwen/models",
+          "https://huggingface.co/deepseek-ai/models",
+          "https://github.com/deepseek-ai",
+          "https://www.kimi.com/blog/",
+          "https://huggingface.co/moonshotai/models"
+        ],
+        "finding": "Qwen4와 DeepSeek V4.1 Flash 1214 이후 새 주력 가중치를 확인하지 못했습니다. DeepSeek의 27일 갱신은 Harness 내부 모듈이었습니다. Kimi의 발표와 가중치 목록을 구분했습니다."
+      },
+      {
+        "route": "중국어 발표 검색에서 찾은 inclusionAI와 서빙 구현",
+        "source_urls": [
+          "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash/commits/main",
+          "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md",
+          "https://huggingface.co/inclusionAI/Ling-3.2-flash/raw/67f7b57f0e4b83cd4b73c895a00ff46dab21280c/README.md",
+          "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.3-flash",
+          "https://api.github.com/repos/sgl-project/sglang/pulls/61523"
+        ],
+        "finding": "25일 모델 카드와 27일까지 논의가 이어진 SGLang 변경안을 대조했습니다. 커밋 시각과 최초 공개 시각은 구별했습니다."
+      },
+      {
+        "route": "유럽과 한국의 음성·멀티모달 모델",
+        "source_urls": [
+          "https://docs.mistral.ai/resources/release-notes",
+          "https://www.kakaocorp.com/page/detail/12224"
+        ],
+        "finding": "Voxtral 3.1 프리뷰와 이미 보도한 카나나 발표를 확인했습니다."
+      },
+      {
+        "route": "개발 도구와 추론 엔진",
+        "source_urls": [
+          "https://github.com/openai/codex/releases",
+          "https://github.com/vllm-project/vllm/releases",
+          "https://github.com/sgl-project/sglang/releases",
+          "https://github.com/huggingface/transformers/releases"
+        ],
+        "finding": "Codex 알파와 vLLM 정식판을 비교했습니다. SGLang의 Ling 지원은 별도 변경안입니다."
+      },
+      {
+        "route": "가속기와 GPU 소프트웨어",
+        "source_urls": [
+          "https://developer.nvidia.com/blog/",
+          "https://rocm.blogs.amd.com/"
+        ],
+        "finding": "NVIDIA와 AMD의 기술 글에서 같은 기간 새 가속기 출시와 실행 자료를 함께 확인하지 못했습니다."
+      },
+      {
+        "route": "연구자 공개 신호와 논문",
+        "source_urls": [
+          "https://karpathy.bearblog.dev/",
+          "https://api.github.com/repos/karpathy/autoresearch/commits",
+          "https://arxiv.org/list/cs.LG/recent"
+        ],
+        "finding": "Karpathy와 Shunyu Yao 관련 공개 발언을 검색하고 Karpathy의 글과 autoresearch 이력, 25일 기계학습 논문 목록을 살폈습니다. 새 발언에서 구현까지 연결할 후보는 찾지 못했습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "inclusionAI Ling-3.3-flash의 압축 희소 어텐션과 SGLang 변경안 #61523",
+        "announced_at": "2026-12-25",
+        "source_urls": [
+          "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/README.md",
+          "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/config.json",
+          "https://huggingface.co/inclusionAI/Ling-3.3-flash/raw/dc830a57e4d00d675978946b7a48f33115a6af6c/modeling_bailing_moe_v3_3.py",
+          "https://huggingface.co/inclusionAI/Ling-3.2-flash/raw/67f7b57f0e4b83cd4b73c895a00ff46dab21280c/README.md",
+          "https://huggingface.co/inclusionAI/Ling-3.2-flash/raw/67f7b57f0e4b83cd4b73c895a00ff46dab21280c/modeling_bailing_moe_v3_vl.py",
+          "https://github.com/sgl-project/sglang/pull/61523",
+          "https://raw.githubusercontent.com/JustinTong0323/sglang/0ba1f097cecca3af66e8764554bf53c53b0cca4c/python/sglang/srt/layers/attention/ling/csa_attention.py",
+          "https://huggingface.co/api/models/inclusionAI/Ling-3.3-flash"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 9
+        },
+        "selected": true,
+        "central_evidence_grade": "E2",
+        "reason": "기존 입력 한도를 유지하면서 문맥을 고르는 방식이 달라졌습니다. 한국어 장문 서비스에서 근거 누락과 지연을 따로 시험할 이유를 두 구현으로 설명할 수 있습니다. 최초 공개 시각은 미확인이며 모델 카드 수정 시각은 2026-12-25T16:51:22Z입니다."
+      },
+      {
+        "subject": "SGLang Ling-3.3-flash 지원 변경안",
+        "announced_at": "2026-12-25T12:15:13Z",
+        "source_urls": [
+          "https://github.com/sgl-project/sglang/pull/61523",
+          "https://raw.githubusercontent.com/JustinTong0323/sglang/0ba1f097cecca3af66e8764554bf53c53b0cca4c/python/sglang/srt/layers/attention/ling/csa_attention.py"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 8
+        },
+        "selected": false,
+        "central_evidence_grade": "E2",
+        "reason": "독립 릴리스로 다루기에는 병합 전이므로 모델의 참조 구현과 비교하는 데 사용했습니다."
+      },
+      {
+        "subject": "vLLM v0.36.0 Qwen4 MoE 지원",
+        "announced_at": "2026-12-25T10:21:27Z",
+        "source_urls": [
+          "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+          "https://api.github.com/repos/vllm-project/vllm/releases/tags/v0.36.0"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "여러 가속기에서 Qwen4를 쓰는 팀에 유용하지만 26일 보도한 같은 판의 지원 범위이며 기기별 실행 조건은 대조하지 못했습니다."
+      },
+      {
+        "subject": "Codex 0.181.0-alpha.32",
+        "announced_at": "2026-12-27T20:21:22Z",
+        "source_urls": [
+          "https://api.github.com/repos/openai/codex/releases/tags/rust-v0.181.0-alpha.32"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 0,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 4
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "서울 28일 알파 공지에는 버전 외에 새 기능 설명이 없습니다."
+      },
+      {
+        "subject": "Kimi K3.2 Flash",
+        "announced_at": "2026-12-22",
+        "source_urls": [
+          "https://www.kimi.com/blog/",
+          "https://huggingface.co/moonshotai/models"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "연구 블로그에는 발표가 있지만 공식 모델 목록에서 해당 가중치와 설정을 확인하지 못했습니다."
+      },
+      {
+        "subject": "Voxtral 3.1 공개 프리뷰",
+        "announced_at": "2026-12-21",
+        "source_urls": [
+          "https://docs.mistral.ai/resources/release-notes"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "음성 API 발표 이후 한국어 처리 조건이나 실행 자료의 추가 공개를 확인하지 못했습니다."
+      },
+      {
+        "subject": "Claude Enterprise 비용 보고 변경",
+        "announced_at": "2026-12-22",
+        "source_urls": [
+          "https://platform.claude.com/docs/en/release-notes/overview"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "집계 코드의 null 처리에 유용하지만 기업 보고서로 영향 범위가 좁습니다."
+      },
+      {
+        "subject": "GPT-6.2 Cyber 승인 조직 대상 API",
+        "announced_at": "2026-12-21",
+        "source_urls": [
+          "https://developers.openai.com/api/docs/changelog.md"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 0,
+          "total": 5
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "승인 대상에 한정된 공지로 공개 자료에서 구현을 검증하기 어렵습니다."
+      }
+    ]
+  },
+  "disclosure_notes": [
+    "공개 자료만 사용했습니다. 개발팀의 자체 평가 점수는 인용하지 않았습니다."
+  ],
+  "release_gate": {
+    "policy_id": "ai-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true,
+    "required_checks": [
+      "ai-editorial-config",
+      "article-frontmatter-schema",
+      "selection-threshold",
+      "central-evidence-e2",
+      "korean-writing-baseline-v1",
+      "ai-technical-blog-v2",
+      "claim-source-ledger",
+      "publication-id-and-route-unique",
+      "artifact-hashes",
+      "site-tests-and-build"
+    ],
+    "min_central_evidence": "E2",
+    "min_primary_source_urls": 2,
+    "selection_threshold": 7,
+    "required_sections": [
+      "이해상충과 취재 조건",
+      "근거 원장",
+      "출처"
+    ],
+    "conditions": [
+      "서울 날짜당 정규판 최대 한 편이며 시사판 공개 검증이 선행합니다.",
+      "후보와 근거 및 고정 조건의 결정적 검증, 중복 검사, 해시 검사, 사이트 테스트와 프로덕션 빌드를 순차 발행기가 수행합니다.",
+      "통과한 경우에만 승격하고 fast-forward 커밋·푸시 및 GitHub Pages 성공을 확인합니다.",
+      "공개 URL의 HTTP 상태, 제목, 발행 ID를 확인해야 발행 성공입니다. 실패 시 다음 단계로 넘어가지 않으며 강제 푸시와 이력 재작성은 허용하지 않습니다."
+    ]
+  }
+}
