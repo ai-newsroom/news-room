@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "edition": "eda",
+  "publication_id": "2026-12-28",
+  "decision": "publish-candidate",
+  "release_status": "approved-for-publication",
+  "article_path": "content/eda/2026-12-28/article.md",
+  "evidence_path": "decisions/eda/2026-12-28/evidence.json",
+  "artifact_hashes": {
+    "article_sha256": "ad95e12a28c82f719276546af6843a17db48de977fdcc6327310979163ddd86f",
+    "evidence_sha256": "f5046272022084038be03564f49357dbc7b1c4b9d9e347840f3190c96bd55dba"
+  },
+  "routes": [
+    "/eda/",
+    "/eda/2026-12-28/"
+  ],
+  "authorization": {
+    "mode": "automatic",
+    "policy_id": "eda-auto-publish-v1",
+    "authorized_at": "2026-12-28T07:18:41+09:00",
+    "executor": "news-room-sequential-publisher",
+    "checks": [
+      "eda-editorial-config",
+      "article-frontmatter-schema",
+      "selection-threshold",
+      "central-evidence-e2",
+      "korean-writing-baseline-v1",
+      "eda-technical-blog-v1",
+      "claim-source-ledger",
+      "publication-id-and-route-unique",
+      "artifact-hashes",
+      "site-tests-and-build"
+    ]
+  }
+}

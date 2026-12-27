@@ -1,0 +1,390 @@
+{
+  "edition": "eda",
+  "decision": "publish-candidate",
+  "title": "OpenROAD, 셀 전력을 직접 지정할 때 전원망 전류를 중복 계산하던 오류 수정",
+  "date": "2026-12-28",
+  "subject": "OpenROAD PDNSim set_pdnsim_inst_power 수정 #12984, 커밋 21157bb72fa1898f85c352c127d3c855df0a01cc",
+  "summary": "OpenROAD가 전원망을 해석할 때 설계자가 지정한 전력으로 셀의 기존 추정치를 대체하도록 고쳤습니다. 총전력이 맞아도 전류가 과대 계산될 수 있어, 이 명령을 쓴 설계는 전압 강하를 다시 확인할 필요가 있습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R2",
+  "conflicts": [
+    "편집국의 관련 이해상충 없음",
+    "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+  ],
+  "schema_version": 1,
+  "publication_id": "2026-12-28",
+  "central_claim": "OpenROAD는 셀의 전력을 직접 지정하면 기존 추정치를 그 값으로 바꾼 뒤 전류를 계산하도록 고쳐, 전원망 해석에 두 값이 함께 반영되던 오류를 없앴습니다.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "OpenROAD는 셀의 전력을 직접 지정하면 기존 추정치를 그 값으로 바꾼 뒤 전류를 계산하도록 고쳐, 전원망 해석에 두 값이 함께 반영되던 오류를 없앴습니다.",
+      "central": true,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://api.github.com/repos/The-OpenROAD-Project/OpenROAD/pulls/12984",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/README.md",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/aad5f907386493326dedd085760a0046e173ba5d/openroad/psm/src/ir_solver.cpp",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/src/ir_solver.cpp",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/inst_power_override.tcl",
+          "source_grade": "P2"
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "개발자는 BUF_X16 한 개에 1.1 V를 공급하고 0 W와 1.1 mW를 지정했을 때 전류가 각각 57.15 µA에서 0 A로, 1.057 mA에서 1.000 mA로 바뀌었다고 보고했습니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://api.github.com/repos/The-OpenROAD-Project/OpenROAD/pulls/12984",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/inst_power_override.def",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/inst_power_override.tcl",
+          "source_grade": "P2"
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "gcd의 min 조건에서 총전력은 156 µW로 같았고 최대 전압 강하는 152 mV에서 151 mV로 바뀌었습니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/corners_assign_power.tcl",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/aad5f907386493326dedd085760a0046e173ba5d/openroad/psm/test/corners_assign_power.ok",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/corners_assign_power.ok",
+          "source_grade": "P2"
+        }
+      ]
+    }
+  ],
+  "source_urls": [
+    "https://api.github.com/repos/The-OpenROAD-Project/OpenROAD/pulls/12984",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/README.md",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/aad5f907386493326dedd085760a0046e173ba5d/openroad/psm/src/ir_solver.cpp",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/src/ir_solver.cpp",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/inst_power_override.def",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/inst_power_override.tcl",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/corners_assign_power.tcl",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/aad5f907386493326dedd085760a0046e173ba5d/openroad/psm/test/corners_assign_power.ok",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/corners_assign_power.ok"
+  ],
+  "claim_source_ledger": [
+    {
+      "claim_id": "C1",
+      "claim": "OpenROAD는 셀의 전력을 직접 지정하면 기존 추정치를 그 값으로 바꾼 뒤 전류를 계산하도록 고쳐, 전원망 해석에 두 값이 함께 반영되던 오류를 없앴습니다.",
+      "source_url": "https://api.github.com/repos/The-OpenROAD-Project/OpenROAD/pulls/12984",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "PR #12984 merged 2026-12-27 UTC",
+      "accessed_at": "2026-12-27",
+      "direct_or_derived": "direct",
+      "method": "병합 시각과 명령 설명을 확인하고 getInstancePower와 buildNodeCurrentMap의 전력 대입 및 전류 누적 순서를 대조했습니다.",
+      "limitations": [
+        "기존에 전력을 추정한 셀에 별도 값을 지정한 경우입니다. 정식 배포 여부는 확인하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "OpenROAD는 셀의 전력을 직접 지정하면 기존 추정치를 그 값으로 바꾼 뒤 전류를 계산하도록 고쳐, 전원망 해석에 두 값이 함께 반영되던 오류를 없앴습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/README.md",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "21157bb72fa1898f85c352c127d3c855df0a01cc",
+      "accessed_at": "2026-12-27",
+      "direct_or_derived": "direct",
+      "method": "병합 시각과 명령 설명을 확인하고 getInstancePower와 buildNodeCurrentMap의 전력 대입 및 전류 누적 순서를 대조했습니다.",
+      "limitations": [
+        "기존에 전력을 추정한 셀에 별도 값을 지정한 경우입니다. 정식 배포 여부는 확인하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "OpenROAD는 셀의 전력을 직접 지정하면 기존 추정치를 그 값으로 바꾼 뒤 전류를 계산하도록 고쳐, 전원망 해석에 두 값이 함께 반영되던 오류를 없앴습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/aad5f907386493326dedd085760a0046e173ba5d/openroad/psm/src/ir_solver.cpp",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "aad5f907386493326dedd085760a0046e173ba5d",
+      "accessed_at": "2026-12-27",
+      "direct_or_derived": "direct",
+      "method": "병합 시각과 명령 설명을 확인하고 getInstancePower와 buildNodeCurrentMap의 전력 대입 및 전류 누적 순서를 대조했습니다.",
+      "limitations": [
+        "기존에 전력을 추정한 셀에 별도 값을 지정한 경우입니다. 정식 배포 여부는 확인하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "OpenROAD는 셀의 전력을 직접 지정하면 기존 추정치를 그 값으로 바꾼 뒤 전류를 계산하도록 고쳐, 전원망 해석에 두 값이 함께 반영되던 오류를 없앴습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/src/ir_solver.cpp",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "21157bb72fa1898f85c352c127d3c855df0a01cc",
+      "accessed_at": "2026-12-27",
+      "direct_or_derived": "direct",
+      "method": "병합 시각과 명령 설명을 확인하고 getInstancePower와 buildNodeCurrentMap의 전력 대입 및 전류 누적 순서를 대조했습니다.",
+      "limitations": [
+        "기존에 전력을 추정한 셀에 별도 값을 지정한 경우입니다. 정식 배포 여부는 확인하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "OpenROAD는 셀의 전력을 직접 지정하면 기존 추정치를 그 값으로 바꾼 뒤 전류를 계산하도록 고쳐, 전원망 해석에 두 값이 함께 반영되던 오류를 없앴습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/inst_power_override.tcl",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "21157bb72fa1898f85c352c127d3c855df0a01cc",
+      "accessed_at": "2026-12-27",
+      "direct_or_derived": "direct",
+      "method": "병합 시각과 명령 설명을 확인하고 getInstancePower와 buildNodeCurrentMap의 전력 대입 및 전류 누적 순서를 대조했습니다.",
+      "limitations": [
+        "기존에 전력을 추정한 셀에 별도 값을 지정한 경우입니다. 정식 배포 여부는 확인하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "개발자는 BUF_X16 한 개에 1.1 V를 공급하고 0 W와 1.1 mW를 지정했을 때 전류가 각각 57.15 µA에서 0 A로, 1.057 mA에서 1.000 mA로 바뀌었다고 보고했습니다.",
+      "source_url": "https://api.github.com/repos/The-OpenROAD-Project/OpenROAD/pulls/12984",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "PR #12984 merged 2026-12-27 UTC",
+      "accessed_at": "2026-12-27",
+      "direct_or_derived": "derived",
+      "method": "개발자 표의 A를 µA와 mA로 환산하고 배치 파일과 전류원 합산 시험을 대조했습니다. 1.1 mW / 1.1 V = 1 mA입니다.",
+      "limitations": [
+        "Nangate45_typ 단일 버퍼 시험입니다. 수정 전 수치는 개발자 보고입니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "개발자는 BUF_X16 한 개에 1.1 V를 공급하고 0 W와 1.1 mW를 지정했을 때 전류가 각각 57.15 µA에서 0 A로, 1.057 mA에서 1.000 mA로 바뀌었다고 보고했습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/inst_power_override.def",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "21157bb72fa1898f85c352c127d3c855df0a01cc",
+      "accessed_at": "2026-12-27",
+      "direct_or_derived": "derived",
+      "method": "개발자 표의 A를 µA와 mA로 환산하고 배치 파일과 전류원 합산 시험을 대조했습니다. 1.1 mW / 1.1 V = 1 mA입니다.",
+      "limitations": [
+        "Nangate45_typ 단일 버퍼 시험입니다. 수정 전 수치는 개발자 보고입니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "개발자는 BUF_X16 한 개에 1.1 V를 공급하고 0 W와 1.1 mW를 지정했을 때 전류가 각각 57.15 µA에서 0 A로, 1.057 mA에서 1.000 mA로 바뀌었다고 보고했습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/inst_power_override.tcl",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "21157bb72fa1898f85c352c127d3c855df0a01cc",
+      "accessed_at": "2026-12-27",
+      "direct_or_derived": "derived",
+      "method": "개발자 표의 A를 µA와 mA로 환산하고 배치 파일과 전류원 합산 시험을 대조했습니다. 1.1 mW / 1.1 V = 1 mA입니다.",
+      "limitations": [
+        "Nangate45_typ 단일 버퍼 시험입니다. 수정 전 수치는 개발자 보고입니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "gcd의 min 조건에서 총전력은 156 µW로 같았고 최대 전압 강하는 152 mV에서 151 mV로 바뀌었습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/corners_assign_power.tcl",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "21157bb72fa1898f85c352c127d3c855df0a01cc",
+      "accessed_at": "2026-12-27",
+      "direct_or_derived": "derived",
+      "method": "min의 _440_과 _829_에 각각 1e-5 W를 지정한 설정과 기준 출력을 대조했습니다. W에 10⁶을, V에 10³을 곱했습니다.",
+      "limitations": [
+        "Nangate45_fast, VDD 1.1 V 기준 출력이며 실측이 아닙니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "gcd의 min 조건에서 총전력은 156 µW로 같았고 최대 전압 강하는 152 mV에서 151 mV로 바뀌었습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/aad5f907386493326dedd085760a0046e173ba5d/openroad/psm/test/corners_assign_power.ok",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "aad5f907386493326dedd085760a0046e173ba5d",
+      "accessed_at": "2026-12-27",
+      "direct_or_derived": "derived",
+      "method": "min의 _440_과 _829_에 각각 1e-5 W를 지정한 설정과 기준 출력을 대조했습니다. W에 10⁶을, V에 10³을 곱했습니다.",
+      "limitations": [
+        "Nangate45_fast, VDD 1.1 V 기준 출력이며 실측이 아닙니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "gcd의 min 조건에서 총전력은 156 µW로 같았고 최대 전압 강하는 152 mV에서 151 mV로 바뀌었습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/21157bb72fa1898f85c352c127d3c855df0a01cc/openroad/psm/test/corners_assign_power.ok",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "21157bb72fa1898f85c352c127d3c855df0a01cc",
+      "accessed_at": "2026-12-27",
+      "direct_or_derived": "derived",
+      "method": "min의 _440_과 _829_에 각각 1e-5 W를 지정한 설정과 기준 출력을 대조했습니다. W에 10⁶을, V에 10³을 곱했습니다.",
+      "limitations": [
+        "Nangate45_fast, VDD 1.1 V 기준 출력이며 실측이 아닙니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 기여자가 수정 코드와 시험 결과를 함께 제공함"
+      ]
+    }
+  ],
+  "selection_score": {
+    "design_flow_impact": 2,
+    "novelty": 2,
+    "condition_disclosure": 2,
+    "reproducibility": 2,
+    "practical_decision_usefulness": 2,
+    "total": 10,
+    "rationale": "12월 27일 병합된 수정으로 총전력만 보면 놓치는 오류를 찾을 수 있습니다. 변경 전후 코드, 단일 셀 시험과 기존 설계의 기준 출력까지 대조했습니다."
+  },
+  "selection": {
+    "total": 10,
+    "threshold": 7
+  },
+  "reproducibility_notes": "R2. 공개 OpenROAD 소스와 Bazel 시험 //openroad/psm/... 안의 inst_power_override 및 corners_assign_power가 대상입니다. 개발자가 실행을 보고했고 편집국은 정적으로 대조했습니다.",
+  "release_gate": {
+    "policy_id": "eda-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true
+  },
+  "discovery_review": {
+    "selected": {
+      "subject": "OpenROAD PDNSim set_pdnsim_inst_power 수정 #12984, 커밋 21157bb72fa1898f85c352c127d3c855df0a01cc",
+      "reason": "12월 27일 병합된 수정으로 총전력만 보면 놓치는 오류를 찾을 수 있습니다. 변경 전후 코드, 단일 셀 시험과 기존 설계의 기준 출력까지 대조했습니다."
+    },
+    "signals": [
+      "Cadence ChipStack과 Synopsys 설계 블로그는 검색·접근 단계에서 비교 가능한 실행 자료를 확보하지 못했습니다. Siemens EDA 블로그와 Ansys HFSS 자료, Dassault Systèmes CST 제품 소개에서도 새 해석 조건과 시험 쌍을 확보하지 못했습니다.",
+      "Zuken CR-8000 2026과 Keysight ADS 2027 공식 발표는 웹 원문으로 확인했습니다.",
+      "DesignCon 224G 세션과 DAC 프로그램, DVCon SIGMA, IEEE Xplore FlowFixer-EDA, ACM DAC 논문집과 arXiv cs.AR 최근 목록을 탐색했습니다. 세션과 검색 요약은 근거에서 제외했습니다.",
+      "Accellera PSS 3.1, ISPD26 버퍼 삽입 벤치마크, OpenROAD-flow-scripts, GHDL, cocotb, Verilator, Yosys 변경 이력을 탐색했습니다. PSS와 Yosys prep -formal은 최근 후보와 겹칩니다.",
+      "공개 EDA 기사 제목·주제와 12월 후보를 대조했습니다. 기존 OpenROAD-MCP와 배치 튜닝 기사는 전원망 전류 계산을 다루지 않았습니다."
+    ],
+    "alternatives": [
+      {
+        "subject": "Verilator 가상 인터페이스 읽기 시점 수정",
+        "source_urls": [
+          "https://api.github.com/repos/verilator/verilator/commits/bab62a5464dedf4f6fd273e1f7578589963ebc7b"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 2,
+          "condition_disclosure": 2,
+          "reproducibility": 1,
+          "practical_decision_usefulness": 2,
+          "total": 9,
+          "rationale": "커밋의 구현과 시험을 확인했으나 단일 스레드에 한정되고 다중 스레드 문제는 남았습니다. 별도 기준 출력도 있는 OpenROAD를 우선했습니다."
+        },
+        "evidence_ceiling": "E2",
+        "decision": "rejected",
+        "reason": "커밋의 구현과 시험을 확인했으나 단일 스레드에 한정되고 다중 스레드 문제는 남았습니다. 별도 기준 출력도 있는 OpenROAD를 우선했습니다."
+      },
+      {
+        "subject": "CR-8000 2026 배치 재사용",
+        "source_urls": [
+          "https://www.zuken.com/us/resource/cr-8000-2026-streamlines-pcb-development-with-new-automation-and-reuse-capabilities/"
+        ],
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 5,
+          "rationale": "배치 검색 기능 발표와 대조할 설계 입력과 후보 선정 결과를 확보하지 못했습니다."
+        },
+        "evidence_ceiling": "E1",
+        "decision": "rejected",
+        "reason": "배치 검색 기능 발표와 대조할 설계 입력과 후보 선정 결과를 확보하지 못했습니다."
+      },
+      {
+        "subject": "ADS 2027 Allegro ADFI 지원 조건",
+        "source_urls": [
+          "https://www.keysight.com/be/en/lib/resources/software-releases/ads-2027-product-release.html"
+        ],
+        "selection_score": {
+          "design_flow_impact": 1,
+          "novelty": 1,
+          "condition_disclosure": 2,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 2,
+          "total": 6,
+          "rationale": "필요한 Allegro 버전과 핫픽스는 명시됐지만 실제 연동 시험을 대조할 두 번째 자료가 없습니다."
+        },
+        "evidence_ceiling": "E1",
+        "decision": "rejected",
+        "reason": "필요한 Allegro 버전과 핫픽스는 명시됐지만 실제 연동 시험을 대조할 두 번째 자료가 없습니다."
+      }
+    ]
+  }
+}
