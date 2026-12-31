@@ -1,0 +1,383 @@
+{
+  "edition": "eda",
+  "decision": "publish-candidate",
+  "title": "Yosys 0.72, 형식 검증용 회로를 만들 때 연결이 빠진 신호를 경고하고 임의의 값을 허용한다",
+  "date": "2027-01-01",
+  "subject": "Yosys 0.72 prep -formal 옵션과 read_slang 신호 속성 회귀 시험",
+  "summary": "Yosys에서 prep -formal을 켜면 검증용 속성을 먼저 처리합니다. 그래도 값을 보내는 회로가 없는 신호에는 경고를 내고, 검증 단계마다 값이 달라질 수 있게 합니다. 검증팀은 규칙을 어긴 사례가 나오면 경고 기록을 보고 연결이 빠진 곳부터 살펴볼 수 있습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R2",
+  "conflicts": [
+    "편집국의 관련 이해상충 없음",
+    "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+  ],
+  "schema_version": 1,
+  "publication_id": "2027-01-01",
+  "central_claim": "Yosys 0.72의 prep -formal은 형식 검증용 속성을 먼저 처리한 뒤에도 값을 보내는 회로가 없는 신호에 경고를 내고, 검증 단계마다 값이 달라질 수 있는 $anyseq를 연결합니다.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "Yosys 0.72의 prep -formal은 형식 검증용 속성을 먼저 처리한 뒤에도 값을 보내는 회로가 없는 신호에 경고를 내고, 검증 단계마다 값이 달라질 수 있는 $anyseq를 연결합니다.",
+      "central": true,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://api.github.com/repos/YosysHQ/yosys/releases/tags/v0.72",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.71/techlibs/common/prep.cc",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/techlibs/common/prep.cc",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/passes/cmds/setundef.cc",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/YosysHQ/sby/b21f778333efc1e7c33fe22b56d43f87e4f759d4/docs/source/verilog.rst",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/tests/various/prep_formal_slang_attrs.ys",
+          "source_grade": "P2"
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "출력 다섯 개를 둔 시험은 경고 한 건과 $anyseq 두 개를 요구하며 각 출력의 연결도 검사합니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/techlibs/common/prep.cc",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/YosysHQ/sby/b21f778333efc1e7c33fe22b56d43f87e4f759d4/docs/source/verilog.rst",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/tests/various/prep_formal_slang_attrs.ys",
+          "source_grade": "P2"
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "자기 출력을 다시 입력으로 받는 논리 회로의 시험은 check -assert에서 오류를 요구합니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/techlibs/common/prep.cc",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/tests/various/prep_formal_logic_loop.ys",
+          "source_grade": "P2"
+        }
+      ]
+    }
+  ],
+  "source_urls": [
+    "https://api.github.com/repos/YosysHQ/yosys/releases/tags/v0.72",
+    "https://raw.githubusercontent.com/YosysHQ/yosys/v0.71/techlibs/common/prep.cc",
+    "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/techlibs/common/prep.cc",
+    "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/passes/cmds/setundef.cc",
+    "https://raw.githubusercontent.com/YosysHQ/sby/b21f778333efc1e7c33fe22b56d43f87e4f759d4/docs/source/verilog.rst",
+    "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/tests/various/prep_formal_slang_attrs.ys",
+    "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/tests/various/prep_formal_logic_loop.ys"
+  ],
+  "claim_source_ledger": [
+    {
+      "claim_id": "C1",
+      "claim": "Yosys 0.72의 prep -formal은 형식 검증용 속성을 먼저 처리한 뒤에도 값을 보내는 회로가 없는 신호에 경고를 내고, 검증 단계마다 값이 달라질 수 있는 $anyseq를 연결합니다.",
+      "source_url": "https://api.github.com/repos/YosysHQ/yosys/releases/tags/v0.72",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "Yosys v0.72",
+      "accessed_at": "2026-12-31",
+      "direct_or_derived": "direct",
+      "method": "0.71과 0.72의 prep을 비교하고 check 전후의 setundef 호출과 SBY의 값 정의를 시험의 연결 조건과 대조했습니다.",
+      "limitations": [
+        "옵션을 켠 경우이며 경고만으로 설계 의도를 판단할 수 없습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "Yosys 0.72의 prep -formal은 형식 검증용 속성을 먼저 처리한 뒤에도 값을 보내는 회로가 없는 신호에 경고를 내고, 검증 단계마다 값이 달라질 수 있는 $anyseq를 연결합니다.",
+      "source_url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.71/techlibs/common/prep.cc",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "Yosys v0.71",
+      "accessed_at": "2026-12-31",
+      "direct_or_derived": "direct",
+      "method": "0.71과 0.72의 prep을 비교하고 check 전후의 setundef 호출과 SBY의 값 정의를 시험의 연결 조건과 대조했습니다.",
+      "limitations": [
+        "옵션을 켠 경우이며 경고만으로 설계 의도를 판단할 수 없습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "Yosys 0.72의 prep -formal은 형식 검증용 속성을 먼저 처리한 뒤에도 값을 보내는 회로가 없는 신호에 경고를 내고, 검증 단계마다 값이 달라질 수 있는 $anyseq를 연결합니다.",
+      "source_url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/techlibs/common/prep.cc",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "Yosys v0.72",
+      "accessed_at": "2026-12-31",
+      "direct_or_derived": "direct",
+      "method": "0.71과 0.72의 prep을 비교하고 check 전후의 setundef 호출과 SBY의 값 정의를 시험의 연결 조건과 대조했습니다.",
+      "limitations": [
+        "옵션을 켠 경우이며 경고만으로 설계 의도를 판단할 수 없습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "Yosys 0.72의 prep -formal은 형식 검증용 속성을 먼저 처리한 뒤에도 값을 보내는 회로가 없는 신호에 경고를 내고, 검증 단계마다 값이 달라질 수 있는 $anyseq를 연결합니다.",
+      "source_url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/passes/cmds/setundef.cc",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "Yosys v0.72",
+      "accessed_at": "2026-12-31",
+      "direct_or_derived": "direct",
+      "method": "0.71과 0.72의 prep을 비교하고 check 전후의 setundef 호출과 SBY의 값 정의를 시험의 연결 조건과 대조했습니다.",
+      "limitations": [
+        "옵션을 켠 경우이며 경고만으로 설계 의도를 판단할 수 없습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "Yosys 0.72의 prep -formal은 형식 검증용 속성을 먼저 처리한 뒤에도 값을 보내는 회로가 없는 신호에 경고를 내고, 검증 단계마다 값이 달라질 수 있는 $anyseq를 연결합니다.",
+      "source_url": "https://raw.githubusercontent.com/YosysHQ/sby/b21f778333efc1e7c33fe22b56d43f87e4f759d4/docs/source/verilog.rst",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "SBY b21f778333efc1e7c33fe22b56d43f87e4f759d4",
+      "accessed_at": "2026-12-31",
+      "direct_or_derived": "direct",
+      "method": "0.71과 0.72의 prep을 비교하고 check 전후의 setundef 호출과 SBY의 값 정의를 시험의 연결 조건과 대조했습니다.",
+      "limitations": [
+        "옵션을 켠 경우이며 경고만으로 설계 의도를 판단할 수 없습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "Yosys 0.72의 prep -formal은 형식 검증용 속성을 먼저 처리한 뒤에도 값을 보내는 회로가 없는 신호에 경고를 내고, 검증 단계마다 값이 달라질 수 있는 $anyseq를 연결합니다.",
+      "source_url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/tests/various/prep_formal_slang_attrs.ys",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "Yosys v0.72",
+      "accessed_at": "2026-12-31",
+      "direct_or_derived": "direct",
+      "method": "0.71과 0.72의 prep을 비교하고 check 전후의 setundef 호출과 SBY의 값 정의를 시험의 연결 조건과 대조했습니다.",
+      "limitations": [
+        "옵션을 켠 경우이며 경고만으로 설계 의도를 판단할 수 없습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "출력 다섯 개를 둔 시험은 경고 한 건과 $anyseq 두 개를 요구하며 각 출력의 연결도 검사합니다.",
+      "source_url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/techlibs/common/prep.cc",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "Yosys v0.72",
+      "accessed_at": "2026-12-31",
+      "direct_or_derived": "direct",
+      "method": "read_slang 입력과 logger 및 select의 기대값을 읽었습니다.",
+      "limitations": [
+        "시험 코드에 적힌 기대값이며 실행 결과가 아닙니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "출력 다섯 개를 둔 시험은 경고 한 건과 $anyseq 두 개를 요구하며 각 출력의 연결도 검사합니다.",
+      "source_url": "https://raw.githubusercontent.com/YosysHQ/sby/b21f778333efc1e7c33fe22b56d43f87e4f759d4/docs/source/verilog.rst",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "SBY b21f778333efc1e7c33fe22b56d43f87e4f759d4",
+      "accessed_at": "2026-12-31",
+      "direct_or_derived": "direct",
+      "method": "read_slang 입력과 logger 및 select의 기대값을 읽었습니다.",
+      "limitations": [
+        "시험 코드에 적힌 기대값이며 실행 결과가 아닙니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "출력 다섯 개를 둔 시험은 경고 한 건과 $anyseq 두 개를 요구하며 각 출력의 연결도 검사합니다.",
+      "source_url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/tests/various/prep_formal_slang_attrs.ys",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "Yosys v0.72",
+      "accessed_at": "2026-12-31",
+      "direct_or_derived": "direct",
+      "method": "read_slang 입력과 logger 및 select의 기대값을 읽었습니다.",
+      "limitations": [
+        "시험 코드에 적힌 기대값이며 실행 결과가 아닙니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "자기 출력을 다시 입력으로 받는 논리 회로의 시험은 check -assert에서 오류를 요구합니다.",
+      "source_url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/techlibs/common/prep.cc",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "Yosys v0.72",
+      "accessed_at": "2026-12-31",
+      "direct_or_derived": "direct",
+      "method": "되먹임 식과 오류 기대 문구를 대조했습니다.",
+      "limitations": [
+        "공개 예제의 순환 경로에 한정합니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "자기 출력을 다시 입력으로 받는 논리 회로의 시험은 check -assert에서 오류를 요구합니다.",
+      "source_url": "https://raw.githubusercontent.com/YosysHQ/yosys/v0.72/tests/various/prep_formal_logic_loop.ys",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "Yosys v0.72",
+      "accessed_at": "2026-12-31",
+      "direct_or_derived": "direct",
+      "method": "되먹임 식과 오류 기대 문구를 대조했습니다.",
+      "limitations": [
+        "공개 예제의 순환 경로에 한정합니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "Yosys 개발진이 기능 설명과 시험 코드를 함께 제공함"
+      ]
+    }
+  ],
+  "selection_score": {
+    "design_flow_impact": 2,
+    "novelty": 1,
+    "condition_disclosure": 2,
+    "reproducibility": 2,
+    "practical_decision_usefulness": 2,
+    "total": 9,
+    "rationale": "12월 15일 공개된 옵션으로 검증 모델을 만드는 순서가 달라졌습니다. 두 버전의 구현과 경고 및 연결을 검사하는 시험이 있어 기존 검증 스크립트의 변경 여부를 판단할 수 있습니다."
+  },
+  "selection": {
+    "total": 9,
+    "threshold": 7
+  },
+  "reproducibility_notes": "R2. Yosys v0.72에서 read_slang을 지원하는 빌드와 tests/various의 두 .ys 파일에 포함된 설계와 검사 명령을 사용할 수 있습니다. 편집국은 코드를 읽었으며 실행하거나 증명하지 않았습니다.",
+  "release_gate": {
+    "policy_id": "eda-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true
+  },
+  "discovery_review": {
+    "selected": {
+      "subject": "Yosys 0.72 prep -formal 옵션과 read_slang 신호 속성 회귀 시험",
+      "reason": "12월 15일 공개된 옵션으로 검증 모델을 만드는 순서가 달라졌습니다. 두 버전의 구현과 경고 및 연결을 검사하는 시험이 있어 기존 검증 스크립트의 변경 여부를 판단할 수 있습니다."
+    },
+    "signals": [
+      "content/eda의 기사 27건을 대조했습니다. Yosys 0.69의 합성 옵션과 SystemVerilog 입력 변경은 이번 형식 검증 모델 준비와 다릅니다.",
+      "Cadence Allegro X 26.1, Siemens Verification Horizons의 표준 해설, Zuken CR-8000 2026, Synopsys Cloud 10.x를 검색했습니다. Synopsys와 Zuken 원문 요청은 403이었고 이번 조사에서 버전별 시험 자료까지 연결하지 못했습니다.",
+      "Ansys Electronics Desktop과 HFSS, Dassault Systèmes CST, Keysight ADS의 공식 자료를 검색했으나 같은 입력과 해석 조건을 공개한 새 비교 자료를 확보하지 못했습니다.",
+      "DesignCon 448 Gbps 등화 세션, DAC 연구 주제, DVCon SIGMA, IEEE Xplore FlowFixer-EDA를 발견 신호로 검토했습니다. ACM DAC 목록은 403이었습니다. 검색 요약은 기사 근거에서 제외했습니다.",
+      "arXiv cs.AR의 12월 31일 목록에서 EvolveHLS와 SwizzleFFT 초록을 읽었습니다. NVIDIA VerilogEval 공개 평가 코드 설명과 Accellera PSS 승인 발표도 확인했습니다.",
+      "Yosys 0.72 릴리스와 공개 코드, SBY 문서, 회귀 시험을 연결했습니다. 같은 개발진의 자료를 독립 검증으로 세지 않았습니다."
+    ],
+    "alternatives": [
+      {
+        "subject": "EvolveHLS",
+        "source_url": "https://arxiv.org/abs/2612.48893",
+        "evidence_ceiling": "E1",
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 2,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 6,
+          "rationale": "설계군별 합성 알고리즘을 재사용하는 저자 보고를 확인했으나 PolyBench별 변경 코드와 실행 로그를 대조하지 못했습니다."
+        },
+        "decision": "rejected",
+        "reason": "설계군별 합성 알고리즘을 재사용하는 저자 보고를 확인했으나 PolyBench별 변경 코드와 실행 로그를 대조하지 못했습니다."
+      },
+      {
+        "subject": "Accellera PSS 3.1 승인",
+        "source_url": "https://www.accellera.org/news/press-releases/434-accellera-approves-portable-stimulus-standard-3-1-for-release",
+        "evidence_ceiling": "E1",
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 5,
+          "rationale": "기존 초안 기사 이후 11월 11일 승인 발표를 확인했습니다. 최종 조항별 구현 시험을 확보하지 못했습니다."
+        },
+        "decision": "rejected",
+        "reason": "기존 초안 기사 이후 11월 11일 승인 발표를 확인했습니다. 최종 조항별 구현 시험을 확보하지 못했습니다."
+      },
+      {
+        "subject": "VerilogEval V2",
+        "source_url": "https://github.com/NVlabs/verilog-eval",
+        "evidence_ceiling": "E1",
+        "selection_score": {
+          "design_flow_impact": 1,
+          "novelty": 0,
+          "condition_disclosure": 2,
+          "reproducibility": 2,
+          "practical_decision_usefulness": 1,
+          "total": 6,
+          "rationale": "공개 평가 절차는 구체적이지만 명세에서 회로를 생성하는 과제는 2024년 개정 사항입니다."
+        },
+        "decision": "rejected",
+        "reason": "공개 평가 절차는 구체적이지만 명세에서 회로를 생성하는 과제는 2024년 개정 사항입니다."
+      }
+    ]
+  }
+}
