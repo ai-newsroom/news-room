@@ -1,0 +1,421 @@
+{
+  "edition": "eda",
+  "decision": "publish-candidate",
+  "title": "OpenROAD, 셀을 놓을 수 있는 칸과 줄에 맞춰 칩 외곽을 계산한다",
+  "date": "2027-01-02",
+  "subject": "OpenROAD initialize_floorplan -utilization 외곽 계산 변경 #13035, 커밋 1104c8bb15020abb37680445269018746cc77614",
+  "summary": "OpenROAD가 칩 크기를 자동으로 정할 때 셀을 놓을 수 있는 공간에 격자 단위로 올림한 여백을 더합니다. 공개 시험 예시에서는 셀을 놓는 영역이 그대로인데도 칩의 가로는 길어지고 세로는 짧아졌습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R2",
+  "conflicts": [
+    "편집국의 관련 이해상충 없음",
+    "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+  ],
+  "schema_version": 1,
+  "publication_id": "2027-01-02",
+  "central_claim": "OpenROAD는 이용률로 칩 크기를 자동 계산할 때 배치 격자에 온전히 들어가는 칸과 줄을 세고 네 변의 여백을 격자 단위로 올려 칩 외곽을 정합니다.",
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "OpenROAD는 이용률로 칩 크기를 자동 계산할 때 배치 격자에 온전히 들어가는 칸과 줄을 세고 네 변의 여백을 격자 단위로 올려 칩 외곽을 정합니다.",
+      "central": true,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://api.github.com/repos/The-OpenROAD-Project/OpenROAD/pulls/13035",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/README.md",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/f368611c186332da386a303a971e62d935a661eb/openroad/ifp/src/InitFloorplan.cc",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/src/InitFloorplan.cc",
+          "source_grade": "P2"
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "공개 시험의 예상 출력에서 코어는 한 줄에 52칸씩 세 줄로 같고 칩 크기는 12.140 × 7.070µm에서 12.160 × 7.000µm로 바뀌었습니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://api.github.com/repos/The-OpenROAD-Project/OpenROAD/pulls/13035",
+          "source_grade": "P1"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.tcl",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/f368611c186332da386a303a971e62d935a661eb/openroad/ifp/test/init_floorplan2.ok",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.ok",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.defok",
+          "source_grade": "P2"
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "오른쪽 여백은 1.120µm에서 1.140µm로 늘고 위쪽은 1.470µm에서 1.400µm로 줄었으며 코어 이용률은 양쪽 모두 37.2%입니다.",
+      "central": false,
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.tcl",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/f368611c186332da386a303a971e62d935a661eb/openroad/ifp/test/init_floorplan2.ok",
+          "source_grade": "P2"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.ok",
+          "source_grade": "P2"
+        }
+      ]
+    }
+  ],
+  "source_urls": [
+    "https://api.github.com/repos/The-OpenROAD-Project/OpenROAD/pulls/13035",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/README.md",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/f368611c186332da386a303a971e62d935a661eb/openroad/ifp/src/InitFloorplan.cc",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/src/InitFloorplan.cc",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.tcl",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/f368611c186332da386a303a971e62d935a661eb/openroad/ifp/test/init_floorplan2.ok",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.ok",
+    "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.defok"
+  ],
+  "claim_source_ledger": [
+    {
+      "claim_id": "C1",
+      "claim": "OpenROAD는 이용률로 칩 크기를 자동 계산할 때 배치 격자에 온전히 들어가는 칸과 줄을 세고 네 변의 여백을 격자 단위로 올려 칩 외곽을 정합니다.",
+      "source_url": "https://api.github.com/repos/The-OpenROAD-Project/OpenROAD/pulls/13035",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "OpenROAD 1104c8bb15020abb37680445269018746cc77614",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "direct",
+      "method": "병합 시각과 두 버전의 makeDieUtilization, siteRowCount 및 설명서의 계산식을 대조했습니다.",
+      "limitations": [
+        "행 패턴이 없는 기본 배치 단위를 지정하고 칸과 줄이 모두 확보될 때 적용합니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "OpenROAD는 이용률로 칩 크기를 자동 계산할 때 배치 격자에 온전히 들어가는 칸과 줄을 세고 네 변의 여백을 격자 단위로 올려 칩 외곽을 정합니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/README.md",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "OpenROAD 1104c8bb15020abb37680445269018746cc77614",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "direct",
+      "method": "병합 시각과 두 버전의 makeDieUtilization, siteRowCount 및 설명서의 계산식을 대조했습니다.",
+      "limitations": [
+        "행 패턴이 없는 기본 배치 단위를 지정하고 칸과 줄이 모두 확보될 때 적용합니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "OpenROAD는 이용률로 칩 크기를 자동 계산할 때 배치 격자에 온전히 들어가는 칸과 줄을 세고 네 변의 여백을 격자 단위로 올려 칩 외곽을 정합니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/f368611c186332da386a303a971e62d935a661eb/openroad/ifp/src/InitFloorplan.cc",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "OpenROAD f368611c186332da386a303a971e62d935a661eb",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "direct",
+      "method": "병합 시각과 두 버전의 makeDieUtilization, siteRowCount 및 설명서의 계산식을 대조했습니다.",
+      "limitations": [
+        "행 패턴이 없는 기본 배치 단위를 지정하고 칸과 줄이 모두 확보될 때 적용합니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C1",
+      "claim": "OpenROAD는 이용률로 칩 크기를 자동 계산할 때 배치 격자에 온전히 들어가는 칸과 줄을 세고 네 변의 여백을 격자 단위로 올려 칩 외곽을 정합니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/src/InitFloorplan.cc",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "OpenROAD 1104c8bb15020abb37680445269018746cc77614",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "direct",
+      "method": "병합 시각과 두 버전의 makeDieUtilization, siteRowCount 및 설명서의 계산식을 대조했습니다.",
+      "limitations": [
+        "행 패턴이 없는 기본 배치 단위를 지정하고 칸과 줄이 모두 확보될 때 적용합니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "공개 시험의 예상 출력에서 코어는 한 줄에 52칸씩 세 줄로 같고 칩 크기는 12.140 × 7.070µm에서 12.160 × 7.000µm로 바뀌었습니다.",
+      "source_url": "https://api.github.com/repos/The-OpenROAD-Project/OpenROAD/pulls/13035",
+      "source_type": "P1",
+      "evidence_grade": "E2",
+      "version": "OpenROAD 1104c8bb15020abb37680445269018746cc77614",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "direct",
+      "method": "시험의 입력 옵션과 두 버전의 Die BBox, Core BBox, 행 수 및 DEF 좌표를 대조했습니다.",
+      "limitations": [
+        "개발진이 시험 통과를 보고했으며 편집국은 실행하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "공개 시험의 예상 출력에서 코어는 한 줄에 52칸씩 세 줄로 같고 칩 크기는 12.140 × 7.070µm에서 12.160 × 7.000µm로 바뀌었습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.tcl",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "OpenROAD 1104c8bb15020abb37680445269018746cc77614",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "direct",
+      "method": "시험의 입력 옵션과 두 버전의 Die BBox, Core BBox, 행 수 및 DEF 좌표를 대조했습니다.",
+      "limitations": [
+        "개발진이 시험 통과를 보고했으며 편집국은 실행하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "공개 시험의 예상 출력에서 코어는 한 줄에 52칸씩 세 줄로 같고 칩 크기는 12.140 × 7.070µm에서 12.160 × 7.000µm로 바뀌었습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/f368611c186332da386a303a971e62d935a661eb/openroad/ifp/test/init_floorplan2.ok",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "OpenROAD f368611c186332da386a303a971e62d935a661eb",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "direct",
+      "method": "시험의 입력 옵션과 두 버전의 Die BBox, Core BBox, 행 수 및 DEF 좌표를 대조했습니다.",
+      "limitations": [
+        "개발진이 시험 통과를 보고했으며 편집국은 실행하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "공개 시험의 예상 출력에서 코어는 한 줄에 52칸씩 세 줄로 같고 칩 크기는 12.140 × 7.070µm에서 12.160 × 7.000µm로 바뀌었습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.ok",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "OpenROAD 1104c8bb15020abb37680445269018746cc77614",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "direct",
+      "method": "시험의 입력 옵션과 두 버전의 Die BBox, Core BBox, 행 수 및 DEF 좌표를 대조했습니다.",
+      "limitations": [
+        "개발진이 시험 통과를 보고했으며 편집국은 실행하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "공개 시험의 예상 출력에서 코어는 한 줄에 52칸씩 세 줄로 같고 칩 크기는 12.140 × 7.070µm에서 12.160 × 7.000µm로 바뀌었습니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.defok",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "OpenROAD 1104c8bb15020abb37680445269018746cc77614",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "direct",
+      "method": "시험의 입력 옵션과 두 버전의 Die BBox, Core BBox, 행 수 및 DEF 좌표를 대조했습니다.",
+      "limitations": [
+        "개발진이 시험 통과를 보고했으며 편집국은 실행하지 않았습니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "오른쪽 여백은 1.120µm에서 1.140µm로 늘고 위쪽은 1.470µm에서 1.400µm로 줄었으며 코어 이용률은 양쪽 모두 37.2%입니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.tcl",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "OpenROAD 1104c8bb15020abb37680445269018746cc77614",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "derived",
+      "method": "단위는 µm입니다. 왼쪽과 아래는 코어 시작점에서 원점을 뺀 1.140과 1.400입니다. 오른쪽은 12.140 또는 12.160에서 11.020을, 위쪽은 7.070 또는 7.000에서 5.600을 뺐습니다. 출력의 0.372에 100을 곱했습니다. 부품 면적 15.428µm²를 코어 면적 41.496µm²로 나눈 값과 반올림 범위에서 일치합니다.",
+      "limitations": [
+        "init_floorplan2의 초기 배치 계획에 한정합니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "오른쪽 여백은 1.120µm에서 1.140µm로 늘고 위쪽은 1.470µm에서 1.400µm로 줄었으며 코어 이용률은 양쪽 모두 37.2%입니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/f368611c186332da386a303a971e62d935a661eb/openroad/ifp/test/init_floorplan2.ok",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "OpenROAD f368611c186332da386a303a971e62d935a661eb",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "derived",
+      "method": "단위는 µm입니다. 왼쪽과 아래는 코어 시작점에서 원점을 뺀 1.140과 1.400입니다. 오른쪽은 12.140 또는 12.160에서 11.020을, 위쪽은 7.070 또는 7.000에서 5.600을 뺐습니다. 출력의 0.372에 100을 곱했습니다. 부품 면적 15.428µm²를 코어 면적 41.496µm²로 나눈 값과 반올림 범위에서 일치합니다.",
+      "limitations": [
+        "init_floorplan2의 초기 배치 계획에 한정합니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "오른쪽 여백은 1.120µm에서 1.140µm로 늘고 위쪽은 1.470µm에서 1.400µm로 줄었으며 코어 이용률은 양쪽 모두 37.2%입니다.",
+      "source_url": "https://raw.githubusercontent.com/The-OpenROAD-Project/OpenROAD/1104c8bb15020abb37680445269018746cc77614/openroad/ifp/test/init_floorplan2.ok",
+      "source_type": "P2",
+      "evidence_grade": "E2",
+      "version": "OpenROAD 1104c8bb15020abb37680445269018746cc77614",
+      "accessed_at": "2027-01-01",
+      "direct_or_derived": "derived",
+      "method": "단위는 µm입니다. 왼쪽과 아래는 코어 시작점에서 원점을 뺀 1.140과 1.400입니다. 오른쪽은 12.140 또는 12.160에서 11.020을, 위쪽은 7.070 또는 7.000에서 5.600을 뺐습니다. 출력의 0.372에 100을 곱했습니다. 부품 면적 15.428µm²를 코어 면적 41.496µm²로 나눈 값과 반올림 범위에서 일치합니다.",
+      "limitations": [
+        "init_floorplan2의 초기 배치 계획에 한정합니다."
+      ],
+      "conflict_of_interest": [
+        "편집국의 관련 이해상충 없음",
+        "OpenROAD 개발진이 변경 설명과 시험 자료를 함께 제공함"
+      ]
+    }
+  ],
+  "selection_score": {
+    "design_flow_impact": 2,
+    "novelty": 2,
+    "condition_disclosure": 2,
+    "reproducibility": 2,
+    "practical_decision_usefulness": 2,
+    "total": 10,
+    "rationale": "12월 31일 병합으로 자동 계산한 칩 외곽이 달라집니다. 이전 구현과 새 설명서, 시험 입력과 양쪽 예상 출력이 있어 설계 파일에서 어느 좌표를 다시 확인할지 판단할 수 있습니다."
+  },
+  "selection": {
+    "total": 10,
+    "threshold": 7
+  },
+  "reproducibility_notes": "R2. 두 커밋의 OpenROAD 빌드와 openroad/ifp/test의 init_floorplan2.tcl, reg1.v, Nangate45 및 DEF 비교 절차를 기준으로 합니다. 편집국은 예상 파일을 읽고 계산을 확인했으며 빌드나 실행은 하지 않았습니다.",
+  "release_gate": {
+    "policy_id": "eda-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true
+  },
+  "discovery_review": {
+    "selected": {
+      "subject": "OpenROAD initialize_floorplan -utilization 외곽 계산 변경 #13035, 커밋 1104c8bb15020abb37680445269018746cc77614",
+      "reason": "12월 31일 병합으로 자동 계산한 칩 외곽이 달라집니다. 이전 구현과 새 설명서, 시험 입력과 양쪽 예상 출력이 있어 설계 파일에서 어느 좌표를 다시 확인할지 판단할 수 있습니다."
+    },
+    "signals": [
+      "기존 28건의 제목과 주제를 확인했습니다. OpenROAD의 전력망 전류 계산 수정, 배치 최적화 연구 및 MCP 세션 기사와 달리 초기 배치 계획에서 외곽을 정하는 코드가 바뀌었습니다.",
+      "Cadence Allegro X, Synopsys GPT-Synopsys, Ansys HFSS, Dassault Systèmes CST, Keysight ADS 공식 사이트를 검색했습니다. 제품 소개와 버전별 자료에서 새 변경과 대응하는 공개 시험 쌍을 확보하지 못했습니다. Siemens Calibre와 Zuken의 공식 글은 직접 검토했습니다.",
+      "DesignCon 2027 프로그램, DAC 2026 연구 공모, DVCon의 클록 영역 간 신호 검증 논문, IEEE Xplore의 PCB 배치·배선 연구, ACM DL의 최적화 논문을 검색했습니다. 검색 결과를 기사 근거로 쓰지 않았습니다.",
+      "arXiv cs.AR 최근 목록에서 Cyclith를 발견했습니다. Accellera 승인 발표와 Google Circuit Training의 Ariane 예제를 열어 봤습니다.",
+      "OpenROAD 변경 목록에서 미사용 포트 정리와 외곽 계산 수정을 검토했습니다. 후자는 동일 시험의 경계 좌표를 병합 직전과 직접 비교할 수 있습니다."
+    ],
+    "alternatives": [
+      {
+        "subject": "Siemens Calibre 칩렛 정전기 방전 경로 검증",
+        "source_url": "https://blogs.sw.siemens.com/calibre/2026/12/30/why-chiplet-systems-fail-esd-verification-even-when-every-die-passes/",
+        "decision": "rejected",
+        "evidence_ceiling": "E1",
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 2,
+          "total": 6,
+          "rationale": "조립 후 방전 경로를 추적하는 설명은 구체적이지만 같은 경로를 검사할 입력과 판정 기록을 확보하지 못했습니다."
+        },
+        "reason": "조립 후 방전 경로를 추적하는 설명은 구체적이지만 같은 경로를 검사할 입력과 판정 기록을 확보하지 못했습니다."
+      },
+      {
+        "subject": "Zuken CR-8000 2026 배치 재사용",
+        "source_url": "https://www.zuken.com/us/resource/cr-8000-2026-streamlines-pcb-development-with-new-automation-and-reuse-capabilities/",
+        "decision": "rejected",
+        "evidence_ceiling": "E1",
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 5,
+          "rationale": "이전 설계에서 배치 후보를 고르는 기능은 확인했으나 학습 입력과 후보 선정 결과를 대조할 자료가 부족합니다."
+        },
+        "reason": "이전 설계에서 배치 후보를 고르는 기능은 확인했으나 학습 입력과 후보 선정 결과를 대조할 자료가 부족합니다."
+      },
+      {
+        "subject": "Accellera PSS 3.1 승인",
+        "source_url": "https://accellera.org/news/press-releases/434-accellera-approves-portable-stimulus-standard-3-1-for-release",
+        "decision": "rejected",
+        "evidence_ceiling": "E1",
+        "selection_score": {
+          "design_flow_impact": 2,
+          "novelty": 1,
+          "condition_disclosure": 1,
+          "reproducibility": 0,
+          "practical_decision_usefulness": 1,
+          "total": 5,
+          "rationale": "기존 초안 기사 이후 정식 승인 소식은 확인했지만 구현별 동작을 검토할 시험이 부족합니다."
+        },
+        "reason": "기존 초안 기사 이후 정식 승인 소식은 확인했지만 구현별 동작을 검토할 시험이 부족합니다."
+      },
+      {
+        "subject": "Circuit Training Ariane 예제",
+        "source_url": "https://github.com/google-research/circuit_training",
+        "decision": "rejected",
+        "evidence_ceiling": "E1",
+        "selection_score": {
+          "design_flow_impact": 1,
+          "novelty": 0,
+          "condition_disclosure": 2,
+          "reproducibility": 2,
+          "practical_decision_usefulness": 1,
+          "total": 6,
+          "rationale": "실험 절차는 공개됐으나 이번에 새로 바뀐 배치 방법을 특정하지 못했습니다."
+        },
+        "reason": "실험 절차는 공개됐으나 이번에 새로 바뀐 배치 방법을 특정하지 못했습니다."
+      }
+    ]
+  }
+}
