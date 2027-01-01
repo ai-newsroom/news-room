@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "publication_id": "2027-01-02",
+  "date": "2027-01-02",
+  "edition": "ai",
+  "decision": "publish-candidate",
+  "subject": "Uni-Merge-Qwen3.8-27B-General-10in1",
+  "central_claim": "InclusionAI는 Qwen3.8-27B 기반 특화 모델 열 개의 가중치를 TR-CalibFlow로 합쳐 하나의 모델로 공개했습니다.",
+  "evidence_ceiling": "E2",
+  "reproducibility": "R1",
+  "reproducibility_notes": "열람일은 UTC 기준입니다. 병합에 쓴 전체 입력과 설정을 확인하지 못했으며 모델 실행 및 자체 평가를 재현하지 않았습니다.",
+  "conflicts": [
+    "없음"
+  ],
+  "style_contract": "ai-technical-blog-v2",
+  "korean_writing_style_contract": "korean-writing-baseline-v1",
+  "selection": {
+    "importance": 2,
+    "novelty": 2,
+    "verifiability": 2,
+    "engineering_usefulness": 2,
+    "korean_relevance": 1,
+    "total": 9,
+    "threshold": 7,
+    "reason": "공식 공개 기록과 병합 코드, 가중치 색인을 대조했습니다. 국내 개발팀이 문서와 코드를 다루는 모델을 따로 운영할지 판단할 수 있습니다. 한국어 성능은 확인하지 못했습니다."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "claim": "InclusionAI는 Qwen3.8-27B 기반 특화 모델 열 개의 가중치를 TR-CalibFlow로 합쳐 하나의 모델로 공개했습니다.",
+      "central": true,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/README.md",
+          "source_url": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Uni-merge 1월 1일 공개 기록 · be0a9d10cd5d3333c7fbf047edd7c9738db262ed",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "공개일과 모델 구성, 가중치 배치, 병합 구현을 대조했습니다.",
+          "limitations": [
+            "병합에 실제로 쓴 전체 설정과 실행 로그는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/README.md",
+          "source_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "General-10in1 모델 카드와 평가 조건 · 0503bfca9f43710273b894d70b075db6393f03f7",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "공개일과 모델 구성, 가중치 배치, 병합 구현을 대조했습니다.",
+          "limitations": [
+            "병합에 실제로 쓴 전체 설정과 실행 로그는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/model.safetensors.index.json",
+          "source_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/model.safetensors.index.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "가중치 파일 색인 · 0503bfca9f43710273b894d70b075db6393f03f7",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "공개일과 모델 구성, 가중치 배치, 병합 구현을 대조했습니다.",
+          "limitations": [
+            "병합에 실제로 쓴 전체 설정과 실행 로그는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/config.json",
+          "source_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/config.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "언어 및 이미지 처리 설정 · 0503bfca9f43710273b894d70b075db6393f03f7",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "공개일과 모델 구성, 가중치 배치, 병합 구현을 대조했습니다.",
+          "limitations": [
+            "병합에 실제로 쓴 전체 설정과 실행 로그는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/backends/smb/smb/cads_flow.py",
+          "source_url": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/backends/smb/smb/cads_flow.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "변화량 제한과 재계산 코드 · be0a9d10cd5d3333c7fbf047edd7c9738db262ed",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "공개일과 모델 구성, 가중치 배치, 병합 구현을 대조했습니다.",
+          "limitations": [
+            "병합에 실제로 쓴 전체 설정과 실행 로그는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C2",
+      "claim": "텍스트 모델 다섯 개와 이미지도 읽는 모델 다섯 개를 합친 결과가 가중치 파일 13개에 나뉘어 있습니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/README.md",
+          "source_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "General-10in1 모델 카드와 평가 조건 · 0503bfca9f43710273b894d70b075db6393f03f7",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 참여 목록과 색인의 파일 번호 및 언어·시각 처리층을 확인했습니다.",
+          "limitations": [
+            "파일 수는 실행할 모델 수나 필요한 GPU 수를 뜻하지 않습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/model.safetensors.index.json",
+          "source_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/model.safetensors.index.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "가중치 파일 색인 · 0503bfca9f43710273b894d70b075db6393f03f7",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 참여 목록과 색인의 파일 번호 및 언어·시각 처리층을 확인했습니다.",
+          "limitations": [
+            "파일 수는 실행할 모델 수나 필요한 GPU 수를 뜻하지 않습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/config.json",
+          "source_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/config.json",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "언어 및 이미지 처리 설정 · 0503bfca9f43710273b894d70b075db6393f03f7",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 참여 목록과 색인의 파일 번호 및 언어·시각 처리층을 확인했습니다.",
+          "limitations": [
+            "파일 수는 실행할 모델 수나 필요한 GPU 수를 뜻하지 않습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C3",
+      "claim": "CalibFlow는 가중치 변화와 활성값을 함께 사용하며 첫 계산의 상대 오차에 따라 모델별 비중을 다시 정할 수 있습니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://arxiv.org/abs/2612.38977",
+          "source_url": "https://arxiv.org/abs/2612.38977",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "CalibFlow 논문 v2 초록",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "논문 초록과 코드의 residuals 및 reweight_mode 분기를 대조했습니다.",
+          "limitations": [
+            "재계산은 설정에 따라 생략할 수 있습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/backends/smb/smb/cads_flow.py",
+          "source_url": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/backends/smb/smb/cads_flow.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "변화량 제한과 재계산 코드 · be0a9d10cd5d3333c7fbf047edd7c9738db262ed",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "논문 초록과 코드의 residuals 및 reweight_mode 분기를 대조했습니다.",
+          "limitations": [
+            "재계산은 설정에 따라 생략할 수 있습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C4",
+      "claim": "TR-CalibFlow 구현은 기반 가중치 크기에 비례해 각 특화 모델의 변화량을 제한할 수 있습니다.",
+      "central": false,
+      "evidence_grade": "E2",
+      "evidence_level": "E2",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/README.md",
+          "source_url": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "Uni-merge 1월 1일 공개 기록 · be0a9d10cd5d3333c7fbf047edd7c9738db262ed",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "_calibflow_delta에서 상한을 넘긴 변화량에 같은 비율을 곱하는 처리를 확인했습니다.",
+          "limitations": [
+            "이 모델에 적용한 상한 비율은 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/README.md",
+          "source_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "General-10in1 모델 카드와 평가 조건 · 0503bfca9f43710273b894d70b075db6393f03f7",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "_calibflow_delta에서 상한을 넘긴 변화량에 같은 비율을 곱하는 처리를 확인했습니다.",
+          "limitations": [
+            "이 모델에 적용한 상한 비율은 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/backends/smb/smb/cads_flow.py",
+          "source_url": "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/backends/smb/smb/cads_flow.py",
+          "source_type": "P2",
+          "source_grade": "P2",
+          "version": "변화량 제한과 재계산 코드 · be0a9d10cd5d3333c7fbf047edd7c9738db262ed",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "_calibflow_delta에서 상한을 넘긴 변화량에 같은 비율을 곱하는 처리를 확인했습니다.",
+          "limitations": [
+            "이 모델에 적용한 상한 비율은 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        }
+      ]
+    },
+    {
+      "claim_id": "C5",
+      "claim": "개발팀 평가에서 병합 모델은 24개 중 23개에서 기반 모델보다 높은 점수를 받았고 When2Call에서는 60.0점에서 59.0점으로 낮아졌습니다.",
+      "central": false,
+      "evidence_grade": "E1",
+      "evidence_level": "E1",
+      "sources": [
+        {
+          "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/README.md",
+          "source_url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "General-10in1 모델 카드와 평가 조건 · 0503bfca9f43710273b894d70b075db6393f03f7",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 전체 평가 주석과 평가 자료의 과제 정의를 확인했습니다.",
+          "limitations": [
+            "개발팀 자체 평가입니다. When2Call 채점 방식과 반복별 편차는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "개발 연구진이 공개한 자료입니다."
+          ]
+        },
+        {
+          "url": "https://huggingface.co/datasets/nvidia/When2Call/raw/main/README.md",
+          "source_url": "https://huggingface.co/datasets/nvidia/When2Call/raw/main/README.md",
+          "source_type": "P1",
+          "source_grade": "P1",
+          "version": "NVIDIA When2Call 평가 자료 설명",
+          "accessed_at": "2027-01-01",
+          "direct_or_derived": "direct",
+          "method": "모델 카드의 전체 평가 주석과 평가 자료의 과제 정의를 확인했습니다.",
+          "limitations": [
+            "개발팀 자체 평가입니다. When2Call 채점 방식과 반복별 편차는 확인하지 못했습니다."
+          ],
+          "conflict_of_interest": [
+            "편집국 이해상충 없음",
+            "NVIDIA가 평가 자료를 제작했습니다."
+          ]
+        }
+      ]
+    }
+  ],
+  "discovery_review": {
+    "signals": [
+      {
+        "route": "공식 API와 모델 발표",
+        "source_urls": [
+          "https://developers.openai.com/api/docs/changelog",
+          "https://platform.claude.com/docs/en/release-notes/overview",
+          "https://ai.google.dev/gemini-api/docs/changelog",
+          "https://api-docs.deepseek.com/updates/",
+          "https://docs.mistral.ai/resources/changelogs"
+        ],
+        "finding": "Claude와 Gemini의 12월 22일 항목, DeepSeek의 25일 이미지 검색, Mistral의 21일 Voxtral 3.1을 살폈습니다. 열람한 변경 이력에서 1월 1일 신규 주력 모델은 확인하지 못했습니다."
+      },
+      {
+        "route": "중국·유럽·한국·미국 모델 등록과 코드",
+        "source_urls": [
+          "https://qwenlm.github.io/blog/",
+          "https://github.com/QwenLM/Qwen4",
+          "https://github.com/deepseek-ai",
+          "https://huggingface.co/api/models?author=Qwen&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=deepseek-ai&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=mistralai&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=inclusionAI&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=LGAI-EXAONE&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=upstage&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=baidu&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=tencent&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=zai-org&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=moonshotai&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=MiniMaxAI&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=nvidia&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=allenai&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=microsoft&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=stepfun-ai&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=kakaocorp&sort=createdAt&direction=-1&limit=5",
+          "https://huggingface.co/api/models?author=google&sort=createdAt&direction=-1&limit=5"
+        ],
+        "finding": "생성일순 목록에서 12월 31일 등록한 Uni-Merge를 발견했습니다. Qwen4 원본과 파생 모델을 구분하고 InclusionAI가 별도로 남긴 공개일을 확인했습니다. DeepJIT 저장소 갱신은 모델 출시로 세지 않았습니다."
+      },
+      {
+        "route": "신규 모델의 발표일과 배포 파일",
+        "source_urls": [
+          "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/README.md",
+          "https://huggingface.co/api/models/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/commits/main",
+          "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/README.md",
+          "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/model.safetensors.index.json"
+        ],
+        "finding": "마지막 BF16 조각은 12월 31일 23시 4분 UTC에 올라왔습니다. 공식 발표 날짜는 1월 1일이며 아래 시각은 발표 문구를 반영한 GitHub 커밋 기준입니다."
+      },
+      {
+        "route": "개발 도구와 추론 서버",
+        "source_urls": [
+          "https://api.github.com/repos/openai/codex/releases/latest",
+          "https://api.github.com/repos/anthropics/claude-code/releases/latest",
+          "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest",
+          "https://api.github.com/repos/vllm-project/vllm/releases/latest",
+          "https://api.github.com/repos/sgl-project/sglang/releases/latest",
+          "https://api.github.com/repos/huggingface/transformers/releases/latest",
+          "https://api.github.com/repos/pytorch/pytorch/releases/latest",
+          "https://api.github.com/repos/ollama/ollama/releases/latest",
+          "https://api.github.com/repos/BerriAI/litellm/releases/latest",
+          "https://api.github.com/repos/NVIDIA/TensorRT-LLM/releases/latest"
+        ],
+        "finding": "정식판 게시 시각을 비교했습니다. llama.cpp는 전날 기사와 같았고 LiteLLM의 키 관리 변경은 적용 대상이 좁았습니다. 이 목록에서 1월 1일 정식판을 확인하지 못했습니다."
+      },
+      {
+        "route": "가속기와 추론 최적화",
+        "source_urls": [
+          "https://developer.nvidia.com/blog/",
+          "https://rocm.blogs.amd.com/",
+          "https://rocm.blogs.amd.com/software-tools-optimization/di-octavekv-mi355x/README.html"
+        ],
+        "finding": "NVIDIA Dynamo의 컨테이너 분리와 AMD MI355X의 캐시 최적화를 살폈습니다. 기존 장비에서 소프트웨어를 바꾼 사례로 구분했습니다."
+      },
+      {
+        "route": "연구자 공개 신호와 등록 밖 연구팀",
+        "source_urls": [
+          "https://github.com/karpathy/autoresearch",
+          "https://api.github.com/repos/karpathy/nanochat/commits?per_page=1",
+          "https://deepmind.google/blog/",
+          "https://arxiv.org/abs/2612.38977",
+          "https://github.com/facebookresearch/stem-fission"
+        ],
+        "finding": "Karpathy의 공개 저장소와 DeepMind 연구 글, Yan Hong 등 연구진의 CalibFlow 설명을 확인했습니다. 영어·중국어 검색과 X 검색은 발견에만 쓰고 Meta의 음원 분리 모델은 공식 저장소에서 확인했습니다."
+      }
+    ],
+    "alternatives": [
+      {
+        "subject": "Uni-Merge-Qwen3.8-27B-General-10in1",
+        "announced_at": "2027-01-01T04:54:41Z",
+        "source_urls": [
+          "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/README.md",
+          "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/README.md",
+          "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/model.safetensors.index.json",
+          "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.8-27B-General-10in1/raw/0503bfca9f43710273b894d70b075db6393f03f7/config.json",
+          "https://arxiv.org/abs/2612.38977",
+          "https://raw.githubusercontent.com/inclusionAI/Uni-merge/be0a9d10cd5d3333c7fbf047edd7c9738db262ed/backends/smb/smb/cads_flow.py",
+          "https://huggingface.co/datasets/nvidia/When2Call/raw/main/README.md"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 2,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 9
+        },
+        "selected": true,
+        "central_evidence_grade": "E2",
+        "reason": "공식 공개 기록과 병합 코드, 가중치 색인을 대조했습니다. 국내 개발팀이 문서와 코드를 다루는 모델을 따로 운영할지 판단할 수 있습니다. 한국어 성능은 확인하지 못했습니다."
+      },
+      {
+        "subject": "llama.cpp v1.3.0 디스크 캐시",
+        "announced_at": "2026-12-31T14:33:09Z",
+        "source_urls": [
+          "https://github.com/ggml-org/llama.cpp/releases/tag/v1.3.0",
+          "https://raw.githubusercontent.com/ggml-org/llama.cpp/v1.3.0/tools/server/README.md"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 0,
+          "verifiability": 2,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E2",
+        "reason": "서버 재시작 뒤 캐시 재사용 조건은 1월 1일자에서 이미 다뤘고 정식판이 같습니다."
+      },
+      {
+        "subject": "LLaDA3.0-Air-Preview",
+        "announced_at": "2026-12-30T15:12:43Z",
+        "source_urls": [
+          "https://huggingface.co/inclusionAI/LLaDA3.0-Air-Preview/raw/main/README.md",
+          "https://huggingface.co/api/models/inclusionAI/LLaDA3.0-Air-Preview/commits/main"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "카드 갱신 시각입니다. 한 모델이 초안을 병렬로 만들고 검증하지만 도구 대기 시간을 포함한 작업 전체의 이득은 단계별 속도만으로 판단하기 어렵습니다."
+      },
+      {
+        "subject": "Stem Fission v1",
+        "announced_at": "2026-12-26T08:12:37Z",
+        "source_urls": [
+          "https://raw.githubusercontent.com/facebookresearch/stem-fission/main/README.md",
+          "https://huggingface.co/api/models/facebook/stem-fission"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 2,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 6
+        },
+        "selected": false,
+        "central_evidence_grade": "E2",
+        "reason": "최초 코드 커밋 기준입니다. 음원 분리용 모델과 가중치가 있으나 31일 변경은 웹사이트 링크 표기에 그쳤습니다."
+      },
+      {
+        "subject": "MI355X용 Octave KV",
+        "announced_at": "2026-12-30",
+        "source_urls": [
+          "https://rocm.blogs.amd.com/software-tools-optimization/di-octavekv-mi355x/README.html"
+        ],
+        "scores": {
+          "importance": 2,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 2,
+          "korean_relevance": 1,
+          "total": 7
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "게시일 기준입니다. 3비트 캐시로 긴 입력을 처리하는 사례지만 해당 가속기 밖의 효과와 품질 보존은 확인하지 못했습니다."
+      },
+      {
+        "subject": "LiteLLM v1.116.0",
+        "announced_at": "2026-12-29T23:57:19Z",
+        "source_urls": [
+          "https://github.com/BerriAI/litellm/releases/tag/v1.116.0"
+        ],
+        "scores": {
+          "importance": 1,
+          "novelty": 1,
+          "verifiability": 1,
+          "engineering_usefulness": 1,
+          "korean_relevance": 1,
+          "total": 5
+        },
+        "selected": false,
+        "central_evidence_grade": "E1",
+        "reason": "가상 키별 모델 별칭을 화면에서 편집하는 기능은 해당 게이트웨이 관리자의 설정 작업에 한정됩니다."
+      }
+    ]
+  },
+  "disclosure_notes": "공개 자료만 열람했습니다. 개발팀이 보고한 점수를 독립 평가로 취급하지 않았습니다.",
+  "release_gate": {
+    "policy_id": "ai-auto-publish-v1",
+    "human_approval_required": false,
+    "automatic_publish_allowed": true,
+    "quality_gate_passed": true,
+    "content_promotion_allowed": true,
+    "git_write_allowed": true,
+    "deploy_allowed": true,
+    "required_checks": [
+      "ai-editorial-config",
+      "article-frontmatter-schema",
+      "selection-threshold",
+      "central-evidence-e2",
+      "korean-writing-baseline-v1",
+      "ai-technical-blog-v2",
+      "claim-source-ledger",
+      "publication-id-and-route-unique",
+      "artifact-hashes",
+      "site-tests-and-build"
+    ],
+    "min_central_evidence": "E2",
+    "min_primary_source_urls": 2,
+    "selection_threshold": 7,
+    "required_sections": [
+      "이해상충과 취재 조건",
+      "근거 원장",
+      "출처"
+    ],
+    "conditions": [
+      "서울 날짜당 정규판 최대 한 편이며 시사판 공개 검증이 선행합니다.",
+      "후보와 근거 및 고정 조건의 결정적 검증, 중복 검사, 해시 검사, 사이트 테스트와 프로덕션 빌드를 순차 발행기가 수행합니다.",
+      "통과한 경우에만 승격하고 fast-forward 커밋·푸시 및 GitHub Pages 성공을 확인합니다.",
+      "공개 URL의 HTTP 상태, 제목, 발행 ID를 확인해야 발행 성공입니다. 실패 시 다음 단계로 넘어가지 않으며 강제 푸시와 이력 재작성은 허용하지 않습니다."
+    ]
+  }
+}
